@@ -74,6 +74,19 @@ input[type=text],input[type=email],input[type=search],select,.field{border:1px s
 .nav button{background:transparent;color:var(--muted);padding:8px 12px}
 .nav button:hover,.nav button.active{background:var(--chip);color:var(--brand)}
 .nav{flex-wrap:nowrap;gap:2px}.nav button{padding:8px 9px;font-size:14px;white-space:nowrap}.tools{flex:none}.user-chip{white-space:nowrap}
+/* colourful bold main tabs */
+.nav button{font-weight:800;font-size:14.5px;letter-spacing:.01em;border:1.5px solid color-mix(in srgb,var(--tab) 28%,transparent);background:color-mix(in srgb,var(--tab) 8%,transparent);color:var(--tab);margin-right:4px;transition:background .15s,color .15s,transform .15s}
+.nav button:hover{background:color-mix(in srgb,var(--tab) 16%,transparent);color:var(--tab);transform:translateY(-1px)}
+.nav button.active{background:var(--tab);color:#fff;border-color:var(--tab);box-shadow:0 4px 12px color-mix(in srgb,var(--tab) 35%,transparent)}
+.nav button[data-view="overview"]{--tab:#1d4ed8}[data-theme="dark"] .nav button[data-view="overview"]{--tab:#7aa7ff}
+.nav button[data-view="programs"]{--tab:#7c3aed}[data-theme="dark"] .nav button[data-view="programs"]{--tab:#b69cff}
+.nav button[data-view="classroom"]{--tab:#0e7490}[data-theme="dark"] .nav button[data-view="classroom"]{--tab:#5fd3e6}
+.nav button[data-view="library"]{--tab:#b45309}[data-theme="dark"] .nav button[data-view="library"]{--tab:#fbbf24}
+.nav button[data-view="exam"]{--tab:#be123c}[data-theme="dark"] .nav button[data-view="exam"]{--tab:#ff7a93}
+.nav button[data-view="certificates"]{--tab:#a16207}[data-theme="dark"] .nav button[data-view="certificates"]{--tab:#f5c84b}
+.nav button[data-view="faculty"]{--tab:#047857}[data-theme="dark"] .nav button[data-view="faculty"]{--tab:#34d399}
+.nav button[data-view="admissions"]{--tab:#c2410c}[data-theme="dark"] .nav button[data-view="admissions"]{--tab:#ff9a6b}
+[data-theme="dark"] .nav button.active{color:#0d1220}
 .nav-ext{display:inline-flex;align-items:center;padding:7px 10px;font-size:14px;border-radius:12px;font-weight:800;text-decoration:none;color:var(--brand);border:1px solid var(--line);white-space:nowrap}
 .nav-ext:hover{background:var(--chip);border-color:var(--brand)}
 .nav-claude{color:#c15f3c;border-color:#e8c6b6}
