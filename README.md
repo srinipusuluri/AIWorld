@@ -37,11 +37,11 @@ To change the code, edit `const ACCESS_CODE="2027";` in `index.html`.
 | **Library** | The faculty book series, the field guides and the agent playbooks, followed by every external book, paper, course and doc. Filterable by program and type |
 | **Exams** | A 5-question exam per program with explanations. 4/5 is a pass, and the best score is kept |
 | **Certificates** | Enter **"Your exam answer code"** (any number) to download a landscape **PDF certificate** with name, program, code, certificate ID and date |
-| **Faculty** | Senior Faculty profiles with links to LinkedIn, plus their publications |
+| **Faculty** | Senior Faculty profiles with links to LinkedIn, a "Recent posts" link, and their publications |
 | **Admissions & FAQ** | The planned January 2027 cohort timeline, how admission works, and an FAQ |
 | **Themes** | Light, Dark, Ocean and Sunset, chosen from the dots in the top bar. Your choice is remembered |
 | **Footer** | Link columns, a **Join updates** button (opens the AI Course Registration form) and a privacy note |
-| **Explore tabs** | A tab bar under the main menu: [AI For All Interactive Guide](https://srinipusuluri.github.io/ai-for-all/), [CLAUDE](https://srinipusuluri.github.io/claude-learning-portal/), [AI Job Search](https://srinipusuluri.github.io/ai-for-all/#AIJobsSearch), [Interview AID](https://srinipusuluri.github.io/ai-for-all-global-university/), [YouTube](https://www.youtube.com/@AIQuantumSimplified), [Udemy](https://www.udemy.com/user/ai-for-all2), [GitHub](https://github.com/srinipusuluri/srini-ai-repo) and the [LinkedIn Group](https://www.linkedin.com/groups/21490021/). Each opens in a new tab. The footer and the Library link to them too |
+| **Explore tabs** | A tab bar under the main menu: [AI For All Interactive Guide](https://srinipusuluri.github.io/ai-for-all/), [CLAUDE](https://srinipusuluri.github.io/claude-learning-portal/), [AI Job Search](https://srinipusuluri.github.io/ai-for-all/#AIJobsSearch), [Interview AID](https://srinipusuluri.github.io/ai-for-all-global-university/), [YouTube](https://www.youtube.com/@AIQuantumSimplified), [Udemy](https://www.udemy.com/user/ai-for-all2), [GitHub](https://github.com/srinipusuluri/srini-ai-repo) the [LinkedIn Group](https://www.linkedin.com/groups/21490021/) and [Faculty Posts](https://www.linkedin.com/in/pusulurisrinivasa/recent-activity/all/). Each opens in a new tab. The footer and the Library link to them too |
 | **Reach me out** | A chat-style widget at the bottom right of every page. It opens a short welcome conversation with a button to the AI Course Registration form |
 | **Bug reporting** | A red **🐞 Report a bug** button on every page, plus a footer link, opening the Portal Bug Report form |
 
