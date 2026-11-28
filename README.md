@@ -31,7 +31,7 @@ To change the code, edit `const ACCESS_CODE="2027";` in `index.html`.
 
 | Area | What it includes |
 |---|---|
-| **Home** | Progress stats, a "Continue learning" card, the learning journey, featured tracks and a glossary |
+| **Home** | Progress stats, a "Continue learning" card, the learning journey, featured tracks, and a **125-term AI glossary** table. The glossary runs in learning order (AI → ML → neural networks → deep learning → LLMs → RAG → agents → protocols → MLOps → responsible AI → quantum) and has search and category filters |
 | **Programs** | 16 multi-course programs with search and level filters, plus a career role map |
 | **Classroom** | Each program's courses and lessons: summary, practice task, mark-complete checkbox and progress bar. Courses and matching lessons link to the **AI Field Guide 2027**, each program lists its faculty books, and capstones link to sample **agent playbooks** |
 | **Library** | The faculty book series, the field guides and the agent playbooks, followed by every external book, paper, course and doc. Filterable by program and type |
@@ -100,7 +100,7 @@ All content is held in JavaScript arrays inside `index.html`:
   - `quiz: [[question, [options…], correctIndex, explanation]]`
   - `project` is the capstone description
 - **`faculty`** holds each person's name, title and LinkedIn URL.
-- **`glossary`** holds `[term, definition]` pairs.
+- **`glossaryCats`** and **`glossary`** hold the glossary as `[category, term, definition]` rows, kept in learning order. Each term appears once.
 - **`guides`**, **`courseGuides`** and **`lessonGuideRules`** set which field guide is linked on each course and lesson.
 - **`books`** holds the faculty book series. Each entry's `p` lists the program ids where the book appears.
 - **`facultyPosts`** holds the LinkedIn activity snapshot shown under Faculty posts. Update `asOf` when you refresh it.

@@ -133,6 +133,20 @@ button.btn-posts{background:transparent;font:inherit;font-weight:700;cursor:poin
 .resume a{color:var(--brand);font-weight:700}
 @media(max-width:600px){.resume{padding:20px}.resume h2{font-size:24px}}
 @media print{body.print-resume *{visibility:hidden}body.print-resume #resume-body,body.print-resume #resume-body *{visibility:visible}body.print-resume #resume-body{position:absolute;left:0;top:0;width:100%;padding:0}body.print-resume .rmodal{position:static;background:none}}
+.gl-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.gl-chips button{background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.gl-chips button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+[data-theme="dark"] .gl-chips button.on{color:#0d1220}
+.gl-chips button small{opacity:.7;font-weight:600;margin-left:3px}
+.gl-wrap{padding:8px;max-height:620px;overflow:auto}
+.gl-table{width:100%;border-collapse:collapse;font-size:14px}
+.gl-table th{position:sticky;top:0;background:var(--surface2);text-align:left;padding:10px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);z-index:1}
+.gl-table td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.gl-table td:first-child{color:var(--muted);width:40px;font-variant-numeric:tabular-nums}
+.gl-table td:nth-child(2){font-weight:800;color:var(--brand);width:24%}
+.gl-table td:last-child{white-space:nowrap;width:1%}
+.gl-table tr.gl-group td{background:var(--chip);color:var(--chip-ink);font-weight:800;padding:8px 10px;font-size:13px}
+@media(max-width:700px){.gl-table td:last-child,.gl-table th:last-child{display:none}.gl-table td:nth-child(2){width:36%}}
 .btn-posts{display:inline-flex;gap:6px;align-items:center;margin-top:8px;padding:8px 14px;border-radius:12px;font-weight:700;text-decoration:none;color:#0a66c2;border:1px solid #bcd6f0}
 .btn-posts:hover{background:#eef5fc;border-color:#0a66c2}
 [data-theme="dark"] .btn-posts{color:#70b5f9;border-color:#1d3a5c}
@@ -488,8 +502,9 @@ body.locked .app{display:none}
   <div class="card feature"><div class="ico">💸</div><div><h4>Low cost, self-paced</h4><p>3–5 hours a week, study anywhere, progress saved in your browser.</p></div></div>
  </div>
 
- <div class="section-head"><div><h2>Quick AI glossary</h2><p>Twelve terms you'll meet everywhere in this portal.</p></div></div>
- <div class="gloss" id="glossary"></div>
+ <div class="section-head" id="glossary-section"><div><h2>AI glossary</h2><p id="gl-sub">Key terms in learning order: AI → ML → neural networks → deep learning → LLMs → RAG → agents → protocols → MLOps → responsible AI → quantum.</p></div><input type="search" id="gl-search" placeholder="🔎 Search terms or definitions…" oninput="renderGlossary()" style="width:auto;min-width:260px"></div>
+ <div class="gl-chips" id="gl-chips" role="group" aria-label="Glossary categories"></div>
+ <div class="gl-wrap card"><table class="gl-table"><thead><tr><th>#</th><th>Term</th><th>Meaning</th><th>Area</th></tr></thead><tbody id="glossary"></tbody></table><p class="small" id="gl-count" style="margin:10px 4px 0"></p></div>
  <div class="notice">📅 Suggested learning rhythm: 3–5 hours each week • one lesson, one practice task and a short review quiz.</div>
 </section>
 
@@ -630,7 +645,7 @@ body.locked .app{display:none}
   <div><h4>Learn</h4><button class="flink" onclick="showView('programs')">All programs</button><button class="flink" onclick="showView('classroom')">Virtual classroom</button><button class="flink" onclick="showView('library')">Digital library</button><button class="flink" onclick="showView('exam')">Program exams</button><button class="flink" onclick="showView('certificates')">Certificates</button></div>
   <div><h4>Resources</h4><a href="https://github.com/srinipusuluri/ai_books" target="_blank" rel="noopener noreferrer">AI Simplified books</a><a href="https://github.com/srinipusuluri/ai-field-guide-2027" target="_blank" rel="noopener noreferrer">AI Field Guide 2027</a><a href="https://github.com/srinipusuluri/agents_simplified" target="_blank" rel="noopener noreferrer">Agents Simplified</a><a href="https://srinipusuluri.github.io/ai-for-all/" target="_blank" rel="noopener noreferrer">AI For All Interactive Guide</a><a href="https://srinipusuluri.github.io/claude-learning-portal/" target="_blank" rel="noopener noreferrer">Claude Learning Portal</a><a href="https://srinipusuluri.github.io/ai-for-all/#AIJobsSearch" target="_blank" rel="noopener noreferrer">AI Job Search</a><a href="https://srinipusuluri.github.io/ai-for-all-global-university/" target="_blank" rel="noopener noreferrer">Interview AID</a><a href="https://www.linkedin.com/in/pusulurisrinivasa/recent-activity/all/" target="_blank" rel="noopener noreferrer">Faculty posts</a><a href="https://www.youtube.com/@AIQuantumSimplified" target="_blank" rel="noopener noreferrer">YouTube channel</a><a href="https://www.udemy.com/user/ai-for-all2" target="_blank" rel="noopener noreferrer">Udemy courses</a><a href="https://github.com/srinipusuluri/srini-ai-repo" target="_blank" rel="noopener noreferrer">GitHub repositories</a><a href="https://www.linkedin.com/groups/21490021/" target="_blank" rel="noopener noreferrer">LinkedIn Group</a></div>
   <div><h4>Popular</h4><button class="flink" onclick="openCourse('claude')">Claude for Admins, Devs &amp; Architects</button><button class="flink" onclick="openCourse('langchain')">LangChain &amp; LangGraph</button><button class="flink" onclick="openCourse('python')">Python Programming</button><button class="flink" onclick="openCourse('genai')">Generative AI &amp; LLMs</button><button class="flink" onclick="openCourse('agents')">AI Agents</button><button class="flink" onclick="openCourse('ml')">Machine Learning</button><button class="flink" onclick="openCourse('architect')">AI Solution Architecture</button><button class="flink" onclick="openCourse('quantum')">Quantum AI</button></div>
-  <div><h4>University</h4><button class="flink" onclick="showView('faculty')">Faculty</button><button class="flink" onclick="showView('admissions')">Admissions 2027</button><button class="flink" onclick="showView('admissions')">Academic calendar</button><button class="flink" onclick="showView('admissions')">FAQ</button><button class="flink" onclick="showView('overview')">Glossary</button></div>
+  <div><h4>University</h4><button class="flink" onclick="showView('faculty')">Faculty</button><button class="flink" onclick="showView('admissions')">Admissions 2027</button><button class="flink" onclick="showView('admissions')">Academic calendar</button><button class="flink" onclick="showView('admissions')">FAQ</button><button class="flink" onclick="showView('overview');setTimeout(()=>$('glossary-section').scrollIntoView({behavior:'smooth'}),450)">Glossary (125 terms)</button></div>
   <div><h4>Stay updated</h4><p>Get cohort announcements and new course releases — register via our AI Course Registration form.</p><a class="primary join-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfeFGtb4esJx3Nbv3U7JVzWtUf_lZ5Ud0WiJrCjT--W8aEQ0A/viewform" target="_blank" rel="noopener noreferrer">✉️ Join updates →</a><a class="bug-link" href="https://docs.google.com/forms/d/e/1FAIpQLSflSKEsGiU8q5PspEzbJUZDIEfTdPLJxF7JTALF4K-ns-QdTw/viewform" target="_blank" rel="noopener noreferrer">🐞 Report a portal bug</a><p class="small" style="color:var(--foot-ink);opacity:.8;margin-top:10px">Admissions planned for January 2027.</p></div>
  </div>
  <div class="foot-bottom"><span>© <span id="year"></span> AI Virtual University · Independent, virtual, non-accredited learning programs.</span><span>Privacy: registration data is stored only in this browser (localStorage) and is never sent to a server · Terms of use · Accessibility</span></div>
@@ -1271,18 +1286,134 @@ quiz:[["An Architecture Decision Record (ADR) typically captures…",["Only sour
 
 programs.splice(programs.findIndex(p=>p.id==="math")+1,0,NEW_PYTHON,NEW_TS);
 programs.splice(programs.findIndex(p=>p.id==="agents")+1,0,NEW_LANGCHAIN,NEW_CLAUDE);
-const glossary=[["Token","A chunk of text (often part of a word) that LLMs read and generate; limits and prices are counted in tokens."],
-["Embedding","A vector representing meaning, so similar texts have nearby vectors."],
-["Gradient descent","Iteratively adjusting parameters opposite the gradient to minimise loss."],
-["Overfitting","Fitting training data so closely the model fails on new data."],
-["Transformer","Neural architecture built on self-attention; the basis of modern LLMs."],
-["RAG","Retrieval-augmented generation: retrieve relevant documents and give them to the model as context."],
-["Fine-tuning","Further training a pretrained model on task-specific data."],
-["Hallucination","Fluent but unsupported or false model output."],
-["Agent","An LLM system that chooses actions and calls tools in a loop toward a goal."],
-["MCP","Model Context Protocol — an open standard for connecting AI apps to tools and data."],
-["Qubit","Quantum bit; can be in a superposition of |0⟩ and |1⟩."],
-["Model card","A short document describing a model's intended use, performance and limitations."]];
+const glossaryCats=[["ai","🧠 AI Foundations"],["ml","📈 Machine Learning"],["nn","🕸️ Neural Networks"],["dl","🔬 Deep Learning"],["llm","✨ GenAI & LLMs"],["rag","🔎 RAG & Retrieval"],["agent","🤖 AI Agents"],["proto","🔌 Protocols & Frameworks"],["ops","⚙️ MLOps & Production"],["rai","🛡️ Responsible AI"],["q","⚛️ Quantum"]];
+const glossary=[
+["ai","Artificial intelligence (AI)","Computer systems that perform tasks that normally need human intelligence, such as understanding language, recognising images or making decisions."],
+["ai","Narrow AI","AI built for a specific task (e.g. translation or image tagging). Every AI system deployed today is narrow AI."],
+["ai","Artificial general intelligence (AGI)","A hypothetical AI that could match humans across most intellectual tasks; there is no agreed definition or timeline."],
+["ai","Algorithm","A precise, step-by-step procedure a computer follows to solve a problem."],
+["ai","Model","The learned function produced by training, which maps inputs to outputs (predictions, text, images)."],
+["ai","Training","The process of adjusting a model's parameters using data so it performs a task well."],
+["ai","Inference","Using a trained model to make predictions or generate output on new inputs."],
+["ai","Dataset","A collection of examples used to train, validate or test a model."],
+["ai","Feature","An input variable the model uses, such as age, word count or pixel value."],
+["ai","Label","The correct answer attached to a training example, used in supervised learning."],
+["ai","Parameter","A value the model learns during training, such as a neural-network weight."],
+["ai","Hyperparameter","A setting chosen before training, such as learning rate or number of layers."],
+["ml","Machine learning (ML)","A branch of AI where systems learn patterns from data instead of being explicitly programmed."],
+["ml","Supervised learning","Learning from labelled examples to predict a known target."],
+["ml","Unsupervised learning","Finding structure, such as clusters, in data without labels."],
+["ml","Reinforcement learning (RL)","An agent learns by trial and error, taking actions to maximise cumulative reward."],
+["ml","Classification","Predicting a category, such as spam or not spam."],
+["ml","Regression","Predicting a continuous number, such as a house price."],
+["ml","Clustering","Grouping similar data points together without labels, e.g. k-means."],
+["ml","Loss function","A formula that measures how wrong the model's predictions are; training tries to minimise it."],
+["ml","Gradient descent","An optimisation method that repeatedly nudges parameters opposite the gradient to reduce loss."],
+["ml","Overfitting","Fitting training data so closely, noise included, that the model performs poorly on new data."],
+["ml","Underfitting","A model too simple to capture the real pattern, so it performs poorly even on training data."],
+["ml","Bias–variance trade-off","The balance between errors from oversimplifying (bias) and from over-sensitivity to training data (variance)."],
+["ml","Train / validation / test split","Separate data for learning, for tuning, and for a final unbiased performance estimate."],
+["ml","Cross-validation","Rotating which part of the data is held out to get a more reliable performance estimate."],
+["ml","Precision","Of all positive predictions, the share that were actually positive: TP / (TP + FP)."],
+["ml","Recall","Of all actual positives, the share the model found: TP / (TP + FN)."],
+["ml","F1 score","The harmonic mean of precision and recall; one number that balances both."],
+["ml","Data leakage","When information unavailable at prediction time sneaks into training, inflating measured performance."],
+["nn","Neural network","Layers of connected units (neurons) that learn to transform inputs into outputs."],
+["nn","Neuron","A unit that computes a weighted sum of its inputs plus a bias, then applies an activation function."],
+["nn","Weights and biases","The learned parameters of a neural network that scale and shift each neuron's inputs."],
+["nn","Activation function","A non-linear function (ReLU, GELU, sigmoid) that lets networks learn complex patterns."],
+["nn","Softmax","Turns a vector of scores into probabilities that sum to 1; used for multi-class outputs."],
+["nn","Backpropagation","Applying the chain rule backward through the network to compute each weight's gradient."],
+["nn","Learning rate","How big a step each gradient update takes; the most important training hyperparameter."],
+["nn","Epoch","One full pass through the entire training dataset."],
+["nn","Batch size","How many examples are processed before each parameter update."],
+["nn","Dropout","Randomly switching off neurons during training to reduce overfitting."],
+["dl","Deep learning","Machine learning with many-layered neural networks that learn features automatically."],
+["dl","Convolutional neural network (CNN)","A network that slides learned filters over images to detect local patterns; the classic vision model."],
+["dl","Recurrent neural network (RNN)","A network that processes sequences step by step, carrying a hidden state forward."],
+["dl","LSTM","A recurrent network with gates that help it remember information over long sequences."],
+["dl","Attention","A mechanism that lets each element weigh every other element directly when building its representation."],
+["dl","Transformer","The attention-based architecture (Vaswani et al., 2017) behind modern LLMs and many vision models."],
+["dl","Embedding","A dense vector representing meaning, so similar items have nearby vectors."],
+["dl","Transfer learning","Reusing a model pretrained on a large dataset as the starting point for a new task."],
+["dl","Normalization layers","BatchNorm and LayerNorm stabilise activations so deep networks train faster and more reliably."],
+["dl","Diffusion model","A generative model that learns to reverse a gradual noising process; widely used for images."],
+["dl","GAN","Generative adversarial network: a generator and a discriminator trained against each other."],
+["llm","Generative AI","AI that creates new content — text, images, audio, code — rather than only classifying."],
+["llm","Large language model (LLM)","A transformer trained on huge text corpora to predict the next token, enabling chat, writing and coding."],
+["llm","Token","A chunk of text (often part of a word) that LLMs read and generate; limits and prices are counted in tokens."],
+["llm","Tokenizer","The component that splits text into tokens, commonly with byte-pair encoding (BPE)."],
+["llm","Context window","The maximum number of tokens a model can consider at once, prompt and output included."],
+["llm","Pretraining","The initial large-scale training of an LLM on general text to predict the next token."],
+["llm","Fine-tuning","Further training a pretrained model on task-specific data."],
+["llm","Instruction tuning","Fine-tuning on instruction–response pairs so a base model follows directions."],
+["llm","RLHF","Reinforcement learning from human feedback: aligning a model using human preference rankings."],
+["llm","LoRA","Low-rank adaptation: fine-tuning small add-on matrices while the base model stays frozen."],
+["llm","Prompt","The input text, instructions and examples given to a model."],
+["llm","System prompt","Instructions that set the model's role, rules and style for a whole conversation."],
+["llm","Few-shot prompting","Including a few worked examples in the prompt to show the desired behaviour."],
+["llm","Chain-of-thought","Prompting or training a model to reason step by step before answering."],
+["llm","Temperature","A sampling setting: lower is more focused and deterministic, higher is more varied."],
+["llm","Hallucination","Fluent but unsupported or false model output."],
+["llm","Multimodal model","A model that handles more than one input or output type, such as text plus images or audio."],
+["llm","Quantization","Storing model weights at lower precision (8- or 4-bit) to cut memory and speed up inference."],
+["llm","KV cache","Stored attention keys and values for earlier tokens so generation doesn't recompute them."],
+["rag","Retrieval-augmented generation (RAG)","Retrieve relevant documents at query time and give them to the model as context."],
+["rag","Chunking","Splitting documents into smaller, often overlapping pieces before indexing."],
+["rag","Vector database","A store that indexes embeddings for fast similarity search (e.g. pgvector, Pinecone, Chroma)."],
+["rag","Semantic search","Search by meaning using embeddings rather than exact keyword matches."],
+["rag","Cosine similarity","A measure of how closely two vectors point in the same direction; common for comparing embeddings."],
+["rag","BM25","A classic keyword ranking function based on term frequency and rarity."],
+["rag","Hybrid search","Combining keyword (BM25) and semantic (vector) search for better recall."],
+["rag","Reranker","A model that re-scores retrieved candidates to put the most relevant first."],
+["rag","Grounding","Tying model answers to provided sources so claims can be checked and cited."],
+["agent","AI agent","An LLM system that decides which actions to take and calls tools in a loop toward a goal."],
+["agent","Tool calling (function calling)","The model outputs a structured request to run a function; your code executes it and returns the result."],
+["agent","Agent loop","Think → act (call a tool) → observe the result → repeat until the task is done."],
+["agent","ReAct","A pattern that interleaves reasoning steps with actions and observations (Yao et al., 2022)."],
+["agent","Planning","Breaking a goal into ordered subtasks before or during execution."],
+["agent","Agent memory","Short-term conversation context plus long-term stored facts the agent can retrieve later."],
+["agent","Multi-agent system","Several specialised agents coordinated by a supervisor or through handoffs."],
+["agent","Human-in-the-loop (HITL)","A person reviews or approves an agent's step before it continues, especially for risky actions."],
+["agent","Guardrails","Checks on inputs, outputs and actions that keep an AI system safe and on-policy."],
+["agent","Orchestration","The logic that routes work between models, tools and agents in a workflow."],
+["proto","Model Context Protocol (MCP)","An open standard for connecting AI apps to tools, resources and prompts through MCP servers."],
+["proto","Agent2Agent (A2A)","An open protocol for agents from different vendors to communicate and delegate tasks."],
+["proto","LangChain","An open-source framework for building LLM applications from models, prompts, tools and retrievers."],
+["proto","LangGraph","A framework for stateful, graph-based agent workflows with persistence and human-in-the-loop."],
+["proto","LangSmith","LangChain's platform for tracing, evaluating and deploying LLM applications."],
+["proto","LLM gateway","A front door for model calls that handles routing, caching, rate limits, security and cost control."],
+["proto","Prompt caching","Reusing the processed form of a repeated prompt prefix to reduce cost and latency."],
+["proto","Agent Skills","Folders of instructions, scripts and resources (with a SKILL.md) that Claude loads only when relevant."],
+["ops","MLOps / LLMOps","Practices for deploying, monitoring and maintaining ML and LLM systems in production."],
+["ops","Model registry","A versioned catalogue of trained models with metadata, approvals and lineage."],
+["ops","Data drift","When production input data shifts away from what the model saw in training."],
+["ops","Concept drift","When the relationship between inputs and the correct output changes over time."],
+["ops","Canary deployment","Releasing a new version to a small share of traffic first to catch problems."],
+["ops","Observability and tracing","Recording each model call, tool call, latency and cost so behaviour can be debugged."],
+["ops","Time to first token (TTFT)","How long a user waits before the first generated token appears."],
+["ops","Throughput","How much work a system handles per unit of time, such as tokens per second."],
+["ops","Evals","Systematic tests that measure model or agent quality on representative tasks."],
+["ops","Golden dataset","A curated, trusted set of inputs and expected outputs used to check quality before upgrades."],
+["rai","Responsible AI","Designing and operating AI to be safe, fair, transparent, private and accountable."],
+["rai","Algorithmic bias","Systematically unfair outcomes for some groups, often inherited from data or design choices."],
+["rai","Fairness metrics","Measures such as demographic parity or equalized odds for comparing outcomes across groups."],
+["rai","Explainability","Ways to understand why a model produced an output, e.g. feature attributions."],
+["rai","Model card","A short document describing a model's intended use, performance and limitations."],
+["rai","Red teaming","Deliberately attacking a system to find safety, security or misuse weaknesses before release."],
+["rai","Prompt injection","Untrusted input that tries to override a system's instructions, e.g. hidden text in a web page."],
+["rai","Jailbreak","A prompt crafted to bypass a model's safety behaviour."],
+["rai","PII","Personally identifiable information, such as names, emails or ID numbers, that must be protected."],
+["rai","NIST AI RMF","The US NIST AI Risk Management Framework, organised into Govern, Map, Measure and Manage."],
+["rai","EU AI Act","The EU's risk-based AI regulation (Regulation 2024/1689), phasing in obligations from 2025."],
+["q","Qubit","Quantum bit; can be in a superposition of |0⟩ and |1⟩."],
+["q","Superposition","A quantum state that is a weighted combination of basis states until it is measured."],
+["q","Entanglement","Correlation between qubits so strong that their joint state can't be described independently."],
+["q","Quantum gate","An operation that transforms qubit states, such as Hadamard (H) or CNOT."],
+["q","Measurement","Reading a qubit, which yields 0 or 1 with probabilities set by its amplitudes."],
+["q","Decoherence","Loss of a quantum state through interaction with the environment; a major source of errors."],
+["q","NISQ","Noisy Intermediate-Scale Quantum: today's era of noisy devices with tens to hundreds of qubits (Preskill, 2018)."]];
+
 
 /* ---------- Faculty resources: field guides, book series, agent playbooks ---------- */
 const GH="https://srinipusuluri.github.io/";
@@ -1464,7 +1595,7 @@ function programCard(p){const tot=allSubjects(p).length,d=doneCount(p),pct=Math.
 function renderHome(){const nS=programs.reduce((n,p)=>n+allSubjects(p).length,0),nC=programs.reduce((n,p)=>n+p.courses.length,0);
  $("stat-programs").textContent=programs.length;$("stat-courses").textContent=nC;$("stat-subjects").textContent=nS;$("stat-done").textContent=totalDone();$("stat-cert").textContent=Object.values(exams).filter(x=>x.passed).length+" · "+certs.length;
  $("featured").innerHTML=["python","genai","agents","langchain","claude","architect"].map(id=>programCard(byId(id))).join("");
- $("glossary").innerHTML=glossary.map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join("");
+ renderGlossary();
  let p=byId((user&&user.program)||"math");const started=programs.filter(x=>doneCount(x)>0).sort((a,b)=>doneCount(b)/allSubjects(b).length-doneCount(a)/allSubjects(a).length);if(started.length)p=started[0];
  const subs=allSubjects(p),next=subs.findIndex((_,i)=>!(progress[p.id]||[])[i]),pct=Math.round(doneCount(p)/subs.length*100);
  $("continue-sub").textContent=user?`Hi ${user.name.split(" ")[0]} — pick up where you left off.`:"Pick up where you left off.";
@@ -1604,6 +1735,15 @@ async function downloadCertificatePDF(c){const W=842,H=595,jpg=await logoJpeg();
 const faculty=[{name:"Srinivasa Pusuluri",title:"Senior Faculty",url:"https://www.linkedin.com/in/pusulurisrinivasa/",posts:"https://www.linkedin.com/in/pusulurisrinivasa/recent-activity/all/",resume:true},{name:"Geeta Pusuluri",title:"Senior Faculty",url:"https://www.linkedin.com/in/geeta-pusuluri-80a84516/"}];
 function renderFaculty(){$("faculty-pubs").innerHTML=[["📚","AI Simplified book series",`${books.length} free PDF books, from AI foundations to agents, MCP and interview prep`,REPOS.books],["📗","AI Field Guide 2027","Layer-by-layer guides: Python, AI/ML, ML algorithms, LLMs, RAG, LangChain, MCP and LLM gateways",REPOS.guides],["🤖","Agents Simplified","Ten production-style AI agent playbooks for builders, architects and business leaders",REPOS.agents]].map(([i,t,d,u])=>`<a class="card glink" href="${u}" target="_blank" rel="noopener noreferrer"><span style="font-size:28px">${i}</span><h3 style="font-size:17px">${t}</h3><p class="small">${d}</p><span class="small" style="color:var(--brand);font-weight:700">Open on GitHub ↗</span></a>`).join("");$("faculty-grid").innerHTML=faculty.map(f=>`<article class="card fac"><div class="fac-avatar">${f.name.split(" ").map(x=>x[0]).join("")}</div><span class="tag">${f.title.toUpperCase()}</span><h3>${esc(f.name)}</h3><p>${f.title} · AI Virtual University</p><p class="small">Teaching, mentoring and capstone guidance across the university's AI programs. Full professional profile on LinkedIn.</p><a class="btn-li" href="${f.url}" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> View LinkedIn profile</a>${f.posts?`<br><a class="btn-posts" href="${f.posts}" target="_blank" rel="noopener noreferrer">📝 Recent posts ↗</a> <button class="btn-posts" type="button" onclick="togglePosts(true)">📊 More details</button>`:""}${f.resume?` <button class="btn-posts btn-resume" type="button" onclick="openResume()">📄 Resume</button>`:""}</article>`).join("")}
 
+
+/* ---------- GLOSSARY TABLE ---------- */
+let glCat="";
+function renderGlossary(){const q=($("gl-search").value||"").toLowerCase().trim(),catName=Object.fromEntries(glossaryCats);
+ $("gl-chips").innerHTML=[["","📚 All"],...glossaryCats].map(([k,n])=>`<button type="button" class="${glCat===k?"on":""}" aria-pressed="${glCat===k}" onclick="glCat='${k}';renderGlossary()">${n}<small>${k?glossary.filter(g=>g[0]===k).length:glossary.length}</small></button>`).join("");
+ const rows=glossary.map((g,i)=>[...g,i+1]).filter(([c,t,d])=>(!glCat||c===glCat)&&(!q||(t+" "+d).toLowerCase().includes(q)));
+ let last="",html="";rows.forEach(([c,t,d,n])=>{if(c!==last){html+=`<tr class="gl-group"><td colspan="4">${catName[c]}</td></tr>`;last=c}html+=`<tr><td>${n}</td><td>${esc(t)}</td><td>${esc(d)}</td><td><span class="tag">${catName[c].split(" ").slice(1).join(" ")}</span></td></tr>`});
+ $("glossary").innerHTML=html||`<tr><td colspan="4" class="small">No terms match “${esc(q)}”.</td></tr>`;
+ $("gl-count").textContent=`Showing ${rows.length} of ${glossary.length} terms`}
 
 /* ---------- FACULTY POSTS ---------- */
 const fmtV=n=>n.toLocaleString("en-US");
