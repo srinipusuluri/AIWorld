@@ -307,7 +307,14 @@ button.btn-posts{background:transparent;font:inherit;font-weight:700;cursor:poin
 .cert .sig b{color:var(--ink);font-size:12.5px}
 .cert .sign{position:absolute;left:0;right:0;bottom:calc(100% + 2px);font:italic 600 30px "Snell Roundhand","Apple Chancery","Brush Script MT","Segoe Script","Lucida Handwriting","Zapfino",cursive;color:#1e3a8a;white-space:nowrap;line-height:1.1}
 [data-theme="dark"] .cert .sign{color:#93b4ff}
-.cert .sig{margin-top:54px}
+.cert .sig{margin-top:54px;align-items:flex-end}
+.cert>*{position:relative;z-index:1}
+.cert .cert-wm{position:absolute;z-index:0;left:50%;top:50%;width:58%;max-width:340px;height:auto;transform:translate(-50%,-50%);opacity:.10;border-radius:50%;filter:grayscale(1) sepia(1) saturate(4) hue-rotate(-8deg) brightness(1.2);-webkit-mask-image:radial-gradient(circle,#000 30%,transparent 66%);mask-image:radial-gradient(circle,#000 30%,transparent 66%);pointer-events:none}
+.cert .sig div.cert-seal{order:2;border:0;padding:0;min-width:0;width:92px;height:92px;flex:none;border-radius:50%;display:grid;place-items:center;margin-bottom:-14px;
+ background:repeating-conic-gradient(#b8871f 0 7.5deg,#d9ac45 7.5deg 15deg);
+ box-shadow:3px 5px 10px rgba(80,55,5,.45),inset 0 0 0 4px #f0d27a,inset 0 0 0 6px #8c650f}
+.cert .sig div.cert-seal img{width:70px;height:70px;border-radius:50%;object-fit:cover;filter:grayscale(1) sepia(1) saturate(3.5) hue-rotate(-8deg) brightness(1.15) contrast(1.05);box-shadow:inset 0 0 0 2px #fff3c8,0 0 0 2px #fff3c8}
+.cert .sig>div:nth-child(2){order:1}.cert .sig>div:nth-child(3){order:3}
 .req{display:flex;gap:8px;align-items:center;margin:6px 0}
 .req .ok{color:var(--ok);font-weight:800}
 .req .no{color:var(--bad-ink);font-weight:800}
@@ -612,6 +619,7 @@ body.locked .app{display:none}
    <p class="small">Certificates are generated in this browser and are not verified credentials.</p>
   </div>
   <div class="cert" id="certificate-preview">
+   <img class="cert-wm" data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" aria-hidden="true">
    <img data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
    <div class="tag" style="margin-top:8px">AI VIRTUAL UNIVERSITY • CERTIFICATE OF COMPLETION</div>
    <h2>Certificate of Completion</h2>
@@ -621,7 +629,7 @@ body.locked .app{display:none}
    <h3 id="cert-course-preview">—</h3>
    <p class="small" id="cert-detail"></p>
    <p id="cert-date" class="small"></p>
-   <div class="sig"><div><span class="sign">Srini Pusuluri</span><b>Srini Pusuluri</b><br>Program Director</div><div><span class="sign">Geeta Pusuluri</span><b>Geeta Pusuluri</b><br>Academic Registrar</div></div>
+   <div class="sig"><div class="cert-seal" aria-label="AI Virtual University gold seal"><img data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""></div><div><span class="sign">Srini Pusuluri</span><b>Srini Pusuluri</b><br>Program Director</div><div><span class="sign">Geeta Pusuluri</span><b>Geeta Pusuluri</b><br>Academic Registrar</div></div>
    <p class="small" style="margin-top:14px">Independent virtual learning program • Non-accredited</p>
    <button class="outline print-hide" onclick="window.print()">🖨️ Print / Save as PDF</button>
   </div>
@@ -1813,9 +1821,21 @@ const SIG_FONT='italic 600 86px '+'"Snell Roundhand","Apple Chancery","Brush Scr
 async function sigJpeg(name){try{await document.fonts.ready}catch(e){}const c=document.createElement("canvas");c.width=1200;c.height=300;const x=c.getContext("2d");x.font=SIG_FONT.replace("86px","136px");x.fillStyle="#000";x.textAlign="center";x.textBaseline="alphabetic";let s=136;while(x.measureText(name).width>c.width-60&&s>60){s-=6;x.font=SIG_FONT.replace("86px",s+"px")}x.fillText(name,c.width/2,200);
  const d=x.getImageData(0,0,c.width,c.height).data,rb=Math.ceil(c.width/8),u=new Uint8Array(rb*c.height);for(let yy=0;yy<c.height;yy++)for(let xx=0;xx<c.width;xx++)if(d[(yy*c.width+xx)*4+3]>100)u[yy*rb+(xx>>3)]|=0x80>>(xx&7);return {u,w:c.width,h:c.height,mask:true}}
 const SIGNERS=[{name:"Srini Pusuluri",role:"Program Director",cx:235},{name:"Geeta Pusuluri",role:"Academic Registrar",cx:607}];
-async function downloadCertificatePDF(c){const W=842,H=595,jpg=await logoJpeg();const sigImgs=await Promise.all(SIGNERS.map(s=>sigJpeg(s.name)));
+/* Gold-foil version of the logo: map brightness onto a dark-to-light gold ramp (for the seal and watermark) */
+function goldLogoJpeg(){return new Promise(res=>{const img=new Image();img.onload=()=>{const N=320,c=document.createElement("canvas");c.width=c.height=N;const x=c.getContext("2d");x.drawImage(img,0,0,N,N);const im=x.getImageData(0,0,N,N),d=im.data;
+ const lo=[92,62,10],mid=[201,152,46],hi=[255,236,170];
+ for(let i=0;i<d.length;i+=4){let L=(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])/255;L=Math.min(1,Math.pow(L,0.75)*1.15);const t=L<0.5?L/0.5:(L-0.5)/0.5,A=L<0.5?lo:mid,B=L<0.5?mid:hi;for(let k=0;k<3;k++)d[i+k]=Math.round(A[k]+(B[k]-A[k])*t)}
+ x.putImageData(im,0,0);const b=atob(c.toDataURL("image/jpeg",.92).split(",")[1]);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);res({u,w:N,h:N})};img.onerror=()=>res(null);img.src=document.querySelector(".brand img").src})}
+/* Watermark mask: only the bright strokes of the logo (cap, book, network) become ink; the dark background disappears */
+function logoMask(){return new Promise(res=>{const img=new Image();img.onload=()=>{const N=600,c=document.createElement("canvas");c.width=c.height=N;const x=c.getContext("2d");x.drawImage(img,0,0,N,N);const d=x.getImageData(0,0,N,N).data,rb=Math.ceil(N/8),u=new Uint8Array(rb*N);
+ for(let yy=0;yy<N;yy++)for(let xx=0;xx<N;xx++){const i=(yy*N+xx)*4,L=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];if(L>150)u[yy*rb+(xx>>3)]|=0x80>>(xx&7)}res({u,w:N,h:N,mask:true})};img.onerror=()=>res(null);img.src=document.querySelector(".brand img").src})}
+/* PDF path helpers for the seal */
+const pCircle=(cx,cy,r)=>{const k=0.5523*r;return `${cx+r} ${cy} m ${cx+r} ${cy+k} ${cx+k} ${cy+r} ${cx} ${cy+r} c ${cx-k} ${cy+r} ${cx-r} ${cy+k} ${cx-r} ${cy} c ${cx-r} ${cy-k} ${cx-k} ${cy-r} ${cx} ${cy-r} c ${cx+k} ${cy-r} ${cx+r} ${cy-k} ${cx+r} ${cy} c h`};
+const pStar=(cx,cy,ro,ri,n)=>{let s="";for(let i=0;i<n*2;i++){const r=i%2?ri:ro,t=Math.PI*i/n;s+=`${(cx+r*Math.cos(t)).toFixed(2)} ${(cy+r*Math.sin(t)).toFixed(2)} ${i?"l":"m"} `}return s+"h"};
+async function downloadCertificatePDF(c){const W=842,H=595,jpg=await logoJpeg();const sigImgs=await Promise.all(SIGNERS.map(s=>sigJpeg(s.name)));const gold=await goldLogoJpeg();const wm=await logoMask();
  const ops=[];const center=(t,y,size,font,rgb)=>{while(size>7&&tw(t,size,font)>W-120)size-=1;ops.push(`BT ${rgb} rg /${font} ${size} Tf ${((W-tw(t,size,font))/2).toFixed(2)} ${y} Td ${pdfStr(t)} Tj ET`)};
  ops.push("0.992 0.984 0.957 rg 0 0 842 595 re f");
+ if(wm)ops.push("q /GSw gs 0.72 0.55 0.16 rg 300 0 0 300 271 145 cm /WM Do Q");
  ops.push("0.663 0.514 0.125 RG 7 w 22 22 798 551 re S 1.2 w 36 36 770 523 re S");
  ops.push("0.063 0.165 0.369 rg 36 505 770 54 re f");
  center("AI VIRTUAL UNIVERSITY",524,20,"F2","1 1 1");
@@ -1830,15 +1850,24 @@ async function downloadCertificatePDF(c){const W=842,H=595,jpg=await logoJpeg();
  center(`Exam answer code: ${c.code}   |   Certificate ID: ${c.id}   |   Issued: ${c.date.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}`,180,10,"F1","0.36 0.42 0.53");
  
  SIGNERS.forEach((s,i)=>{const w=230,h=w*sigImgs[i].h/sigImgs[i].w;ops.push(`0.118 0.227 0.541 rg q ${w} 0 0 ${h.toFixed(2)} ${s.cx-w/2} 104 cm /Sig${i+1} Do Q`);ops.push(`BT 0.08 0.13 0.24 rg /F2 10 Tf ${(s.cx-tw(s.name,10,"F2")/2).toFixed(2)} 103 Td ${pdfStr(s.name)} Tj ET`);ops.push(`BT 0.36 0.42 0.53 rg /F1 9 Tf ${(s.cx-tw(s.role,9,"F1")/2).toFixed(2)} 90 Td ${pdfStr(s.role)} Tj ET`)});ops.push("0.36 0.42 0.53 RG 0.8 w 140 118 m 330 118 l S 512 118 m 702 118 l S");
+ if(gold){const X=421,Y=121;
+  ops.push(`q /GSs gs 0.25 0.17 0.02 rg ${pStar(X+3,Y-4,50,44,24)} f Q`);           /* projection: soft drop shadow */
+  ops.push(`0.71 0.53 0.13 rg ${pStar(X,Y,50,44,24)} f`);                            /* gold starburst edge */
+  ops.push(`0.93 0.80 0.43 rg ${pCircle(X,Y,42)} f`);                                /* bevel highlight */
+  ops.push(`0.55 0.40 0.08 rg ${pCircle(X,Y,39.5)} f`);                              /* bevel shade */
+  ops.push(`q ${pCircle(X,Y,37.5)} W n 76 0 0 76 ${X-38} ${Y-38} cm /Gold Do Q`);   /* gold-foil logo, clipped round */
+  ops.push(`1 0.95 0.78 RG 1.1 w ${pCircle(X,Y,37.5)} S`);                          /* inner light ring */
+  ops.push(`0.45 0.32 0.05 RG 0.8 w ${pCircle(X,Y,44.5)} S`);                       /* outer dark ring */
+ }
  
  center("Independent virtual learning program - Non-accredited - Admissions 2027",58,9,"F1","0.5 0.55 0.62");
  const content=ops.join("\n");
  const enc=s=>{const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i)&255;return u};
  const objs=[];
- const imgs=[...(jpg?[{n:"Im1",u:jpg,w:256,h:256}]:[]),...sigImgs.map((s,i)=>({n:"Sig"+(i+1),u:s.u,w:s.w,h:s.h,mask:!!s.mask}))];
+ const imgs=[...(jpg?[{n:"Im1",u:jpg,w:256,h:256}]:[]),...sigImgs.map((s,i)=>({n:"Sig"+(i+1),u:s.u,w:s.w,h:s.h,mask:!!s.mask})),...(gold?[{n:"Gold",u:gold.u,w:gold.w,h:gold.h}]:[]),...(wm?[{n:"WM",u:wm.u,w:wm.w,h:wm.h,mask:true}]:[])];
  objs.push(enc("<< /Type /Catalog /Pages 2 0 R >>"));
  objs.push(enc("<< /Type /Pages /Kids [3 0 R] /Count 1 >>"));
- objs.push(enc(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R >>${" /XObject << "+imgs.map((im,i)=>`/${im.n} ${8+i} 0 R`).join(" ")+" >>"} >> /Contents 4 0 R >>`));
+ objs.push(enc(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /ExtGState << /GSw << /ca 0.10 >> /GSs << /ca 0.30 >> >> /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R >>${" /XObject << "+imgs.map((im,i)=>`/${im.n} ${8+i} 0 R`).join(" ")+" >>"} >> /Contents 4 0 R >>`));
  objs.push(enc(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`));
  objs.push(enc("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"));
  objs.push(enc("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"));
