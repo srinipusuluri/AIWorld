@@ -296,7 +296,11 @@ button.btn-posts{background:transparent;font:inherit;font-weight:700;cursor:poin
 .cert h2{font-family:Georgia,serif;font-size:30px;margin:10px 0}
 .cert .who{font-family:Georgia,serif;font-size:26px;margin:6px 0;color:var(--brand)}
 .cert .sig{display:flex;justify-content:space-around;margin-top:20px;font-size:12px;color:var(--muted)}
-.cert .sig div{border-top:1px solid var(--muted);padding-top:6px;min-width:150px}
+.cert .sig div{border-top:1px solid var(--muted);padding-top:6px;min-width:170px;position:relative}
+.cert .sig b{color:var(--ink);font-size:12.5px}
+.cert .sign{position:absolute;left:0;right:0;bottom:calc(100% + 2px);font:italic 600 30px "Snell Roundhand","Apple Chancery","Brush Script MT","Segoe Script","Lucida Handwriting","Zapfino",cursive;color:#1e3a8a;white-space:nowrap;line-height:1.1}
+[data-theme="dark"] .cert .sign{color:#93b4ff}
+.cert .sig{margin-top:54px}
 .req{display:flex;gap:8px;align-items:center;margin:6px 0}
 .req .ok{color:var(--ok);font-weight:800}
 .req .no{color:var(--bad-ink);font-weight:800}
@@ -610,7 +614,7 @@ body.locked .app{display:none}
    <h3 id="cert-course-preview">—</h3>
    <p class="small" id="cert-detail"></p>
    <p id="cert-date" class="small"></p>
-   <div class="sig"><div>Program Director</div><div>Academic Registrar</div></div>
+   <div class="sig"><div><span class="sign">Srini Pusuluri</span><b>Srini Pusuluri</b><br>Program Director</div><div><span class="sign">Geeta Pusuluri</span><b>Geeta Pusuluri</b><br>Academic Registrar</div></div>
    <p class="small" style="margin-top:14px">Independent virtual learning program • Non-accredited</p>
    <button class="outline print-hide" onclick="window.print()">🖨️ Print / Save as PDF</button>
   </div>
@@ -1777,7 +1781,11 @@ function pdfStr(s){return "("+pdfSafe(s).replace(/\\/g,"\\\\").replace(/\(/g,"\\
 const _cv=document.createElement("canvas").getContext("2d");
 function tw(text,size,font){_cv.font=`${font==="F3"?"italic bold":font==="F2"?"bold":""} ${size}px ${font==="F3"?"'Times New Roman',Times,serif":"Helvetica,Arial,sans-serif"}`;return _cv.measureText(pdfSafe(text)).width}
 function logoJpeg(){return new Promise(res=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,256,256);x.drawImage(img,0,0,256,256);const b=atob(c.toDataURL("image/jpeg",.92).split(",")[1]);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);res(u)};img.onerror=()=>res(null);img.src=document.querySelector(".brand img").src})}
-async function downloadCertificatePDF(c){const W=842,H=595,jpg=await logoJpeg();
+const SIG_FONT='italic 600 86px '+'"Snell Roundhand","Apple Chancery","Brush Script MT","Segoe Script","Lucida Handwriting","Zapfino",cursive';
+async function sigJpeg(name){try{await document.fonts.ready}catch(e){}const c=document.createElement("canvas");c.width=1200;c.height=300;const x=c.getContext("2d");x.font=SIG_FONT.replace("86px","136px");x.fillStyle="#000";x.textAlign="center";x.textBaseline="alphabetic";let s=136;while(x.measureText(name).width>c.width-60&&s>60){s-=6;x.font=SIG_FONT.replace("86px",s+"px")}x.fillText(name,c.width/2,200);
+ const d=x.getImageData(0,0,c.width,c.height).data,rb=Math.ceil(c.width/8),u=new Uint8Array(rb*c.height);for(let yy=0;yy<c.height;yy++)for(let xx=0;xx<c.width;xx++)if(d[(yy*c.width+xx)*4+3]>100)u[yy*rb+(xx>>3)]|=0x80>>(xx&7);return {u,w:c.width,h:c.height,mask:true}}
+const SIGNERS=[{name:"Srini Pusuluri",role:"Program Director",cx:235},{name:"Geeta Pusuluri",role:"Academic Registrar",cx:607}];
+async function downloadCertificatePDF(c){const W=842,H=595,jpg=await logoJpeg();const sigImgs=await Promise.all(SIGNERS.map(s=>sigJpeg(s.name)));
  const ops=[];const center=(t,y,size,font,rgb)=>{while(size>7&&tw(t,size,font)>W-120)size-=1;ops.push(`BT ${rgb} rg /${font} ${size} Tf ${((W-tw(t,size,font))/2).toFixed(2)} ${y} Td ${pdfStr(t)} Tj ET`)};
  ops.push("0.992 0.984 0.957 rg 0 0 842 595 re f");
  ops.push("0.663 0.514 0.125 RG 7 w 22 22 798 551 re S 1.2 w 36 36 770 523 re S");
@@ -1792,21 +1800,22 @@ async function downloadCertificatePDF(c){const W=842,H=595,jpg=await logoJpeg();
  center(c.program,236,22,"F2","0.078 0.129 0.239");
  center(c.detail,211,11,"F1","0.36 0.42 0.53");
  center(`Exam answer code: ${c.code}   |   Certificate ID: ${c.id}   |   Issued: ${c.date.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}`,180,10,"F1","0.36 0.42 0.53");
- ops.push("0.36 0.42 0.53 RG 0.8 w 140 118 m 330 118 l S 512 118 m 702 118 l S");
- ops.push(`BT 0.36 0.42 0.53 rg /F1 10 Tf ${(235-tw("Program Director",10,"F1")/2).toFixed(2)} 103 Td (Program Director) Tj ET`);
- ops.push(`BT 0.36 0.42 0.53 rg /F1 10 Tf ${(607-tw("Academic Registrar",10,"F1")/2).toFixed(2)} 103 Td (Academic Registrar) Tj ET`);
+ 
+ SIGNERS.forEach((s,i)=>{const w=230,h=w*sigImgs[i].h/sigImgs[i].w;ops.push(`0.118 0.227 0.541 rg q ${w} 0 0 ${h.toFixed(2)} ${s.cx-w/2} 104 cm /Sig${i+1} Do Q`);ops.push(`BT 0.08 0.13 0.24 rg /F2 10 Tf ${(s.cx-tw(s.name,10,"F2")/2).toFixed(2)} 103 Td ${pdfStr(s.name)} Tj ET`);ops.push(`BT 0.36 0.42 0.53 rg /F1 9 Tf ${(s.cx-tw(s.role,9,"F1")/2).toFixed(2)} 90 Td ${pdfStr(s.role)} Tj ET`)});ops.push("0.36 0.42 0.53 RG 0.8 w 140 118 m 330 118 l S 512 118 m 702 118 l S");
+ 
  center("Independent virtual learning program - Non-accredited - Admissions 2027",58,9,"F1","0.5 0.55 0.62");
  const content=ops.join("\n");
  const enc=s=>{const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i)&255;return u};
  const objs=[];
+ const imgs=[...(jpg?[{n:"Im1",u:jpg,w:256,h:256}]:[]),...sigImgs.map((s,i)=>({n:"Sig"+(i+1),u:s.u,w:s.w,h:s.h,mask:!!s.mask}))];
  objs.push(enc("<< /Type /Catalog /Pages 2 0 R >>"));
  objs.push(enc("<< /Type /Pages /Kids [3 0 R] /Count 1 >>"));
- objs.push(enc(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R >>${jpg?" /XObject << /Im1 8 0 R >>":""} >> /Contents 4 0 R >>`));
+ objs.push(enc(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R >>${" /XObject << "+imgs.map((im,i)=>`/${im.n} ${8+i} 0 R`).join(" ")+" >>"} >> /Contents 4 0 R >>`));
  objs.push(enc(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`));
  objs.push(enc("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"));
  objs.push(enc("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"));
  objs.push(enc("<< /Type /Font /Subtype /Type1 /BaseFont /Times-BoldItalic /Encoding /WinAnsiEncoding >>"));
- if(jpg){const head=enc(`<< /Type /XObject /Subtype /Image /Width 256 /Height 256 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`),tail=enc("\nendstream");const u=new Uint8Array(head.length+jpg.length+tail.length);u.set(head);u.set(jpg,head.length);u.set(tail,head.length+jpg.length);objs.push(u)}
+ imgs.forEach(im=>{const head=enc(im.mask?`<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ImageMask true /BitsPerComponent 1 /Decode [1 0] /Length ${im.u.length} >>\nstream\n`:`<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.u.length} >>\nstream\n`),tail=enc("\nendstream");const u=new Uint8Array(head.length+im.u.length+tail.length);u.set(head);u.set(im.u,head.length);u.set(tail,head.length+im.u.length);objs.push(u)});
  objs.push(enc(`<< /Title ${pdfStr("Certificate - "+c.program)} /Author (AI Virtual University) /Creator (AI Virtual University portal) >>`));const infoN=objs.length;
  const parts=[enc("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n")];let off=parts[0].length;const offs=[];
  objs.forEach((o,i)=>{offs.push(off);const h=enc(`${i+1} 0 obj\n`),t=enc("\nendobj\n");parts.push(h,o,t);off+=h.length+o.length+t.length});
