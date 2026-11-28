@@ -32,7 +32,7 @@ To change the code, edit `const ACCESS_CODE="2027";` in `index.html`.
 | Area | What it includes |
 |---|---|
 | **Home** | Progress stats, a "Continue learning" card, the learning journey, featured tracks and a glossary |
-| **Programs** | 12 multi-course programs with search and level filters, plus a career role map |
+| **Programs** | 16 multi-course programs with search and level filters, plus a career role map |
 | **Classroom** | Each program's courses and lessons: summary, practice task, mark-complete checkbox and progress bar. Courses and matching lessons link to the **AI Field Guide 2027**, each program lists its faculty books, and capstones link to sample **agent playbooks** |
 | **Library** | The faculty book series, the field guides and the agent playbooks, followed by every external book, paper, course and doc. Filterable by program and type |
 | **Exams** | A 5-question exam per program with explanations. 4/5 is a pass, and the best score is kept |
@@ -50,10 +50,14 @@ To change the code, edit `const ACCESS_CODE="2027";` in `index.html`.
 | # | Program | Level |
 |---|---|---|
 | 1 | AI & Mathematics Foundations | Foundation |
+| 1a | Python Programming | Foundation |
+| 1b | TypeScript Programming | Foundation |
 | 2 | Machine Learning | Foundation |
 | 3 | Neural Networks & Deep Learning | Intermediate |
 | 4 | Generative AI & LLMs | Intermediate |
 | 5 | AI Agents & Multi-Agent Systems | Advanced |
+| 5a | AI Agents with LangChain & LangGraph | Advanced |
+| 5b | Claude for Admins, Developers & Architects (Admin, Developer and Architect tracks) | Specialization |
 | 6 | LLM Building, Fine-Tuning & Serving | Advanced |
 | 7 | Robotics & Intelligent Automation | Specialization |
 | 8 | Quantum Computing & Quantum AI | Specialization |
@@ -62,7 +66,7 @@ To change the code, edit `const ACCESS_CODE="2027";` in `index.html`.
 | 11 | AI Product Owner & Solution Design | Specialization |
 | 12 | AI Solution Architecture | Advanced |
 
-In total there are 66 courses and 198 lessons.
+In total there are 88 courses and 264 lessons.
 
 ## Faculty
 

@@ -331,7 +331,7 @@ body.locked .app{display:none}
 .btn-li:hover{filter:brightness(1.1)}
 [data-theme="dark"] .btn-brand,[data-theme="dark"] #to-top{color:#0d1220}
 
-@media(max-width:1360px){.nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);flex-direction:column;padding:10px 3%;border-bottom:1px solid var(--line)}.nav.open{display:flex}.menu-toggle{display:block}}
+@media(max-width:1360px){.nav{order:5;flex-basis:100%;overflow-x:auto;scrollbar-width:none;padding:4px 0 2px;border-top:1px solid var(--line)}.nav::-webkit-scrollbar{display:none}.nav button{flex:none}.menu-toggle{display:none!important}}
 @media(max-width:1100px){.foot-grid{grid-template-columns:1fr 1fr 1fr}.grid4{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.split,.split.even{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.gate-card{grid-template-columns:1fr}.gate-side{padding:26px}.gloss{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.grid,.grid4,.gloss{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}.curriculum-grid,.lesson-detail .two-col{grid-template-columns:1fr}.hero{padding:30px 5% 60px}.container{padding:22px 4%}.user-chip .uname{display:none}.brand span{display:none}.theme-dots button{width:18px;height:18px}.otp input{width:52px;height:62px}.code-reveal b{width:54px;height:68px;font-size:34px}.gate-main{padding:24px}}
@@ -348,9 +348,9 @@ body.locked .app{display:none}
    <img data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="AI Virtual University logo">
    <div class="eyebrow">Admissions open • January 2027 cohort</div>
    <h1>Welcome to AI Virtual University</h1>
-   <p>Register to unlock 12 multi-course programs, 60+ courses, 190+ subject lessons, a curated library of real textbooks and papers, program exams and completion certificates.</p>
+   <p>Register to unlock 16 multi-course programs, 85+ courses, 260+ subject lessons, a curated library of real textbooks and papers, program exams and completion certificates.</p>
    <ul>
-    <li>🧮 Foundations → 🤖 Agents → ⚛️ Quantum AI</li>
+    <li>🐍 Python &amp; TypeScript → 🦜 LangChain/LangGraph → ✳️ Claude → ⚛️ Quantum AI</li>
     <li>📚 Real reading lists: free textbooks, papers & official docs</li>
     <li>📝 Program exams with explanations</li>
     <li>🎓 Printable certificates of completion</li>
@@ -453,11 +453,11 @@ body.locked .app{display:none}
 
  <div class="section-head"><div><h2>Your AI learning journey</h2><p>Start with foundations and progress toward specialist or architect pathways.</p></div></div>
  <div class="path">
-  <div class="path-step">🧮 Math &amp; Logic<small>vectors · gradients</small></div><span class="arrow">→</span>
+  <div class="path-step">🐍 Python / TS<small>code · APIs</small></div><span class="arrow">→</span><div class="path-step">🧮 Math &amp; Logic<small>vectors · gradients</small></div><span class="arrow">→</span>
   <div class="path-step">📈 ML<small>sklearn · metrics</small></div><span class="arrow">→</span>
   <div class="path-step">🕸️ Deep Learning<small>backprop · CNNs</small></div><span class="arrow">→</span>
   <div class="path-step">✨ GenAI &amp; LLMs<small>prompts · RAG</small></div><span class="arrow">→</span>
-  <div class="path-step">🤖 Agents<small>tools · MCP</small></div><span class="arrow">→</span>
+  <div class="path-step">🤖 Agents<small>LangGraph · MCP</small></div><span class="arrow">→</span><div class="path-step">✳️ Claude<small>admin · dev · arch</small></div><span class="arrow">→</span>
   <div class="path-step">🏛️ Architecture<small>scale · govern</small></div><span class="arrow">→</span>
   <div class="path-step">⚛️ Quantum AI<small>qubits · circuits</small></div>
  </div>
@@ -488,9 +488,13 @@ body.locked .app{display:none}
  <div class="section-head"><div><h2>Career role map</h2><p>Which programs to combine for a target role.</p></div></div>
  <div class="card" style="overflow:auto"><table class="assessment-table">
   <tr><th>Target role</th><th>Core programs</th><th>Recommended add-on</th></tr>
+  <tr><td>Python / TypeScript AI Developer</td><td>Python Programming → TypeScript Programming → Generative AI &amp; LLMs</td><td>AI Agents with LangChain &amp; LangGraph</td></tr>
+  <tr><td>Claude Admin</td><td>Claude for Admins, Developers &amp; Architects (Admin track)</td><td>AI Governance</td></tr>
+  <tr><td>Claude Developer</td><td>Python or TypeScript → Claude for Admins, Developers &amp; Architects (Developer track)</td><td>AI Agents with LangChain &amp; LangGraph</td></tr>
+  <tr><td>Claude Solution Architect</td><td>Claude (Architect track) → AI Solution Architecture</td><td>Cloud &amp; MLOps</td></tr>
   <tr><td>ML Engineer</td><td>Math Foundations → Machine Learning → Deep Learning</td><td>Cloud &amp; MLOps</td></tr>
   <tr><td>LLM / GenAI Engineer</td><td>Deep Learning → Generative AI &amp; LLMs</td><td>LLM Building &amp; Serving</td></tr>
-  <tr><td>AI Agent Developer / FDE</td><td>Generative AI &amp; LLMs → AI Agents</td><td>AI Solution Architecture</td></tr>
+  <tr><td>AI Agent Developer / FDE</td><td>Generative AI &amp; LLMs → AI Agents → LangChain &amp; LangGraph</td><td>AI Solution Architecture</td></tr>
   <tr><td>AI Architect</td><td>GenAI &amp; LLMs → Cloud &amp; MLOps → AI Solution Architecture</td><td>AI Governance</td></tr>
   <tr><td>AI Product Owner</td><td>AI Product Owner &amp; Solution Design</td><td>AI Governance, Machine Learning</td></tr>
   <tr><td>Robotics Engineer</td><td>Math Foundations → Robotics</td><td>Deep Learning</td></tr>
@@ -612,7 +616,7 @@ body.locked .app{display:none}
   </div>
   <div><h4>Learn</h4><button class="flink" onclick="showView('programs')">All programs</button><button class="flink" onclick="showView('classroom')">Virtual classroom</button><button class="flink" onclick="showView('library')">Digital library</button><button class="flink" onclick="showView('exam')">Program exams</button><button class="flink" onclick="showView('certificates')">Certificates</button></div>
   <div><h4>Resources</h4><a href="https://github.com/srinipusuluri/ai_books" target="_blank" rel="noopener noreferrer">AI Simplified books</a><a href="https://github.com/srinipusuluri/ai-field-guide-2027" target="_blank" rel="noopener noreferrer">AI Field Guide 2027</a><a href="https://github.com/srinipusuluri/agents_simplified" target="_blank" rel="noopener noreferrer">Agents Simplified</a><a href="https://srinipusuluri.github.io/ai-for-all/" target="_blank" rel="noopener noreferrer">AI For All Interactive Guide</a><a href="https://srinipusuluri.github.io/claude-learning-portal/" target="_blank" rel="noopener noreferrer">Claude Learning Portal</a><a href="https://srinipusuluri.github.io/ai-for-all/#AIJobsSearch" target="_blank" rel="noopener noreferrer">AI Job Search</a><a href="https://srinipusuluri.github.io/ai-for-all-global-university/" target="_blank" rel="noopener noreferrer">Interview AID</a><a href="https://www.linkedin.com/in/pusulurisrinivasa/recent-activity/all/" target="_blank" rel="noopener noreferrer">Faculty posts</a><a href="https://www.youtube.com/@AIQuantumSimplified" target="_blank" rel="noopener noreferrer">YouTube channel</a><a href="https://www.udemy.com/user/ai-for-all2" target="_blank" rel="noopener noreferrer">Udemy courses</a><a href="https://github.com/srinipusuluri/srini-ai-repo" target="_blank" rel="noopener noreferrer">GitHub repositories</a><a href="https://www.linkedin.com/groups/21490021/" target="_blank" rel="noopener noreferrer">LinkedIn Group</a></div>
-  <div><h4>Popular</h4><button class="flink" onclick="openCourse('genai')">Generative AI &amp; LLMs</button><button class="flink" onclick="openCourse('agents')">AI Agents</button><button class="flink" onclick="openCourse('ml')">Machine Learning</button><button class="flink" onclick="openCourse('architect')">AI Solution Architecture</button><button class="flink" onclick="openCourse('quantum')">Quantum AI</button></div>
+  <div><h4>Popular</h4><button class="flink" onclick="openCourse('claude')">Claude for Admins, Devs &amp; Architects</button><button class="flink" onclick="openCourse('langchain')">LangChain &amp; LangGraph</button><button class="flink" onclick="openCourse('python')">Python Programming</button><button class="flink" onclick="openCourse('genai')">Generative AI &amp; LLMs</button><button class="flink" onclick="openCourse('agents')">AI Agents</button><button class="flink" onclick="openCourse('ml')">Machine Learning</button><button class="flink" onclick="openCourse('architect')">AI Solution Architecture</button><button class="flink" onclick="openCourse('quantum')">Quantum AI</button></div>
   <div><h4>University</h4><button class="flink" onclick="showView('faculty')">Faculty</button><button class="flink" onclick="showView('admissions')">Admissions 2027</button><button class="flink" onclick="showView('admissions')">Academic calendar</button><button class="flink" onclick="showView('admissions')">FAQ</button><button class="flink" onclick="showView('overview')">Glossary</button></div>
   <div><h4>Stay updated</h4><p>Get cohort announcements and new course releases — register via our AI Course Registration form.</p><a class="primary join-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfeFGtb4esJx3Nbv3U7JVzWtUf_lZ5Ud0WiJrCjT--W8aEQ0A/viewform" target="_blank" rel="noopener noreferrer">✉️ Join updates →</a><a class="bug-link" href="https://docs.google.com/forms/d/e/1FAIpQLSflSKEsGiU8q5PspEzbJUZDIEfTdPLJxF7JTALF4K-ns-QdTw/viewform" target="_blank" rel="noopener noreferrer">🐞 Report a portal bug</a><p class="small" style="color:var(--foot-ink);opacity:.8;margin-top:10px">Admissions planned for January 2027.</p></div>
  </div>
@@ -644,6 +648,159 @@ body.locked .app{display:none}
 <script>document.querySelectorAll("img[data-logo]").forEach(i=>i.src=document.querySelector("link[rel=icon]").href)</script>
 <script>
 /* Program data. Subject = [title, lesson summary]. Resource = [type, title, author/org, url, free?]. Quiz = [question, options, correctIndex, explanation]. */
+const NEW_PYTHON={id:"python",icon:"🐍",name:"Python Programming",level:"Foundation",duration:"8–12 weeks",roles:"All AI pathways · Software Engineer · Data Analyst",
+desc:"Learn modern Python from first program to typed, tested code that calls data libraries and LLM APIs.",
+courses:[
+{n:"Python Fundamentals",s:[
+["Setup, interpreters and virtual environments","Install Python 3.12+, then isolate each project's dependencies in a virtual environment (venv or uv) and install packages from PyPI with pip. Run code as scripts, in the REPL, or in Jupyter notebooks."],
+["Variables, types and operators","Python is dynamically typed: int, float, str, bool and None. Use f-strings for formatting, and know that / always returns a float while // is floor division (7 // 2 == 3)."],
+["Control flow","if/elif/else, for loops over any iterable, while loops, break/continue, and structural pattern matching with match/case (Python 3.10+)."]]},
+{n:"Data Structures & Functions",s:[
+["Lists, tuples, dicts and sets","Lists are mutable sequences, tuples are immutable, dicts map keys to values and sets hold unique items. Dict and set membership checks are O(1) on average. Comprehensions build them concisely."],
+["Functions and scope","Define functions with def, default and keyword arguments, *args and **kwargs. Avoid mutable default arguments — the default object is created once and shared. Names resolve by the LEGB rule (local, enclosing, global, built-in)."],
+["Iterators and generators","A function that uses yield becomes a generator that produces values lazily, one at a time — ideal for large files and streams. The itertools module offers efficient building blocks."]]},
+{n:"Object-Oriented & Modern Python",s:[
+["Classes and dataclasses","Classes bundle state and behaviour with __init__, methods and inheritance. The @dataclass decorator generates __init__, __repr__ and equality for data-holding classes."],
+["Type hints and static checking","Annotations (PEP 484) such as list[str] and str | None document intent; mypy or pyright check them before you run. Pydantic validates data against type hints at runtime."],
+["Modules, packages and pyproject.toml","Organise code into modules and packages, guard script entry points with if __name__ == \"__main__\", and declare project metadata and dependencies in pyproject.toml."]]},
+{n:"Files, Errors & Testing",s:[
+["Exceptions and context managers","Handle errors with try/except/else/finally and raise specific exceptions. The with statement guarantees resources such as files are closed, even when an exception occurs."],
+["Files, JSON and CSV","Use pathlib for paths, open files with an explicit encoding, and read or write structured data with the json and csv modules."],
+["Testing with pytest","Write plain assert-based tests, share setup with fixtures, and cover many inputs with @pytest.mark.parametrize. Run tests on every change."]]},
+{n:"Python for AI",s:[
+["NumPy and pandas","NumPy provides fast vectorised arrays; pandas DataFrames load, clean, group and join tabular data."],
+["HTTP APIs and async","Call REST APIs with requests or httpx and parse JSON. asyncio with async/await runs many I/O-bound calls concurrently."],
+["Calling an LLM from Python","Use an official SDK (e.g. anthropic or openai), keep API keys in environment variables, handle rate-limit errors with retries, and parse structured output into Pydantic models."]]}],
+res:[["docs","The Python Tutorial","Python Software Foundation","https://docs.python.org/3/tutorial/",1],
+["book","Automate the Boring Stuff with Python (3rd ed.)","Al Sweigart (No Starch Press)","https://automatetheboringstuff.com/",1],
+["book","Fluent Python (2nd ed.)","Luciano Ramalho (O'Reilly, 2022)","https://www.oreilly.com/library/view/fluent-python-2nd/9781492056348/",0],
+["course","Real Python tutorials","Real Python","https://realpython.com/",1],
+["docs","pytest documentation","pytest-dev","https://docs.pytest.org/",1],
+["docs","pandas: Getting started","pandas","https://pandas.pydata.org/docs/getting_started/index.html",1]],
+project:"Build a typed, tested Python CLI that loads a CSV or JSON dataset, cleans it with pandas, asks an LLM API to summarise it, and ships as a package with pyproject.toml and pytest tests.",
+quiz:[["In Python 3, what does 7 // 2 evaluate to?",["3.5","3","4","3.0 always"],1,"// is floor division on integers, giving 3. A plain / would give 3.5."],
+["Why should you avoid def f(items=[]):?",["Lists are not allowed as parameters","The default list is created once and shared across calls","It causes a syntax error","It makes the function slower"],1,"Default values are evaluated once at definition time, so mutations leak between calls. Use None and create the list inside."],
+["Which built-in type gives O(1) average-time membership checks?",["list","tuple","set","str"],2,"Sets (and dict keys) are hash-based; checking `x in my_list` is O(n)."],
+["What does a with open(...) as f: block guarantee?",["The file is read into memory","The file is closed when the block exits, even on an exception","The file is encrypted","The file is opened in binary mode"],1,"Context managers run their cleanup in __exit__, whatever happens inside the block."],
+["A function containing yield is…",["An error","A generator that produces values lazily","A coroutine that must be awaited","A class"],1,"Calling it returns a generator object that yields one value at a time."]]};
+
+const NEW_TS={id:"typescript",icon:"🟦",name:"TypeScript Programming",level:"Foundation",duration:"8–12 weeks",roles:"Full-Stack AI Developer · AI Agent Developer",
+desc:"Write safe, typed JavaScript for Node.js APIs, AI apps, tool calling and MCP servers.",
+courses:[
+{n:"TypeScript Fundamentals",s:[
+["Why TypeScript","TypeScript is a typed superset of JavaScript that the compiler (tsc) checks and then compiles to plain JavaScript. It catches mistakes before runtime; the types themselves are erased from the output."],
+["Setup and tsconfig","Install Node.js, run tsc --init, and turn on \"strict\": true. Run files directly during development with tsx, and use ES modules (import/export)."],
+["Primitive types and inference","string, number, boolean, null, undefined, arrays and tuples. Let the compiler infer types where obvious. Prefer unknown over any: unknown forces you to check a value before using it."]]},
+{n:"Types in Depth",s:[
+["Interfaces and type aliases","Describe object shapes with interfaces or type aliases, including optional (?) and readonly properties. Interfaces can be extended; aliases can also name unions and other composed types."],
+["Unions, literal types and narrowing","A union like string | number holds either type. Discriminated unions share a literal field (e.g. kind: \"circle\" | \"square\") so the compiler can narrow; typeof, in and instanceof checks narrow too."],
+["Generics and utility types","Generics (<T>) write reusable, type-safe functions and classes, with constraints via extends. Built-in utility types such as Partial, Pick, Omit, Record and ReturnType transform existing types."]]},
+{n:"Async & Node.js",s:[
+["Promises and async/await","JavaScript runs on a single-threaded event loop. async/await makes promise code read sequentially; Promise.all runs independent operations concurrently and rejects if any one rejects."],
+["Modules and npm packages","Manage dependencies in package.json with npm or pnpm. Many JavaScript libraries ship their own types; others have community types in @types/* packages."],
+["Building HTTP APIs","Build typed REST endpoints with Express or Fastify, validate inputs, and read configuration from environment variables."]]},
+{n:"Validation, Testing & Tooling",s:[
+["Runtime validation with Zod","Because types disappear at runtime, validate external data (requests, API responses, LLM output) with a schema library such as Zod, and derive the static type with z.infer."],
+["Testing with Vitest","Write unit tests with Vitest (or Jest), mock dependencies, and run tsc --noEmit in CI so type errors fail the build."],
+["Linting and formatting","Use ESLint with typescript-eslint to catch risky patterns, and Prettier for consistent formatting."]]},
+{n:"TypeScript for AI Apps",s:[
+["Calling LLM APIs from TypeScript","Use official SDKs such as @anthropic-ai/sdk or openai, stream tokens to the UI, and keep API keys on the server — never in browser code."],
+["Typed tool calling","Describe tools to the model with JSON Schema (which can be generated from Zod), then validate the model's arguments before executing anything."],
+["Building an MCP server in TypeScript","The official @modelcontextprotocol/sdk package lets you expose tools and resources from a TypeScript MCP server, typically over the stdio transport for local clients."]]}],
+res:[["docs","The TypeScript Handbook","Microsoft / typescriptlang.org","https://www.typescriptlang.org/docs/handbook/intro.html",1],
+["course","Total TypeScript (free tutorials)","Matt Pocock","https://www.totaltypescript.com/",1],
+["book","Effective TypeScript (2nd ed.)","Dan Vanderkam (O'Reilly, 2024)","https://effectivetypescript.com/",0],
+["docs","Zod documentation","Zod","https://zod.dev/",1],
+["docs","Learn Node.js","OpenJS Foundation","https://nodejs.org/en/learn",1],
+["docs","MCP TypeScript SDK","Model Context Protocol (GitHub)","https://github.com/modelcontextprotocol/typescript-sdk",1]],
+project:"Build a Node.js + TypeScript AI assistant API with streaming, Zod-validated tool calls and a small MCP server that exposes one tool, covered by Vitest tests and a strict tsc check in CI.",
+quiz:[["What happens to TypeScript types at runtime?",["They are enforced by Node.js","They are erased; you need runtime validation for external data","They become JSON Schema","They slow down execution"],1,"tsc removes types when compiling to JavaScript, so data from outside must still be validated."],
+["How does unknown differ from any?",["They are identical","unknown must be narrowed or checked before use; any disables checking","any is safer","unknown only works with strings"],1,"unknown keeps type safety by forcing a check; any silently turns it off."],
+["What enables narrowing in a discriminated union?",["A shared literal property such as kind","Using any","A default export","An abstract class"],0,"Checking the shared literal field tells the compiler which member of the union you have."],
+["What does Promise.all do?",["Runs promises one after another","Waits for them concurrently and rejects as soon as any promise rejects","Ignores rejections","Cancels slow promises"],1,"Use Promise.allSettled if you need every result regardless of failures."],
+["What does Partial<User> produce?",["A type with all User properties made optional","A type with half the properties","A readonly User","An array of User"],0,"Partial maps every property to optional."]]};
+
+const NEW_LANGCHAIN={id:"langchain",icon:"🦜",name:"AI Agents with LangChain & LangGraph",level:"Advanced",duration:"10–14 weeks",roles:"AI Agent Developer · LLM Engineer",
+desc:"Build production agents with LangChain, orchestrate stateful workflows in LangGraph, and trace and evaluate them with LangSmith.",
+courses:[
+{n:"LangChain Foundations",s:[
+["Chat models and messages","LangChain gives every provider the same chat-model interface (for example via init_chat_model or provider packages such as langchain-anthropic). Conversations are lists of system, human and AI messages."],
+["Prompt templates and LCEL","ChatPromptTemplate fills variables into prompts. The LangChain Expression Language (LCEL) composes runnables with the | operator, and every chain supports invoke, batch and stream."],
+["Structured output","with_structured_output binds a Pydantic model or JSON schema so the model returns validated objects instead of free text."]]},
+{n:"Retrieval with LangChain",s:[
+["Document loaders and text splitters","Loaders ingest PDFs, web pages and other sources; RecursiveCharacterTextSplitter breaks text into chunks with a set size and overlap. In LangChain 1.0, loaders come from langchain-community and splitters from langchain-text-splitters."],
+["Embeddings and vector stores","Embed chunks and store them in a vector store such as Chroma, FAISS or pgvector, then expose it as a retriever."],
+["Building a RAG chain","Retrieve relevant chunks, format them into the prompt, generate the answer and return the source documents so answers can cite them."]]},
+{n:"Tools & Agents in LangChain",s:[
+["Defining tools","The @tool decorator turns a typed Python function into a tool: the docstring becomes its description and the type hints become its argument schema. bind_tools attaches tools to a chat model."],
+["Tool-calling agents","LangChain 1.0 (October 2025) introduced create_agent, a standard tool-calling agent loop that runs on the LangGraph runtime."],
+["Middleware and guardrails","LangChain 1.0 agents support middleware that hooks into the loop — for example to summarise long conversations, require human approval for sensitive tools, or handle PII."]]},
+{n:"LangGraph Core",s:[
+["State, nodes and edges","A StateGraph defines a typed shared state; nodes are functions that return state updates; normal and conditional edges decide what runs next. compile() turns the graph into a runnable."],
+["Reducers and message state","Reducers control how updates merge into state. The add_messages reducer appends new messages instead of overwriting the list, and MessagesState provides it ready-made."],
+["Tool nodes and routing","The prebuilt ToolNode executes tool calls from the last AI message, and tools_condition routes to it whenever the model asked for a tool — the core of a ReAct-style loop."]]},
+{n:"LangGraph Advanced",s:[
+["Persistence and memory","Compile a graph with a checkpointer (in-memory, SQLite or Postgres) and pass a thread_id to keep per-conversation memory and resume runs. A Store holds long-term memory across threads."],
+["Human-in-the-loop with interrupts","Calling interrupt() inside a node pauses the graph and surfaces a value for a person to review; the run resumes when you invoke it with Command(resume=...)."],
+["Multi-agent graphs","Compose agents as subgraphs and coordinate them with supervisor or swarm patterns, handing off control with Command(goto=...)."]]},
+{n:"Observability, Evaluation & Deployment",s:[
+["Tracing with LangSmith","Enable LangSmith tracing with environment variables to inspect every step of a run: inputs, outputs, tool calls, latency and token usage."],
+["Evaluation with datasets","Build datasets of real examples and score runs with code checks or LLM-as-judge evaluators to catch regressions before release."],
+["Deploying LangGraph apps","Serve graphs through LangSmith Deployment (formerly LangGraph Platform) or self-host them behind an API (for example FastAPI), streaming tokens and intermediate steps to clients."]]}],
+res:[["docs","LangChain documentation (Python)","LangChain","https://docs.langchain.com/oss/python/langchain/overview",1],
+["docs","LangGraph documentation (Python)","LangChain","https://docs.langchain.com/oss/python/langgraph/overview",1],
+["course","LangChain Academy: Introduction to LangGraph","LangChain","https://academy.langchain.com/",1],
+["docs","LangSmith: observability & evaluation","LangChain","https://www.langchain.com/langsmith",1],
+["paper","ReAct: Synergizing Reasoning and Acting in Language Models","Yao et al. (2022)","https://arxiv.org/abs/2210.03629",1],
+["docs","Building effective agents","Anthropic Engineering (2024)","https://www.anthropic.com/research/building-effective-agents",1]],
+project:"Build a LangGraph customer-support agent with a RAG retrieval tool, at least two action tools, checkpointer memory, a human-approval interrupt before risky actions, LangSmith tracing and an evaluation dataset.",
+quiz:[["In LCEL, what does the | operator do?",["Runs two chains in parallel","Pipes the output of one runnable into the next to form a sequence","Merges two prompts","Filters messages"],1,"prompt | model | parser builds a sequence where each step feeds the next."],
+["What is a LangGraph checkpointer for?",["Speeding up embeddings","Persisting graph state per thread so runs have memory and can resume","Validating JSON","Counting tokens"],1,"Checkpoints save state after each step, keyed by thread_id."],
+["What does interrupt() do inside a LangGraph node?",["Crashes the graph","Pauses execution for human input; you resume with Command(resume=...)","Restarts from the beginning","Skips the node"],1,"It is LangGraph's built-in human-in-the-loop mechanism."],
+["The add_messages reducer…",["Deletes old messages","Appends or merges new messages into the list instead of overwriting it","Sorts messages by time","Summarises messages"],1,"Reducers define how node updates merge into existing state."],
+["LangSmith is primarily used for…",["Hosting vector databases","Tracing, debugging and evaluating LLM applications","Training models","Writing prompts automatically"],1,"It records runs and runs evaluations over datasets."]]};
+
+const NEW_CLAUDE={id:"claude",icon:"✳️",name:"Claude for Admins, Developers & Architects",level:"Specialization",duration:"10–14 weeks",roles:"Claude Admin · Claude Developer · Claude Solution Architect",
+desc:"Three tracks in one program: roll out and govern Claude for an organisation, build with the Claude Developer Platform and Claude Code, and architect enterprise Claude solutions.",
+courses:[
+{n:"Claude Foundations",s:[
+["The Claude model family","Anthropic offers Claude in tiers that trade capability against speed and cost: Haiku (fastest, lowest cost), Sonnet (balanced, the default for most apps) and Opus (most capable). Check the models overview for current versions and context windows."],
+["Claude apps and plans","Claude is available on the web, desktop and mobile, with Free, Pro, Max, Team and Enterprise plans. Key features include Projects with shared knowledge, Artifacts, file analysis, web search and connectors."],
+["Responsible use","Follow Anthropic's Usage Policy, verify important outputs, and understand that Claude is trained with Anthropic's Constitutional AI approach to be helpful, honest and harmless."]]},
+{n:"Claude Administration (Team & Enterprise)",s:[
+["Organisation setup and identity","Admins manage members and roles in the organisation settings. Team and Enterprise support single sign-on and domain capture; Enterprise adds SCIM user provisioning, audit logs and custom data retention."],
+["Data, privacy and retention controls","By default Anthropic does not train models on Team, Enterprise or API customer data. Consumer plans (Free, Pro, Max) let users choose whether their chats are used for training. Enterprise admins can configure data retention and review audit logs."],
+["Connectors, Projects and governance","Control which connectors and integrations (such as Google Drive, Slack or custom MCP connectors) members can use, share Projects across teams, and track usage and spend."]]},
+{n:"Claude Developer Platform",s:[
+["The Messages API","Send POST /v1/messages with a model, max_tokens and a list of messages, plus an optional system prompt. Stream responses with server-sent events, using the official Python or TypeScript SDK."],
+["Tool use and structured output","Describe tools with JSON Schema; Claude replies with tool_use blocks, your code runs the tool and returns a tool_result. Anthropic also offers server tools such as web search and code execution."],
+["Prompt caching, batches and cost","Prompt caching (cache_control) reuses long, repeated prompt prefixes to cut cost and latency; the Message Batches API processes large asynchronous jobs at a 50% discount; token counting helps budget requests."]]},
+{n:"Building Agents with Claude",s:[
+["Claude Code","Claude Code is Anthropic's agentic coding tool for the terminal and IDEs. It reads project instructions from CLAUDE.md and supports slash commands, hooks, subagents, plugins and permission modes."],
+["The Claude Agent SDK","The Claude Agent SDK (renamed from the Claude Code SDK in 2025) exposes the same agent harness in Python and TypeScript for building custom agents with tools, permissions and sessions."],
+["MCP and Agent Skills","Connect Claude to external tools and data through MCP servers. Agent Skills are folders containing a SKILL.md file plus optional scripts and resources that Claude loads only when they are relevant."]]},
+{n:"Claude Solution Architecture",s:[
+["Choosing models and mechanisms","Route work by difficulty — Haiku for high-volume simple tasks, Sonnet for most applications, Opus for the hardest reasoning — and choose the right mechanism: prompting, RAG, tools, MCP or Skills."],
+["Enterprise deployment options","Use Claude through the Claude API directly or through cloud platforms including Amazon Bedrock, Google Cloud Vertex AI and Microsoft Foundry, matching data-residency, procurement and identity requirements."],
+["Security, evaluation and cost governance","Defend against prompt injection, give tools least privilege, require human approval for risky actions, keep golden datasets for model upgrades, trace every call, and enforce budgets and kill switches."]]},
+{n:"Claude Capstone (choose a track)",s:[
+["Admin track: roll out Claude to a team","Plan the workspace, SSO and roles, usage policies, approved connectors, training and adoption metrics for a real team."],
+["Developer track: build a tool-using Claude app","Build an app on the Messages API with tool use, streaming, prompt caching, retries and an evaluation set."],
+["Architect track: design an enterprise Claude platform","Design the gateway, MCP servers, deployment platform, guardrails, observability and cost model, documented with ADRs."]]}],
+res:[["docs","Claude Docs (Developer Platform)","Anthropic","https://platform.claude.com/docs/",1],
+["docs","Claude Code documentation","Anthropic","https://code.claude.com/docs/en/overview",1],
+["course","Anthropic Academy courses","Anthropic","https://anthropic.skilljar.com/",1],
+["course","Anthropic courses (GitHub)","Anthropic","https://github.com/anthropics/courses",1],
+["docs","Claude Help Center (admin & plans)","Anthropic","https://support.claude.com/",1],
+["docs","Claude Learning Portal","Srinivasa Pusuluri (Senior Faculty)","https://srinipusuluri.github.io/claude-learning-portal/",1],
+["docs","Building effective agents","Anthropic Engineering (2024)","https://www.anthropic.com/research/building-effective-agents",1]],
+project:"Complete one capstone track: an admin rollout plan, a tool-using Claude application with evaluations, or an enterprise Claude reference architecture with ADRs, threat model and cost model.",
+quiz:[["Which Claude API feature lowers cost and latency when many requests share a long, identical prompt prefix?",["Message Batches","Prompt caching","Streaming","Extended output"],1,"Prompt caching (cache_control) reuses the processed prefix across requests."],
+["What does the Message Batches API offer?",["Real-time streaming","Asynchronous processing of many requests at a 50% discount","Free fine-tuning","Higher rate limits for chat"],1,"Batches trade latency for lower cost on large offline jobs."],
+["After Claude returns a tool_use block, your application should…",["Ignore it","Run the tool and send the result back in a tool_result block","Restart the conversation","Ask Claude to repeat itself"],1,"That round trip is the core of the tool-use loop."],
+["In Claude Code, CLAUDE.md is…",["A licence file","A project memory file with instructions Claude Code reads automatically","A test report","An API key store"],1,"It carries project conventions, commands and context into each session."],
+["Agent Skills are…",["Fine-tuned model variants","Folders with a SKILL.md file and optional scripts/resources that Claude loads when relevant","Browser extensions","Billing plans"],1,"Skills package reusable expertise that loads on demand."]]};
+
 const programs=[
 {id:"math",icon:"🧮",name:"AI & Mathematics Foundations",level:"Foundation",duration:"8–12 weeks",roles:"All AI pathways",
 desc:"Build the linear algebra, probability, calculus and Python base that every AI course relies on.",
@@ -823,7 +980,7 @@ courses:[
 ["Build a business workflow agent","Automate a real workflow (e.g. support triage or invoice processing) with 3+ tools, including at least one MCP server."],
 ["Test tool failures","Inject timeouts, bad data and malicious tool output; verify retries, guardrails and human approval paths."],
 ["Present architecture and results","Present the architecture diagram, trajectory traces, success metrics, cost per task and risk controls."]]}],
-res:[["docs","Building effective agents","Anthropic Engineering (2024)","https://www.anthropic.com/engineering/building-effective-agents",1],
+res:[["docs","Building effective agents","Anthropic Engineering (2024)","https://www.anthropic.com/research/building-effective-agents",1],
 ["docs","Model Context Protocol — specification & docs","modelcontextprotocol.io","https://modelcontextprotocol.io/",1],
 ["paper","ReAct: Synergizing Reasoning and Acting in Language Models","Yao et al. (2022)","https://arxiv.org/abs/2210.03629",1],
 ["docs","LangGraph documentation","LangChain","https://docs.langchain.com/oss/python/langgraph/overview",1],
@@ -1099,6 +1256,8 @@ quiz:[["An Architecture Decision Record (ADR) typically captures…",["Only sour
 ["STRIDE is a framework for…",["Threat modeling","Model training","Prompt writing","Cost estimation"],0,"Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege."]]}
 ];
 
+programs.splice(programs.findIndex(p=>p.id==="math")+1,0,NEW_PYTHON,NEW_TS);
+programs.splice(programs.findIndex(p=>p.id==="agents")+1,0,NEW_LANGCHAIN,NEW_CLAUDE);
 const glossary=[["Token","A chunk of text (often part of a word) that LLMs read and generate; limits and prices are counted in tokens."],
 ["Embedding","A vector representing meaning, so similar texts have nearby vectors."],
 ["Gradient descent","Iteratively adjusting parameters opposite the gradient to minimise loss."],
@@ -1137,7 +1296,11 @@ const courseGuides={
  governance:[[],[],["aiml"],["gateway"],[]],
  cloud:[[],[],[],[],["gateway"],["gateway"]],
  product:[["aiml"],["llm"],["gateway"],[],[]],
- architect:[["llm"],["rag","langchain"],["mcp"],["gateway"],["gateway"],[]]};
+ architect:[["llm"],["rag","langchain"],["mcp"],["gateway"],["gateway"],[]],
+ python:[["python"],["python"],["python"],["python"],["python","aiml"]],
+ typescript:[[],[],[],[],["mcp","llm"]],
+ langchain:[["langchain"],["rag","langchain"],["langchain"],["langchain"],["langchain"],["gateway","langchain"]],
+ claude:[["llm"],[],["llm","gateway"],["mcp","langchain"],["gateway","mcp"],["mcp"]]};
 /* lesson-level guides: matched against lesson titles */
 const lessonGuideRules=[[/python|numpy|pandas|reproducible problem/i,"python"],[/tree|ensemble|svm|neighbou?r|cluster|dimensionality|linear and logistic/i,"algos"],
  [/token|transformer|attention|positional|decoder|pretrain|instruction tuning|lora|preference|fine-tun|quantiz|kv cache/i,"llm"],
@@ -1149,35 +1312,35 @@ function guidesForLesson(title){const out=[];lessonGuideRules.forEach(([re,k])=>
 /* Faculty book series (AI Simplified) */
 const books=[
  {t:"AI Simplified",d:"The foundations of AI, explained clearly from the ground up",f:"AI_Simplified_Pusuluri.pdf",i:"🤖",p:["math","ml","nn","product"]},
- {t:"AI Glossary Simplified",d:"Key AI terms and jargon decoded in plain language",f:"AIGlossary_Simplified_Pusuluri.pdf",i:"📘",p:["math","ml","product","governance"]},
- {t:"Python Simplified",d:"The programming language of AI, learned step by step",f:"Python_Simplified_Pusuluri.pdf",i:"🐍",p:["math","ml","nn","robotics","quantum"]},
- {t:"TypeScript Simplified",d:"Typed JavaScript for building reliable AI-powered apps",f:"TypeScript_Simplified_Pusuluri.pdf",i:"🟦",p:["genai","agents"]},
+ {t:"AI Glossary Simplified",d:"Key AI terms and jargon decoded in plain language",f:"AIGlossary_Simplified_Pusuluri.pdf",i:"📘",p:["math","ml","product","governance","python"]},
+ {t:"Python Simplified",d:"The programming language of AI, learned step by step",f:"Python_Simplified_Pusuluri.pdf",i:"🐍",p:["math","ml","nn","robotics","quantum","python"]},
+ {t:"TypeScript Simplified",d:"Typed JavaScript for building reliable AI-powered apps",f:"TypeScript_Simplified_Pusuluri.pdf",i:"🟦",p:["genai","agents","typescript"]},
  {t:"LLMs Simplified",d:"How large language models work: tokens, training and prompting",f:"LLMs_Simplified_Pusuluri.pdf",i:"💬",p:["genai","llmbuild","nn"]},
- {t:"RAG Simplified",d:"How AI looks things up: retrieval-augmented generation",f:"RAG_Simplified_Pusuluri.pdf",i:"🔎",p:["genai","agents","architect"]},
- {t:"MCP Simplified",d:"Model Context Protocol: how AI connects to tools and data",f:"MCP_Simplified_Pusuluri.pdf",i:"🔌",p:["agents","architect"]},
- {t:"AI Agents Simplified",d:"AI that plans, uses tools and gets tasks done on its own",f:"AIAgents_Simplified_Pusuluri.pdf",i:"🕹️",p:["agents","architect","product"]},
- {t:"LangChain Simplified",d:"Building AI apps by chaining models, prompts and tools",f:"LangChain_Simplified_Pusuluri.pdf",i:"🦜",p:["agents","genai"]},
- {t:"Claude Simplified",d:"Working with Claude, Anthropic's AI assistant, step by step",f:"Claude_Simplified_Pusuluri.pdf",i:"🧠",p:["genai","agents"]},
- {t:"AWS Simplified",d:"Cloud and AI services on Amazon Web Services",f:"AWS_Simplified_Pusuluri.pdf",i:"☁️",p:["cloud","architect"]},
+ {t:"RAG Simplified",d:"How AI looks things up: retrieval-augmented generation",f:"RAG_Simplified_Pusuluri.pdf",i:"🔎",p:["genai","agents","architect","langchain"]},
+ {t:"MCP Simplified",d:"Model Context Protocol: how AI connects to tools and data",f:"MCP_Simplified_Pusuluri.pdf",i:"🔌",p:["agents","architect","langchain","claude","typescript"]},
+ {t:"AI Agents Simplified",d:"AI that plans, uses tools and gets tasks done on its own",f:"AIAgents_Simplified_Pusuluri.pdf",i:"🕹️",p:["agents","architect","product","langchain","claude"]},
+ {t:"LangChain Simplified",d:"Building AI apps by chaining models, prompts and tools",f:"LangChain_Simplified_Pusuluri.pdf",i:"🦜",p:["agents","genai","langchain"]},
+ {t:"Claude Simplified",d:"Working with Claude, Anthropic's AI assistant, step by step",f:"Claude_Simplified_Pusuluri.pdf",i:"🧠",p:["genai","agents","claude"]},
+ {t:"AWS Simplified",d:"Cloud and AI services on Amazon Web Services",f:"AWS_Simplified_Pusuluri.pdf",i:"☁️",p:["cloud","architect","claude"]},
  {t:"Salesforce AI Simplified",d:"AI inside Salesforce and CRM, explained clearly",f:"SalesforceAI_Simplified_Pusuluri.pdf",i:"⚡",p:["product","architect","agents"]},
  {t:"AI/ML/LLM Ops Simplified",d:"From notebook to production: deploying, monitoring and operating ML and LLM systems",f:"AI_ML_LLM_Ops_Simplified_Pusuluripdf.pdf",i:"🔁",p:["cloud","llmbuild","architect"]},
- {t:"AI Engineer Interview Simplified",d:"Interview questions and answers that tie every topic together",f:"AIEngineer_Interview_Simplified_Pusuluri.pdf",i:"🎯",p:["ml","genai","agents","llmbuild","architect"]},
+ {t:"AI Engineer Interview Simplified",d:"Interview questions and answers that tie every topic together",f:"AIEngineer_Interview_Simplified_Pusuluri.pdf",i:"🎯",p:["ml","genai","agents","llmbuild","architect","python","typescript","langchain","claude"]},
  {t:"AI Landscape Simplified",d:"A big-picture map of the AI world: areas, tools and players",f:"AI_Landscape_Simplified_Pusuluri.pdf",i:"🗺️",p:["product","governance","architect","quantum","robotics"]},
  {t:"AI Explained: Learn Like a Super Student",d:"A friendly, visual introduction to AI for new learners",f:"AI_Explained_Learn_Like_a_Super_Student.pdf",i:"🌟",p:["math","ml"]}];
 const bookUrl=b=>GH+"ai_books/"+b.f;
 
 /* Agent playbooks (Agents Simplified) */
 const agentGuides=[
- {n:1,t:"Customer Help Desk Agent",a:"Service",d:"Answers, actions and a smooth handoff, 24/7 — teaches intent routing, RAG, tool calls, memory, guardrails and human handoff",f:"01_Customer_Help_Desk_Agent.pdf",p:["agents","architect","genai"]},
- {n:2,t:"Knowledge Deflection Agent",a:"Service",d:"Read-only RAG on the help center with trusted sources every time",f:"02_Knowledge_Deflection_Agent.pdf",p:["genai","agents","architect"]},
+ {n:1,t:"Customer Help Desk Agent",a:"Service",d:"Answers, actions and a smooth handoff, 24/7 — teaches intent routing, RAG, tool calls, memory, guardrails and human handoff",f:"01_Customer_Help_Desk_Agent.pdf",p:["agents","architect","genai","langchain","claude"]},
+ {n:2,t:"Knowledge Deflection Agent",a:"Service",d:"Read-only RAG on the help center with trusted sources every time",f:"02_Knowledge_Deflection_Agent.pdf",p:["genai","agents","architect","langchain","claude"]},
  {n:3,t:"Customer Case Management Agent",a:"Service back office",d:"Event-driven triage, routing, summaries and draft replies",f:"03_Customer_Case_Management_Agent.pdf",p:["agents","ml","cloud"]},
- {n:4,t:"Human Escalation Agent",a:"Safety and routing",d:"Knows when AI should step back and hands over with full context",f:"04_Human_Escalation_Agent.pdf",p:["agents","governance","product"]},
+ {n:4,t:"Human Escalation Agent",a:"Safety and routing",d:"Knows when AI should step back and hands over with full context",f:"04_Human_Escalation_Agent.pdf",p:["agents","governance","product","langchain"]},
  {n:5,t:"Lead Conversion Agent",a:"Sales",d:"Responds to every lead in minutes, qualifies honestly, books the meeting",f:"05_Lead_Conversion_Agent.pdf",p:["agents","product"]},
- {n:6,t:"Marketing Campaign Agent",a:"Marketing",d:"Multi-agent campaign builder with marketer approval at every step",f:"06_Marketing_Campaign_Agent.pdf",p:["agents","product"]},
- {n:7,t:"Product Purchase Agent",a:"Commerce",d:"A personal shopper that builds carts while customers confirm payment",f:"07_Product_Purchase_Agent.pdf",p:["agents","architect"]},
+ {n:6,t:"Marketing Campaign Agent",a:"Marketing",d:"Multi-agent campaign builder with marketer approval at every step",f:"06_Marketing_Campaign_Agent.pdf",p:["agents","product","langchain"]},
+ {n:7,t:"Product Purchase Agent",a:"Commerce",d:"A personal shopper that builds carts while customers confirm payment",f:"07_Product_Purchase_Agent.pdf",p:["agents","architect","typescript"]},
  {n:8,t:"Customer and Employee Onboarding Agent",a:"Customer success and HR",d:"Day-one-to-ninety checklist automation with owner approvals",f:"08_Customer_and_Employee_Onboarding_Agent.pdf",p:["agents","cloud"]},
  {n:9,t:"Renewal Risk Agent",a:"Customer success",d:"Churn-risk models (scikit-learn, XGBoost) that explain why and recommend save plans",f:"09_Renewal_Risk_Agent.pdf",p:["ml","agents","cloud","product"]},
- {n:10,t:"Deal Desk Agent",a:"Sales ops",d:"Compliant quotes and approvals with document AI and audit logging",f:"10_Deal_Desk_Agent.pdf",p:["agents","architect","governance"]}];
+ {n:10,t:"Deal Desk Agent",a:"Sales ops",d:"Compliant quotes and approvals with document AI and audit logging",f:"10_Deal_Desk_Agent.pdf",p:["agents","architect","governance","claude"]}];
 const agentUrl=a=>GH+"agents_simplified/"+a.f;
 
 /* ---------- Faculty posts snapshot (LinkedIn recent activity) ---------- */
@@ -1287,7 +1450,7 @@ function programCard(p){const tot=allSubjects(p).length,d=doneCount(p),pct=Math.
  return `<article class="card"><div class="course-icon">${p.icon}</div><span class="tag">${p.level.toUpperCase()} • ${p.courses.length} COURSES</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="meta"><span>⏱ ${p.duration}</span><span>🧩 ${tot} lessons</span><span>🎯 ${esc(p.roles)}</span></div><div class="bar"><i style="width:${pct}%"></i></div><div class="cardfoot"><span class="small">${d}/${tot} lessons${passed?" • ✅ exam passed":""}</span><button class="outline" onclick="openCourse('${p.id}')">Open →</button></div></article>`}
 function renderHome(){const nS=programs.reduce((n,p)=>n+allSubjects(p).length,0),nC=programs.reduce((n,p)=>n+p.courses.length,0);
  $("stat-programs").textContent=programs.length;$("stat-courses").textContent=nC;$("stat-subjects").textContent=nS;$("stat-done").textContent=totalDone();$("stat-cert").textContent=Object.values(exams).filter(x=>x.passed).length+" · "+certs.length;
- $("featured").innerHTML=["math","genai","agents","ml","architect","quantum"].map(id=>programCard(byId(id))).join("");
+ $("featured").innerHTML=["python","genai","agents","langchain","claude","architect"].map(id=>programCard(byId(id))).join("");
  $("glossary").innerHTML=glossary.map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join("");
  let p=byId((user&&user.program)||"math");const started=programs.filter(x=>doneCount(x)>0).sort((a,b)=>doneCount(b)/allSubjects(b).length-doneCount(a)/allSubjects(a).length);if(started.length)p=started[0];
  const subs=allSubjects(p),next=subs.findIndex((_,i)=>!(progress[p.id]||[])[i]),pct=Math.round(doneCount(p)/subs.length*100);
