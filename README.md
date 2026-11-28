@@ -38,6 +38,7 @@ To change the code, edit `const ACCESS_CODE="2027";` in `index.html`.
 | **Exams** | A 5-question exam per program with explanations. 4/5 is a pass, and the best score is kept |
 | **Certificates** | Enter **"Your exam answer code"** (any number) to download a landscape **PDF certificate** with name, program, code, certificate ID and date |
 | **Faculty** | Senior Faculty profiles with links to LinkedIn, a **📄 Resume** pop-up (rendered from [`Srinivasa_Pusuluri_Resume.md`](Srinivasa_Pusuluri_Resume.md), with Print and Download), a **Faculty posts & activity** section (top-performing posts plus a "More details" breakdown), and their publications |
+| **AI Jobs We Teach** | Five roles: AI Engineer, AI Data Architect, AI Product Owner, Forward Deployed Engineer and AI Architect. Includes a "who can become what" flow diagram (background → role), a fit matrix, a role comparison, and for each role its duties, skills, full and fast-track learning paths with weeks, and LinkedIn/Indeed links to live openings. Weeks are summed from the program durations |
 | **Admissions & FAQ** | The planned January 2027 cohort timeline, how admission works, and an FAQ |
 | **Themes** | Light, Dark, Ocean and Sunset, chosen from the dots in the top bar. Your choice is remembered |
 | **Footer** | Link columns, a **Join updates** button (opens the AI Course Registration form) and a privacy note |
@@ -103,6 +104,7 @@ All content is held in JavaScript arrays inside `index.html`:
 - **`glossaryCats`** and **`glossary`** hold the glossary as `[category, term, definition]` rows, kept in learning order. Each term appears once.
 - **`guides`**, **`courseGuides`** and **`lessonGuideRules`** set which field guide is linked on each course and lesson.
 - **`books`** holds the faculty book series. Each entry's `p` lists the program ids where the book appears.
+- **`jobBackgrounds`** and **`jobRoles`** hold the AI Jobs We Teach content: duties, skills, fit map, learning paths and LinkedIn search queries.
 - **`facultyPosts`** holds the LinkedIn activity snapshot shown under Faculty posts. Update `asOf` when you refresh it.
 - The resume is `Srinivasa_Pusuluri_Resume.md`, which is embedded into `index.html` at build time. If you edit the `.md` file, rebuild the page.
 - **`agentGuides`** holds the agent playbooks. Each entry's `p` lists the programs whose capstones show it.

@@ -86,6 +86,7 @@ input[type=text],input[type=email],input[type=search],select,.field{border:1px s
 .nav button[data-view="certificates"]{--tab:#a16207}[data-theme="dark"] .nav button[data-view="certificates"]{--tab:#f5c84b}
 .nav button[data-view="faculty"]{--tab:#047857}[data-theme="dark"] .nav button[data-view="faculty"]{--tab:#34d399}
 .nav button[data-view="admissions"]{--tab:#c2410c}[data-theme="dark"] .nav button[data-view="admissions"]{--tab:#ff9a6b}
+.nav button[data-view="jobs"]{--tab:#db2777}[data-theme="dark"] .nav button[data-view="jobs"]{--tab:#f472b6}
 [data-theme="dark"] .nav button.active{color:#0d1220}
 .nav-ext{display:inline-flex;align-items:center;padding:7px 10px;font-size:14px;border-radius:12px;font-weight:800;text-decoration:none;color:var(--brand);border:1px solid var(--line);white-space:nowrap}
 .nav-ext:hover{background:var(--chip);border-color:var(--brand)}
@@ -147,6 +148,29 @@ button.btn-posts{background:transparent;font:inherit;font-weight:700;cursor:poin
 .gl-table td:last-child{white-space:nowrap;width:1%}
 .gl-table tr.gl-group td{background:var(--chip);color:var(--chip-ink);font-weight:800;padding:8px 10px;font-size:13px}
 @media(max-width:700px){.gl-table td:last-child,.gl-table th:last-child{display:none}.gl-table td:nth-child(2){width:36%}}
+.jobs-flow svg{width:100%;height:auto;display:block}
+.jobs-flow .jf-node rect{fill:var(--surface2);stroke:var(--line);stroke-width:1.5}
+.jobs-flow .jf-role{cursor:pointer}
+.jobs-flow .jf-role:hover rect,.jobs-flow .jf-role:focus rect{stroke-width:3}
+.jobs-flow text{fill:var(--ink);font-family:inherit}
+.jobs-flow .jf-sub{fill:var(--muted);font-size:11px}
+.jobs-flow .jf-head{fill:var(--muted);font-size:12px;font-weight:800;letter-spacing:.08em}
+.jobs-matrix td,.jobs-matrix th{text-align:center}
+.jobs-matrix td:first-child,.jobs-matrix th:first-child{text-align:left}
+.role-card{margin-top:22px;border-top:5px solid var(--rc)}
+.role-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.role-head h2{margin:4px 0;color:var(--rc)}
+.role-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:10px}
+.skill-chip{display:inline-block;margin:3px 6px 3px 0;padding:5px 10px;border-radius:999px;font-size:12.5px;font-weight:700;background:color-mix(in srgb,var(--rc) 10%,transparent);color:var(--rc);border:1px solid color-mix(in srgb,var(--rc) 30%,transparent)}
+[data-theme="dark"] .skill-chip{color:var(--ink)}
+.path-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.path-flow button{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px;text-align:left;color:var(--ink)}
+.path-flow button:hover{border-color:var(--rc)}
+.path-flow button small{display:block;color:var(--muted);font-weight:600}
+.path-flow .pf-arrow{color:var(--rc);font-weight:900}
+.weeks-pill{display:inline-block;padding:6px 12px;border-radius:12px;background:var(--chip);color:var(--chip-ink);font-weight:800;margin:4px 6px 4px 0}
+.job-links{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:800px){.role-grid{grid-template-columns:1fr}}
 .btn-posts{display:inline-flex;gap:6px;align-items:center;margin-top:8px;padding:8px 14px;border-radius:12px;font-weight:700;text-decoration:none;color:#0a66c2;border:1px solid #bcd6f0}
 .btn-posts:hover{background:#eef5fc;border-color:#0a66c2}
 [data-theme="dark"] .btn-posts{color:#70b5f9;border-color:#1d3a5c}
@@ -358,7 +382,7 @@ body.locked .app{display:none}
 .btn-li:hover{filter:brightness(1.1)}
 [data-theme="dark"] .btn-brand,[data-theme="dark"] #to-top{color:#0d1220}
 
-@media(max-width:1360px){.nav{order:5;flex-basis:100%;overflow-x:auto;scrollbar-width:none;padding:4px 0 2px;border-top:1px solid var(--line)}.nav::-webkit-scrollbar{display:none}.nav button{flex:none}.menu-toggle{display:none!important}}
+@media(max-width:1640px){.nav{order:5;flex-basis:100%;overflow-x:auto;scrollbar-width:none;padding:4px 0 2px;border-top:1px solid var(--line)}.nav::-webkit-scrollbar{display:none}.nav button{flex:none}.menu-toggle{display:none!important}}
 @media(max-width:1100px){.foot-grid{grid-template-columns:1fr 1fr 1fr}.grid4{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.split,.split.even{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.gate-card{grid-template-columns:1fr}.gate-side{padding:26px}.gloss{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.grid,.grid4,.gloss{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}.curriculum-grid,.lesson-detail .two-col{grid-template-columns:1fr}.hero{padding:30px 5% 60px}.container{padding:22px 4%}.user-chip .uname{display:none}.brand span{display:none}.theme-dots button{width:18px;height:18px}.otp input{width:52px;height:62px}.code-reveal b{width:54px;height:68px;font-size:34px}.gate-main{padding:24px}}
@@ -440,6 +464,7 @@ body.locked .app{display:none}
   <button data-view="certificates">Certificates</button>
   <button data-view="faculty">Faculty</button>
   <button data-view="admissions">Admissions &amp; FAQ</button>
+  <button data-view="jobs">💼 AI Jobs We Teach</button>
  </nav>
  <div class="subnav" aria-label="Explore more"><span class="subnav-lbl">Explore:</span><a class="nav-ext" href="https://srinipusuluri.github.io/ai-for-all/" target="_blank" rel="noopener noreferrer">🌍 AI For All Interactive Guide ↗</a><a class="nav-ext nav-claude" href="https://srinipusuluri.github.io/claude-learning-portal/" target="_blank" rel="noopener noreferrer">✳️ CLAUDE ↗</a><a class="nav-ext nav-jobs" href="https://srinipusuluri.github.io/ai-for-all/#AIJobsSearch" target="_blank" rel="noopener noreferrer" title="AI Jobs Search on the AI For All Interactive Guide">💼 AI Job Search ↗</a><a class="nav-ext nav-interview" href="https://srinipusuluri.github.io/ai-for-all-global-university/" target="_blank" rel="noopener noreferrer" title="Interview preparation aid">🎤 Interview AID ↗</a><a class="nav-ext nav-yt" href="https://www.youtube.com/@AIQuantumSimplified" target="_blank" rel="noopener noreferrer"><svg width="18" height="13" viewBox="0 0 24 17" aria-hidden="true"><rect width="24" height="17" rx="4" fill="#ff0000"/><path d="M9.5 4.5v8l6.5-4z" fill="#fff"/></svg> YouTube ↗</a><a class="nav-ext nav-udemy" href="https://www.udemy.com/user/ai-for-all2" target="_blank" rel="noopener noreferrer">🎓 Udemy ↗</a><a class="nav-ext nav-gh" href="https://github.com/srinipusuluri/srini-ai-repo" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub ↗</a><a class="nav-ext nav-li" href="https://www.linkedin.com/groups/21490021/" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn Group ↗</a><a class="nav-ext nav-li" href="https://www.linkedin.com/in/pusulurisrinivasa/recent-activity/all/" target="_blank" rel="noopener noreferrer" title="Latest posts from our Senior Faculty on LinkedIn">📝 Faculty Posts ↗</a></div>
  <div class="tools">
@@ -590,6 +615,18 @@ body.locked .app{display:none}
    <button class="outline print-hide" onclick="window.print()">🖨️ Print / Save as PDF</button>
   </div>
  </div>
+</section>
+
+<!-- AI JOBS WE TEACH -->
+<section class="container view hidden" id="jobs">
+ <div class="section-head"><div><h2>💼 AI Jobs We Teach</h2><p>Five in-demand AI roles: what each one does, who can move into it, the skills it needs, and the exact portal learning path with weeks.</p></div></div>
+ <div class="card"><h3 style="margin-top:0">🔀 Who can become what</h3><p class="small">Start from your current background (left) and follow the lines to the roles it leads to (right). Solid lines show a strong fit; dashed lines are possible with extra study. Select a role to jump to its details.</p><div id="jobs-flow" class="jobs-flow"></div></div>
+ <div class="section-head"><div><h2>📊 Fit matrix</h2><p>How well each background maps to each role.</p></div></div>
+ <div class="card" style="overflow:auto"><table class="assessment-table jobs-matrix" id="jobs-matrix"></table><p class="small" style="margin:10px 4px 0">✅ strong fit · 🟡 possible with extra study · — usually not a direct move</p></div>
+ <div class="section-head"><div><h2>🧾 Role comparison</h2><p id="jobs-weeks-note"></p></div></div>
+ <div class="card" style="overflow:auto"><table class="assessment-table" id="jobs-compare"></table></div>
+ <div id="jobs-roles"></div>
+ <div class="notice">📌 <b>About job counts:</b> LinkedIn does not publish live job counts through a public API, so each role links to a LinkedIn job search for its title, where the current number of openings appears. Counts change daily and depend on location and filters. Learning-path weeks are calculated from this portal's program durations at the suggested 3–5 hours of study per week.</div>
 </section>
 
 <!-- FACULTY -->
@@ -1529,6 +1566,52 @@ const facultyPosts={
   {t:"Thanksgiving gratitude",a:"4d",v:746,d:"Thanks to BILL, students and the community.",l:[]},
   {t:"Sunday 10 AM class reminder",a:"7h",v:135,d:"Weekly live class reminder.",l:[]}]}]};
 
+/* ---------- AI JOBS WE TEACH ---------- */
+const jobBackgrounds=[
+ {id:"dev",t:"Software developer",d:"Backend, full-stack or app developer"},
+ {id:"data",t:"Data engineer / BI / DBA",d:"SQL, pipelines, warehouses, reporting"},
+ {id:"ba",t:"Business analyst / product manager",d:"Requirements, roadmaps, stakeholders"},
+ {id:"arch",t:"Solution / enterprise / CRM architect",d:"Cloud, integration or Salesforce architecture"},
+ {id:"cust",t:"Consultant / solutions engineer",d:"Customer-facing technical roles, incl. support"},
+ {id:"new",t:"Student / career switcher",d:"Little or no professional coding yet"}];
+/* fit: 2 = strong fit, 1 = possible with extra study */
+const jobRoles=[
+ {id:"aieng",icon:"🛠️",t:"AI Engineer",color:"#1d4ed8",
+  one:"Builds and ships AI-powered features: LLM applications, RAG pipelines and agents, plus the evaluation and monitoring that keep them reliable.",
+  does:["Integrate LLMs through APIs and SDKs into products and internal tools","Build retrieval (RAG) pipelines over company data and measure retrieval quality","Develop tool-using agents and workflows with frameworks such as LangGraph","Write evaluation suites, trace production traffic and fix failure modes","Deploy and operate AI services on cloud platforms with cost and latency budgets"],
+  skills:["Python (and/or TypeScript)","LLM APIs & prompt engineering","RAG, embeddings & vector search","Agents & tool calling (LangChain/LangGraph, MCP)","Evals & observability","Cloud deployment & MLOps basics","ML fundamentals"],
+  fit:{dev:2,data:2,arch:1,cust:1,new:1,ba:0},
+  path:["python","ml","genai","agents","langchain","cloud"],fast:["genai","langchain","cloud"],fastFor:"working developers",
+  next:"AI Architect or Forward Deployed Engineer",q:"\"AI Engineer\" OR \"LLM Engineer\" OR \"Generative AI Engineer\""},
+ {id:"dataarch",icon:"🗄️",t:"AI Data Architect",color:"#0e7490",
+  one:"Designs the data foundation that AI runs on: models, pipelines, lakehouse and vector stores, with governance, quality and privacy built in.",
+  does:["Design data models, pipelines and lakehouse/warehouse layouts that feed ML and LLM systems","Plan document ingestion, chunking, embeddings and vector indexes for RAG at scale","Set up data quality checks, lineage, catalogues and access controls","Classify and protect sensitive data (PII) to meet privacy and AI regulations","Define data contracts between source systems and AI teams"],
+  skills:["SQL & data modelling","Pipelines & streaming (e.g. Spark, Kafka)","Lakehouse / warehouse platforms","Embeddings & vector databases","Data governance, lineage & quality","Privacy & security controls","Cloud data services"],
+  fit:{data:2,arch:2,dev:1,ba:0,cust:0,new:0},
+  path:["python","ml","genai","cloud","governance","architect"],fast:["genai","governance","architect"],fastFor:"data engineers and architects",
+  next:"AI Architect",q:"\"AI Data Architect\" OR (\"Data Architect\" AND (AI OR GenAI OR LLM))"},
+ {id:"po",icon:"🧭",t:"AI Product Owner",color:"#7c3aed",
+  one:"Decides what AI to build and why: frames problems, prioritises use cases, defines success metrics and steers delivery responsibly.",
+  does:["Find and prioritise AI use cases by value, feasibility and risk","Write requirements that cover quality thresholds, latency, cost and human review","Define offline evaluation metrics and online business KPIs","Build cost and ROI models, including token costs and operating effort","Run pilots, manage stakeholders and coordinate responsible-AI reviews"],
+  skills:["Problem framing & discovery","AI capabilities & limitations","Metrics, evals & A/B testing","Cost & ROI modelling","Responsible AI & risk","Agile delivery & backlog ownership","Stakeholder communication"],
+  fit:{ba:2,cust:1,dev:1,arch:1,data:1,new:0},
+  path:["product","ml","genai","governance"],fast:["product","governance"],fastFor:"product managers and business analysts",
+  next:"AI product lead or AI programme manager",q:"\"AI Product Owner\" OR \"AI Product Manager\""},
+ {id:"fde",icon:"🚀",t:"Forward Deployed Engineer (FDE)",color:"#c2410c",
+  one:"Ships AI into production at customer sites: an engineer embedded with customers who scopes their workflows and builds on the company's own platform or models, from prototype to production.",
+  does:["Work on-site or closely with customers to understand workflows and data","Rapidly prototype LLM apps, agents and integrations against customer systems","Connect the platform to customer tools and data (APIs, MCP servers, SSO)","Debug issues in customer environments and feed product gaps back to the core team","Present solutions and results to technical and business stakeholders"],
+  skills:["Strong Python and/or TypeScript","APIs, integrations & auth","LLM apps, agents & MCP","Rapid prototyping","Debugging in unfamiliar environments","Customer communication & scoping","Cloud basics"],
+  fit:{dev:2,cust:2,arch:1,data:1,ba:0,new:0},
+  path:["python","typescript","genai","agents","claude","cloud"],fast:["genai","agents","claude"],fastFor:"working developers and solutions engineers",
+  next:"Solutions architect, AI Architect or engineering lead",q:"\"Forward Deployed Engineer\" OR \"Forward Deployed Software Engineer\""},
+ {id:"aiarch",icon:"🏛️",t:"AI Architect",color:"#047857",
+  one:"Designs end-to-end enterprise AI solutions: model and platform choices, RAG and agent architecture, integration, security, governance, scale and cost.",
+  does:["Select models, platforms and deployment options against requirements","Design RAG, agent and integration architectures (APIs, events, MCP)","Threat-model AI systems and define guardrails and access controls","Map solutions to governance frameworks such as the NIST AI RMF and EU AI Act","Plan capacity, resilience and cost, and document decisions as ADRs"],
+  skills:["Architecture trade-offs & ADRs","Cloud AI platforms","LLM, RAG & agent patterns","Integration (APIs, events, MCP)","Security & threat modelling","AI governance & compliance","Cost optimisation & executive communication"],
+  fit:{arch:2,dev:1,data:1,cust:1,ba:0,new:0},
+  path:["genai","agents","cloud","governance","architect","claude"],fast:["genai","architect","claude"],fastFor:"experienced solution and enterprise architects",
+  next:"Principal AI architect or head of AI platform",q:"\"AI Architect\" OR \"AI Solutions Architect\" OR \"GenAI Architect\""}];
+
 const RESUME_MD="# Srinivasa (Srini) Pusuluri\n\n**AI Architect | Senior Salesforce Architect | Claude, Agentic AI & MCP**\nFrisco / McKinney, Texas\n[LinkedIn](https://www.linkedin.com/in/pusulurisrinivasa/) \u00b7 [GitHub](https://github.com/srinipusuluri)\n\n## Summary\n\nAI and CRM architect with 15+ years of Salesforce experience and hands-on depth in Claude, LLMs, RAG, MCP and agentic AI. Designs and ships production-grade AI solutions on Salesforce and AWS. Dreamforce speaker, Salesforce trainer and Udemy instructor who shares open-source work and free learning resources with the community.\n\n## Experience\n\n**Senior Salesforce / AI Architect, BILL (bill.com)**\n- Architect Salesforce and AI/CRM solutions, including Claude-powered, RAG-based support and case-deflection use cases.\n\n**Founder, Next Gen Cloud LLC**\n- Independent consulting, training and AI product work.\n\n**Earlier roles:** Elastic, Google, GE\n\n## Selected Projects (open source, personal)\n\n- **Claude on AWS, 7-level deployment ladder:** Lambda and API Gateway, Cognito and DynamoDB, Bedrock RAG, human-approved tool-calling agents, SQS and WAF, and a multi-tenant gateway with DLP and token budgets.\n- **RAG Lab + paper:** configurable framework comparing naive, hybrid, reranked and graph RAG, with a measured evaluation.\n- **VoiceCanvas:** local, zero-cost narrated video studio with voice cloning (open-source models, ffmpeg, Python).\n- **Agent Atlas:** interactive map of 250+ AI companies across 17 categories.\n- **Claude Code / SFDX agent framework:** 11-agent framework and plugins for Salesforce development.\n- **AI Field Guide 2027, \"Simplified\" book series, Agents Simplified:** free guides and repos on AI, LLMs, RAG, MCP and Claude.\n\n## Skills\n\n- **AI:** Claude, Claude Agent SDK, LLMs, RAG, MCP, multi-agent systems, evaluation and golden datasets, LLM observability and guardrails\n- **Salesforce:** architecture, CPQ, Data Cloud, Agentforce, LWC, integrations, SFDX\n- **Cloud and tools:** AWS (Lambda, ECS Fargate, Bedrock, DynamoDB, SQS, Step Functions), GCP, Azure, n8n, Python, TypeScript, LangChain, LangGraph\n\n## Certifications\n\n20 Salesforce certifications (including architect-level) and 5 AI certifications.\n\n## Education\n\nIIT Kharagpur \u00b7 Purdue University\n\n## Teaching and Community\n\n- Dreamforce speaker and Salesforce trainer\n- 100+ Udemy courses with 250+ enrollments, including *Principal AI Engineer & Architect Interview Q&A*\n- Weekly \"AI Sunday\" classes and free 1:1 career guidance for aspiring AI engineers\n- YouTube channel: AI & Quantum Simplified\n- 10,000+ LinkedIn followers\n";
 
 </script>
@@ -1582,7 +1665,7 @@ $("signout").addEventListener("click",lock);
 
 /* ---------- NAV ---------- */
 function showView(view){document.querySelectorAll("main .view").forEach(x=>x.classList.toggle("hidden",x.id!==view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));$("nav").classList.remove("open");
- if(view==="programs")renderPrograms();if(view==="classroom")renderClassroom();if(view==="library")renderLibrary();if(view==="exam")renderExam();if(view==="certificates")renderReqs();if(view==="overview")renderHome();
+ if(view==="programs")renderPrograms();if(view==="classroom")renderClassroom();if(view==="library")renderLibrary();if(view==="exam")renderExam();if(view==="certificates")renderReqs();if(view==="overview")renderHome();if(view==="jobs")renderJobs();
  window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 $("menu-toggle").addEventListener("click",()=>{const o=$("nav").classList.toggle("open");$("menu-toggle").setAttribute("aria-expanded",o)});
@@ -1735,6 +1818,39 @@ async function downloadCertificatePDF(c){const W=842,H=595,jpg=await logoJpeg();
 const faculty=[{name:"Srinivasa Pusuluri",title:"Senior Faculty",url:"https://www.linkedin.com/in/pusulurisrinivasa/",posts:"https://www.linkedin.com/in/pusulurisrinivasa/recent-activity/all/",resume:true},{name:"Geeta Pusuluri",title:"Senior Faculty",url:"https://www.linkedin.com/in/geeta-pusuluri-80a84516/"}];
 function renderFaculty(){$("faculty-pubs").innerHTML=[["📚","AI Simplified book series",`${books.length} free PDF books, from AI foundations to agents, MCP and interview prep`,REPOS.books],["📗","AI Field Guide 2027","Layer-by-layer guides: Python, AI/ML, ML algorithms, LLMs, RAG, LangChain, MCP and LLM gateways",REPOS.guides],["🤖","Agents Simplified","Ten production-style AI agent playbooks for builders, architects and business leaders",REPOS.agents]].map(([i,t,d,u])=>`<a class="card glink" href="${u}" target="_blank" rel="noopener noreferrer"><span style="font-size:28px">${i}</span><h3 style="font-size:17px">${t}</h3><p class="small">${d}</p><span class="small" style="color:var(--brand);font-weight:700">Open on GitHub ↗</span></a>`).join("");$("faculty-grid").innerHTML=faculty.map(f=>`<article class="card fac"><div class="fac-avatar">${f.name.split(" ").map(x=>x[0]).join("")}</div><span class="tag">${f.title.toUpperCase()}</span><h3>${esc(f.name)}</h3><p>${f.title} · AI Virtual University</p><p class="small">Teaching, mentoring and capstone guidance across the university's AI programs. Full professional profile on LinkedIn.</p><a class="btn-li" href="${f.url}" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> View LinkedIn profile</a>${f.posts?`<br><a class="btn-posts" href="${f.posts}" target="_blank" rel="noopener noreferrer">📝 Recent posts ↗</a> <button class="btn-posts" type="button" onclick="togglePosts(true)">📊 More details</button>`:""}${f.resume?` <button class="btn-posts btn-resume" type="button" onclick="openResume()">📄 Resume</button>`:""}</article>`).join("")}
 
+
+/* ---------- AI JOBS WE TEACH ---------- */
+const progWeeks=id=>{const m=byId(id).duration.match(/\d+/g).map(Number);return [m[0],m[1]??m[0]]};
+const sumWeeks=ids=>ids.map(progWeeks).reduce((x,y)=>[x[0]+y[0],x[1]+y[1]],[0,0]);
+const wk=([a,b])=>`${a}–${b} weeks`,mo=([a,b])=>`≈ ${Math.round(a/4.33)}–${Math.round(b/4.33)} months`;
+const liUrl=q=>"https://www.linkedin.com/jobs/search/?keywords="+encodeURIComponent(q);
+const indeedUrl=q=>"https://www.indeed.com/jobs?q="+encodeURIComponent(q);
+function renderJobs(){
+ const W=1000,bx=10,bw=320,rx=660,rw=330,bh=58,rh=64,top=46;
+ const by=i=>top+i*80,ry=i=>top+18+i*94;
+ let svg=`<svg viewBox="0 0 ${W} ${top+jobBackgrounds.length*80+10}" role="img" aria-label="Flow from current backgrounds to AI roles"><text class="jf-head" x="${bx}" y="24">YOUR BACKGROUND</text><text class="jf-head" x="${rx}" y="24">AI ROLE</text>`;
+ jobRoles.forEach((r,ri)=>jobBackgrounds.forEach((b,bi)=>{const f=r.fit[b.id]||0;if(!f)return;const x1=bx+bw,y1=by(bi)+bh/2,x2=rx,y2=ry(ri)+rh/2,c=(x1+x2)/2;
+  svg+=`<path d="M${x1} ${y1} C${c} ${y1},${c} ${y2},${x2} ${y2}" fill="none" stroke="${r.color}" stroke-width="${f===2?3:1.6}" stroke-opacity="${f===2?.85:.55}" ${f===2?"":'stroke-dasharray="6 5"'}/>`}));
+ jobBackgrounds.forEach((b,i)=>{svg+=`<g class="jf-node"><rect x="${bx}" y="${by(i)}" width="${bw}" height="${bh}" rx="12"/><text x="${bx+14}" y="${by(i)+24}" font-weight="800" font-size="14">${esc(b.t)}</text><text class="jf-sub" x="${bx+14}" y="${by(i)+43}">${esc(b.d)}</text></g>`});
+ jobRoles.forEach((r,i)=>{svg+=`<g class="jf-node jf-role" tabindex="0" role="button" aria-label="${esc(r.t)} details" onclick="document.getElementById('role-${r.id}').scrollIntoView({behavior:'smooth'})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.onclick()}"><rect x="${rx}" y="${ry(i)}" width="${rw}" height="${rh}" rx="12" style="stroke:${r.color}"/><text x="${rx+14}" y="${ry(i)+27}" font-weight="800" font-size="15" style="fill:${r.color}">${r.icon} ${esc(r.t.replace(" (FDE)",""))}</text><text class="jf-sub" x="${rx+14}" y="${ry(i)+47}">Full path ${wk(sumWeeks(r.path))}</text></g>`});
+ $("jobs-flow").innerHTML=svg+"</svg>";
+ const sym=f=>f===2?"✅":f===1?"🟡":"—";
+ $("jobs-matrix").innerHTML=`<tr><th>Background ↓ / Role →</th>${jobRoles.map(r=>`<th>${r.icon} ${esc(r.t.replace(" (FDE)",""))}</th>`).join("")}</tr>`+jobBackgrounds.map(b=>`<tr><td><b>${esc(b.t)}</b></td>${jobRoles.map(r=>`<td>${sym(r.fit[b.id]||0)}</td>`).join("")}</tr>`).join("");
+ $("jobs-weeks-note").textContent="Weeks add up this portal's program durations, studying one program at a time at 3–5 hours per week. More weekly hours shorten the path.";
+ $("jobs-compare").innerHTML=`<tr><th>Role</th><th>Focus</th><th>Full learning path</th><th>Fast track</th><th>Live openings</th></tr>`+jobRoles.map(r=>`<tr><td><b style="color:${r.color}">${r.icon} ${esc(r.t)}</b></td><td>${esc(r.one.split(":")[0])}</td><td>${wk(sumWeeks(r.path))}<br><span class="small">${mo(sumWeeks(r.path))} · ${r.path.length} programs</span></td><td>${wk(sumWeeks(r.fast))}<br><span class="small">for ${esc(r.fastFor)}</span></td><td><a href="${liUrl(r.q)}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></td></tr>`).join("");
+ const chain=ids=>`<div class="path-flow">${ids.map((id,i)=>{const p=byId(id);return `${i?'<span class="pf-arrow">→</span>':""}<button type="button" onclick="openCourse('${id}')" title="Open ${esc(p.name)} in the classroom">${p.icon} ${esc(p.name)}<small>${p.duration}</small></button>`}).join("")}</div>`;
+ $("jobs-roles").innerHTML=jobRoles.map(r=>{const full=sumWeeks(r.path),fast=sumWeeks(r.fast);const from=jobBackgrounds.filter(b=>r.fit[b.id]);
+  return `<article class="card role-card" id="role-${r.id}" style="--rc:${r.color}">
+  <div class="role-head"><div><span class="tag">AI ROLE</span><h2>${r.icon} ${esc(r.t)}</h2><p style="margin:4px 0;max-width:760px">${esc(r.one)}</p></div>
+  <div class="job-links"><a class="btn-li" href="${liUrl(r.q)}" target="_blank" rel="noopener noreferrer">🔎 Live openings on LinkedIn ↗</a><a class="btn-posts" href="${indeedUrl(r.q)}" target="_blank" rel="noopener noreferrer">Indeed ↗</a></div></div>
+  <div class="role-grid"><div><h4>What you'll do</h4><ul class="list">${r.does.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+  <h4>Who can move into this role</h4><p>${from.map(b=>`${(r.fit[b.id]===2?"✅ ":"🟡 ")+esc(b.t)}`).join("<br>")}</p></div>
+  <div><h4>Skills needed</h4><div>${r.skills.map(x=>`<span class="skill-chip">${esc(x)}</span>`).join("")}</div>
+  <h4>How long it takes</h4><span class="weeks-pill">Full path: ${wk(full)}</span><span class="weeks-pill">Fast track: ${wk(fast)}</span><p class="small">Full path ${mo(full)}. Fast track is for ${esc(r.fastFor)} who already have the fundamentals.</p>
+  <h4>Typical next step</h4><p>${esc(r.next)}</p></div></div>
+  <h4>📚 Full learning path in this portal</h4>${chain(r.path)}
+  <h4>⚡ Fast track</h4>${chain(r.fast)}
+  </article>`}).join("")}
 
 /* ---------- GLOSSARY TABLE ---------- */
 let glCat="";
