@@ -41,7 +41,7 @@ To change the code, edit `const ACCESS_CODE="2027";` in `index.html`.
 | **Admissions & FAQ** | The planned January 2027 cohort timeline, how admission works, and an FAQ |
 | **Themes** | Light, Dark, Ocean and Sunset, chosen from the dots in the top bar. Your choice is remembered |
 | **Footer** | Link columns, a **Join updates** button (opens the AI Course Registration form) and a privacy note |
-| **Explore tabs** | A tab bar under the main menu: [AI For All Interactive Guide](https://srinipusuluri.github.io/ai-for-all/), [CLAUDE](https://srinipusuluri.github.io/claude-learning-portal/), [YouTube](https://www.youtube.com/@AIQuantumSimplified) and [Udemy](https://www.udemy.com/user/ai-for-all2). Each opens in a new tab. The footer and the Library link to them too |
+| **Explore tabs** | A tab bar under the main menu: [AI For All Interactive Guide](https://srinipusuluri.github.io/ai-for-all/), [CLAUDE](https://srinipusuluri.github.io/claude-learning-portal/), [YouTube](https://www.youtube.com/@AIQuantumSimplified), [Udemy](https://www.udemy.com/user/ai-for-all2), [GitHub](https://github.com/srinipusuluri/srini-ai-repo) and the [LinkedIn Group](https://www.linkedin.com/groups/21490021/). Each opens in a new tab. The footer and the Library link to them too |
 | **Reach me out** | A chat-style widget at the bottom right of every page. It opens a short welcome conversation with a button to the AI Course Registration form |
 | **Bug reporting** | A red **🐞 Report a bug** button on every page, plus a footer link, opening the Portal Bug Report form |
 
