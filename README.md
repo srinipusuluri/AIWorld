@@ -33,14 +33,15 @@ To change the code, edit `const ACCESS_CODE="2027";` in `index.html`.
 |---|---|
 | **Home** | Progress stats, a "Continue learning" card, the learning journey, featured tracks and a glossary |
 | **Programs** | 12 multi-course programs with search and level filters, plus a career role map |
-| **Classroom** | Each program's courses and lessons: summary, practice task, mark-complete checkbox, progress bar, reading list and capstone rubric |
-| **Library** | Every book, paper, course and official doc used across the programs, filterable by program and type |
+| **Classroom** | Each program's courses and lessons: summary, practice task, mark-complete checkbox and progress bar. Courses and matching lessons link to the **AI Field Guide 2027**, each program lists its faculty books, and capstones link to sample **agent playbooks** |
+| **Library** | The faculty book series, the field guides and the agent playbooks, followed by every external book, paper, course and doc. Filterable by program and type |
 | **Exams** | A 5-question exam per program with explanations. 4/5 is a pass, and the best score is kept |
 | **Certificates** | Enter **"Your exam answer code"** (any number) to download a landscape **PDF certificate** with name, program, code, certificate ID and date |
-| **Faculty** | Senior Faculty profiles with links to LinkedIn |
+| **Faculty** | Senior Faculty profiles with links to LinkedIn, plus their publications |
 | **Admissions & FAQ** | The planned January 2027 cohort timeline, how admission works, and an FAQ |
 | **Themes** | Light, Dark, Ocean and Sunset, chosen from the dots in the top bar. Your choice is remembered |
-| **Footer** | Link columns, a newsletter sign-up (stored locally) and a privacy note |
+| **Footer** | Link columns, a **Join updates** button (opens the AI Course Registration form) and a privacy note |
+| **Bug reporting** | A red **🐞 Report a bug** button on every page, plus a footer link, opening the Portal Bug Report form |
 
 ### Programs
 
@@ -68,6 +69,21 @@ In total there are 66 courses and 198 lessons.
 | Srinivasa Pusuluri | Senior Faculty | [LinkedIn](https://www.linkedin.com/in/pusulurisrinivasa/) |
 | Geeta Pusuluri | Senior Faculty | [LinkedIn](https://www.linkedin.com/in/geeta-pusuluri-80a84516/) |
 
+## Faculty resources linked in the portal
+
+| Resource | Repository | Used in |
+|---|---|---|
+| AI Field Guide 2027 (Python, AI/ML, ML Algorithms, LLM, RAG, LangChain, MCP, LLM Gateway) | [ai-field-guide-2027](https://github.com/srinipusuluri/ai-field-guide-2027) | Course and lesson "field guide" links, Library |
+| AI Simplified book series (16 free PDF books) | [ai_books](https://github.com/srinipusuluri/ai_books) | Classroom faculty books for each program, Library |
+| Agents Simplified (10 agent playbooks) | [agents_simplified](https://github.com/srinipusuluri/agents_simplified) | Capstone sample agents, Library |
+
+## Forms
+
+| Form | Purpose |
+|---|---|
+| [AI Course Registration](https://docs.google.com/forms/d/e/1FAIpQLSfeFGtb4esJx3Nbv3U7JVzWtUf_lZ5Ud0WiJrCjT--W8aEQ0A/viewform) | Sign up for cohort and course updates (asks for email only) |
+| [Portal Bug Report](https://docs.google.com/forms/d/e/1FAIpQLSflSKEsGiU8q5PspEzbJUZDIEfTdPLJxF7JTALF4K-ns-QdTw/viewform) | Report a bug: email, title, page/URL, description, steps to reproduce, and severity from 1 (Minor) to 5 (Critical) |
+
 ## Editing content
 
 All content is held in JavaScript arrays inside `index.html`:
@@ -79,12 +95,15 @@ All content is held in JavaScript arrays inside `index.html`:
   - `project` is the capstone description
 - **`faculty`** holds each person's name, title and LinkedIn URL.
 - **`glossary`** holds `[term, definition]` pairs.
+- **`guides`**, **`courseGuides`** and **`lessonGuideRules`** set which field guide is linked on each course and lesson.
+- **`books`** holds the faculty book series. Each entry's `p` lists the program ids where the book appears.
+- **`agentGuides`** holds the agent playbooks. Each entry's `p` lists the programs whose capstones show it.
 
 Theme colours are CSS variables in the `[data-theme="…"]` blocks at the top of the `<style>` section.
 
 ## Data & privacy
 
-- There is no server or backend. Registration details, progress, exam scores, certificates and the theme choice are all stored in the browser's `localStorage` under keys that start with `aivu-`.
+- There is no server or backend. Registration details, progress, exam scores, certificates and the theme choice are all stored in the browser's `localStorage` under keys that start with `aivu-`. The only data that leaves the browser is what you type into the linked Google Forms.
 - Clearing site data resets everything. Progress does not move between devices.
 - On GitHub Pages, every `<username>.github.io` project shares one origin, so other pages on that origin can read this site's `localStorage`. Use a custom domain if that matters to you.
 

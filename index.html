@@ -208,7 +208,7 @@ input[type=text],input[type=email],input[type=search],select,.field{border:1px s
 
 /* footer */
 .footer{background:linear-gradient(180deg,var(--foot2),var(--foot1));color:var(--foot-ink);margin-top:40px}
-.foot-grid{max-width:1400px;margin:auto;padding:42px 4% 26px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:26px}
+.foot-grid{max-width:1400px;margin:auto;padding:42px 4% 26px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr 1.2fr;gap:26px}
 .footer h4{color:#fff;margin:0 0 12px;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
 .footer a,.footer button.flink{color:var(--foot-ink);text-decoration:none;display:block;margin:7px 0;font-size:14px;background:none;padding:0;font-weight:500;text-align:left}
 .footer a:hover,.footer button.flink:hover{color:#fff;text-decoration:underline}
@@ -222,6 +222,21 @@ input[type=text],input[type=email],input[type=search],select,.field{border:1px s
 .socials{display:flex;gap:8px}
 .socials span{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.1);display:grid;place-items:center}
 
+.gchip{display:inline-block;margin:3px 6px 3px 0;padding:4px 10px;border-radius:999px;background:var(--ok-bg);color:var(--ok);font-size:12px;font-weight:700;text-decoration:none;border:1px solid transparent}
+.gchip:hover{border-color:var(--ok)}
+.gbar{margin:8px 0 4px;font-size:13px}
+.lib-band{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:26px 0 12px;padding:16px;border-radius:16px;background:var(--surface2);border:1px solid var(--line)}
+.lib-band h3{margin:6px 0 2px}
+.glink{text-decoration:none;color:var(--ink);display:block}
+.glink:hover{border-color:var(--brand)}
+.join-btn{display:inline-block;margin-top:10px;padding:10px 16px;border-radius:12px;font-weight:800;text-decoration:none!important;color:var(--accent-ink)!important}
+.footer a.join-btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:10px 18px;font-size:14px;font-weight:800}
+.footer a.join-btn:hover{color:var(--accent-ink);text-decoration:none;filter:brightness(1.06)}
+.footer a.bug-link{color:#ff8a8a;font-weight:700;margin-top:12px}
+#bug-fab{position:fixed;left:18px;bottom:18px;z-index:15;background:#dc2626;color:#fff;text-decoration:none;font-weight:800;padding:11px 16px;border-radius:999px;box-shadow:0 8px 22px rgba(220,38,38,.45);display:flex;gap:6px;align-items:center;font-size:14px}
+#bug-fab:hover{background:#b91c1c}
+@media(max-width:600px){#bug-fab span{display:none}#bug-fab{padding:11px 13px}}
+@media print{#bug-fab{display:none!important}}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;opacity:0;transition:.3s;z-index:60;font-weight:700;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%)}
 #to-top{position:fixed;right:18px;bottom:18px;z-index:15;border-radius:50%;width:44px;height:44px;padding:0;background:var(--brand);color:#fff;box-shadow:var(--shadow)}
@@ -367,7 +382,7 @@ body.locked .app{display:none}
 
  <div class="section-head"><div><h2>Why AI Virtual University</h2><p>Built for working learners who want depth without the cost.</p></div></div>
  <div class="grid">
-  <div class="card feature"><div class="ico">📚</div><div><h4>Real sources, not fluff</h4><p>Every program links to respected free textbooks, landmark papers and official documentation.</p></div></div>
+  <div class="card feature"><div class="ico">📚</div><div><h4>Faculty books &amp; field guides</h4><p>Free AI Simplified books, AI Field Guide 2027 and Agents Simplified playbooks — plus respected textbooks, papers and official docs.</p></div></div>
   <div class="card feature"><div class="ico">🧪</div><div><h4>Learn by building</h4><p>Each subject ends with a practice task; each program ends with a portfolio capstone and rubric.</p></div></div>
   <div class="card feature"><div class="ico">📝</div><div><h4>Exams with explanations</h4><p>Program exams explain every answer so the knowledge check teaches as well as tests.</p></div></div>
   <div class="card feature"><div class="ico">🧭</div><div><h4>Career-mapped paths</h4><p>Programs align to roles: ML Engineer, LLM Engineer, Agent Developer, AI Architect and more.</p></div></div>
@@ -406,7 +421,8 @@ body.locked .app{display:none}
  <div class="split">
   <div class="card"><div class="tag">COURSE CONTENT</div><h3 id="class-title">Course</h3><p id="class-desc"></p><div class="bar"><i id="class-bar" style="width:0"></i></div><p class="small" id="class-progress"></p><div id="modules"></div></div>
   <div>
-   <div class="card"><div class="tag">PROGRAM READING LIST</div><h3>Books, papers &amp; docs</h3><div id="class-resources"></div><p class="small">External links open in a new tab. Free resources are marked “free”.</p></div>
+   <div class="card"><div class="tag">FACULTY BOOKS &amp; FIELD GUIDES</div><h3>From our Senior Faculty</h3><div id="class-books"></div><p class="small" style="margin-top:10px"><a href="https://github.com/srinipusuluri/ai_books" target="_blank" rel="noopener noreferrer">Full AI Simplified book series ↗</a></p></div>
+   <div class="card" style="margin-top:16px"><div class="tag">PROGRAM READING LIST</div><h3>Books, papers &amp; docs</h3><div id="class-resources"></div><p class="small">External links open in a new tab. Free resources are marked “free”.</p></div>
    <div class="card" style="margin-top:16px"><h3>How each lesson works</h3><ol class="list"><li><b>Learn</b> — read the lesson summary and the linked source.</li><li><b>Practice</b> — complete the practice task in a notebook or doc.</li><li><b>Check</b> — write a 3–5 sentence explanation in your own words.</li><li><b>Mark complete</b> — your progress is saved in this browser.</li></ol></div>
    <div class="card" style="margin-top:16px"><h3>Program exam</h3><p>Ready to test yourself? Pass the program exam (4/5 or better) to unlock its certificate.</p><button class="btn-brand" onclick="openExam()">Go to this program's exam →</button></div>
   </div>
@@ -415,9 +431,10 @@ body.locked .app{display:none}
 
 <!-- LIBRARY -->
 <section class="container view hidden" id="library">
- <div class="section-head"><div><h2>Digital library</h2><p>Every textbook, paper, course and official doc referenced across all programs.</p></div></div>
- <div class="filters"><input type="search" id="lib-search" placeholder="🔎 Search title or author…" oninput="renderLibrary()"><select id="lib-program" onchange="renderLibrary()"></select><select id="lib-type" onchange="renderLibrary()"><option value="">All types</option><option value="book">📘 Books</option><option value="paper">📄 Papers</option><option value="course">🎥 Courses</option><option value="docs">🛠️ Docs &amp; standards</option></select></div>
+ <div class="section-head"><div><h2>Digital library</h2><p>Faculty books, field guides and agent playbooks — plus every textbook, paper, course and official doc referenced across all programs.</p></div></div>
+ <div class="filters"><input type="search" id="lib-search" placeholder="🔎 Search title or author…" oninput="renderLibrary()"><select id="lib-program" onchange="renderLibrary()"></select><select id="lib-type" onchange="renderLibrary()"><option value="">All types</option><option value="book">📘 Books</option><option value="paper">📄 Papers</option><option value="course">🎥 Courses</option><option value="docs">🛠️ Docs &amp; standards</option><option value="faculty">🎓 Faculty books, guides &amp; agents</option></select></div>
  <p class="small" id="lib-count"></p>
+ <div id="lib-faculty"></div>
  <div class="grid" id="lib-grid"></div>
 </section>
 
@@ -462,6 +479,8 @@ body.locked .app{display:none}
 <section class="container view hidden" id="faculty">
  <div class="section-head"><div><h2>Faculty</h2><p>Meet the senior faculty guiding AI Virtual University's programs.</p></div></div>
  <div class="grid" id="faculty-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,380px))"></div>
+ <div class="section-head"><div><h2>Faculty publications</h2><p>Open learning resources written by our Senior Faculty and used throughout the curriculum.</p></div></div>
+ <div class="grid" id="faculty-pubs"></div>
  <div class="card" style="margin-top:18px"><h3>How faculty support you</h3><div class="grid"><div><b>🎥 Classes &amp; office hours</b><p>Weekly live or recorded sessions and Q&amp;A.</p></div><div><b>🧪 Lab &amp; capstone mentoring</b><p>Feedback on project checkpoints and final capstones.</p></div><div><b>🧭 Career guidance</b><p>Help choosing programs that match your target role.</p></div></div></div>
 </section>
 
@@ -501,12 +520,14 @@ body.locked .app{display:none}
    <div class="socials" aria-hidden="true"><span>💬</span><span>🐙</span><span>▶️</span><span>💼</span></div>
   </div>
   <div><h4>Learn</h4><button class="flink" onclick="showView('programs')">All programs</button><button class="flink" onclick="showView('classroom')">Virtual classroom</button><button class="flink" onclick="showView('library')">Digital library</button><button class="flink" onclick="showView('exam')">Program exams</button><button class="flink" onclick="showView('certificates')">Certificates</button></div>
+  <div><h4>Resources</h4><a href="https://github.com/srinipusuluri/ai_books" target="_blank" rel="noopener noreferrer">AI Simplified books</a><a href="https://github.com/srinipusuluri/ai-field-guide-2027" target="_blank" rel="noopener noreferrer">AI Field Guide 2027</a><a href="https://github.com/srinipusuluri/agents_simplified" target="_blank" rel="noopener noreferrer">Agents Simplified</a></div>
   <div><h4>Popular</h4><button class="flink" onclick="openCourse('genai')">Generative AI &amp; LLMs</button><button class="flink" onclick="openCourse('agents')">AI Agents</button><button class="flink" onclick="openCourse('ml')">Machine Learning</button><button class="flink" onclick="openCourse('architect')">AI Solution Architecture</button><button class="flink" onclick="openCourse('quantum')">Quantum AI</button></div>
   <div><h4>University</h4><button class="flink" onclick="showView('faculty')">Faculty</button><button class="flink" onclick="showView('admissions')">Admissions 2027</button><button class="flink" onclick="showView('admissions')">Academic calendar</button><button class="flink" onclick="showView('admissions')">FAQ</button><button class="flink" onclick="showView('overview')">Glossary</button></div>
-  <div><h4>Stay updated</h4><p>Get cohort announcements and new course releases.</p><form class="news" onsubmit="event.preventDefault();this.reset();toast('Thanks! You are on the update list (stored locally).')"><input type="email" placeholder="Your email" aria-label="Email for updates" required><button class="primary" type="submit">Join</button></form><p class="small" style="color:var(--foot-ink);opacity:.8;margin-top:10px">Admissions planned for January 2027.</p></div>
+  <div><h4>Stay updated</h4><p>Get cohort announcements and new course releases — register via our AI Course Registration form.</p><a class="primary join-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfeFGtb4esJx3Nbv3U7JVzWtUf_lZ5Ud0WiJrCjT--W8aEQ0A/viewform" target="_blank" rel="noopener noreferrer">✉️ Join updates →</a><a class="bug-link" href="https://docs.google.com/forms/d/e/1FAIpQLSflSKEsGiU8q5PspEzbJUZDIEfTdPLJxF7JTALF4K-ns-QdTw/viewform" target="_blank" rel="noopener noreferrer">🐞 Report a portal bug</a><p class="small" style="color:var(--foot-ink);opacity:.8;margin-top:10px">Admissions planned for January 2027.</p></div>
  </div>
  <div class="foot-bottom"><span>© <span id="year"></span> AI Virtual University · Independent, virtual, non-accredited learning programs.</span><span>Privacy: registration data is stored only in this browser (localStorage) and is never sent to a server · Terms of use · Accessibility</span></div>
 </footer>
+<a id="bug-fab" href="https://docs.google.com/forms/d/e/1FAIpQLSflSKEsGiU8q5PspEzbJUZDIEfTdPLJxF7JTALF4K-ns-QdTw/viewform" target="_blank" rel="noopener noreferrer" title="Report a portal bug (opens Google Form)" aria-label="Report a portal bug">🐞 <span>Report a bug</span></a>
 <button id="to-top" aria-label="Back to top" onclick="window.scrollTo({top:0})">↑</button>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -982,6 +1003,74 @@ const glossary=[["Token","A chunk of text (often part of a word) that LLMs read 
 ["Qubit","Quantum bit; can be in a superposition of |0⟩ and |1⟩."],
 ["Model card","A short document describing a model's intended use, performance and limitations."]];
 
+/* ---------- Faculty resources: field guides, book series, agent playbooks ---------- */
+const GH="https://srinipusuluri.github.io/";
+const REPOS={guides:"https://github.com/srinipusuluri/ai-field-guide-2027",books:"https://github.com/srinipusuluri/ai_books",agents:"https://github.com/srinipusuluri/agents_simplified"};
+const guides={
+ python:{t:"Python",d:"The language of AI: the programming foundation for everything",u:GH+"python2027/",i:"🐍"},
+ aiml:{t:"AI/ML",d:"The foundation: how machines learn from data",u:GH+"aiml2027/",i:"📈"},
+ algos:{t:"ML Algorithms",d:"Core machine learning algorithms explained",u:GH+"8-MLAlgorithms2027/",i:"🌳"},
+ llm:{t:"LLM",d:"How large language models are built, run and steered",u:GH+"llm2027/",i:"💬"},
+ rag:{t:"RAG",d:"Grounding answers in real, current knowledge",u:GH+"rag2027/",i:"🔎"},
+ langchain:{t:"LangChain",d:"Chains, agents and graphs that do real work",u:GH+"langchain2027/",i:"🦜"},
+ mcp:{t:"MCP",d:"One protocol to connect agents to everything",u:GH+"mcp2027/",i:"🔌"},
+ gateway:{t:"LLM Gateway",d:"One front door for every model, with control and cost sanity",u:GH+"llmgateway2027/",i:"🛂"}};
+/* course-level guides: programId -> [guides per course index] */
+const courseGuides={
+ math:[["aiml"],["aiml"],["aiml"],["python"]],
+ ml:[["aiml"],["algos","aiml"],["algos"],["aiml","python"],["algos","aiml"]],
+ nn:[["aiml"],["aiml"],["aiml"],["llm"],["python"]],
+ genai:[["llm"],["llm"],["llm","gateway"],["rag"],["llm"],["llm","gateway"],["rag","langchain"]],
+ agents:[["langchain"],["mcp","langchain"],["langchain"],["rag","langchain"],["gateway","langchain"],["langchain"],["langchain","mcp"]],
+ llmbuild:[["llm"],["llm"],["llm"],["llm"],["gateway","llm"],["llm"]],
+ robotics:[[],[],[],["aiml"],["python"]],
+ quantum:[["python"],[],[],["aiml"],["python"]],
+ governance:[[],[],["aiml"],["gateway"],[]],
+ cloud:[[],[],[],[],["gateway"],["gateway"]],
+ product:[["aiml"],["llm"],["gateway"],[],[]],
+ architect:[["llm"],["rag","langchain"],["mcp"],["gateway"],["gateway"],[]]};
+/* lesson-level guides: matched against lesson titles */
+const lessonGuideRules=[[/python|numpy|pandas|reproducible problem/i,"python"],[/tree|ensemble|svm|neighbou?r|cluster|dimensionality|linear and logistic/i,"algos"],
+ [/token|transformer|attention|positional|decoder|pretrain|instruction tuning|lora|preference|fine-tun|quantiz|kv cache/i,"llm"],
+ [/chunk|embedding|vector search|bm25|rerank|retrieval|knowledge assistant|knowledge architecture/i,"rag"],
+ [/mcp/i,"mcp"],[/function calling|tool and api|state-graph|orchestration|agent loop|human-in-the-loop workflows|memory/i,"langchain"],
+ [/gateway|rate limit|resilience|fallback|cost optim|capacity|streaming and error|serving|guardrail|model apis/i,"gateway"]];
+function guidesForLesson(title){const out=[];lessonGuideRules.forEach(([re,k])=>{if(re.test(title)&&!out.includes(k))out.push(k)});return out}
+
+/* Faculty book series (AI Simplified) */
+const books=[
+ {t:"AI Simplified",d:"The foundations of AI, explained clearly from the ground up",f:"AI_Simplified_Pusuluri.pdf",i:"🤖",p:["math","ml","nn","product"]},
+ {t:"AI Glossary Simplified",d:"Key AI terms and jargon decoded in plain language",f:"AIGlossary_Simplified_Pusuluri.pdf",i:"📘",p:["math","ml","product","governance"]},
+ {t:"Python Simplified",d:"The programming language of AI, learned step by step",f:"Python_Simplified_Pusuluri.pdf",i:"🐍",p:["math","ml","nn","robotics","quantum"]},
+ {t:"TypeScript Simplified",d:"Typed JavaScript for building reliable AI-powered apps",f:"TypeScript_Simplified_Pusuluri.pdf",i:"🟦",p:["genai","agents"]},
+ {t:"LLMs Simplified",d:"How large language models work: tokens, training and prompting",f:"LLMs_Simplified_Pusuluri.pdf",i:"💬",p:["genai","llmbuild","nn"]},
+ {t:"RAG Simplified",d:"How AI looks things up: retrieval-augmented generation",f:"RAG_Simplified_Pusuluri.pdf",i:"🔎",p:["genai","agents","architect"]},
+ {t:"MCP Simplified",d:"Model Context Protocol: how AI connects to tools and data",f:"MCP_Simplified_Pusuluri.pdf",i:"🔌",p:["agents","architect"]},
+ {t:"AI Agents Simplified",d:"AI that plans, uses tools and gets tasks done on its own",f:"AIAgents_Simplified_Pusuluri.pdf",i:"🕹️",p:["agents","architect","product"]},
+ {t:"LangChain Simplified",d:"Building AI apps by chaining models, prompts and tools",f:"LangChain_Simplified_Pusuluri.pdf",i:"🦜",p:["agents","genai"]},
+ {t:"Claude Simplified",d:"Working with Claude, Anthropic's AI assistant, step by step",f:"Claude_Simplified_Pusuluri.pdf",i:"🧠",p:["genai","agents"]},
+ {t:"AWS Simplified",d:"Cloud and AI services on Amazon Web Services",f:"AWS_Simplified_Pusuluri.pdf",i:"☁️",p:["cloud","architect"]},
+ {t:"Salesforce AI Simplified",d:"AI inside Salesforce and CRM, explained clearly",f:"SalesforceAI_Simplified_Pusuluri.pdf",i:"⚡",p:["product","architect","agents"]},
+ {t:"AI/ML/LLM Ops Simplified",d:"From notebook to production: deploying, monitoring and operating ML and LLM systems",f:"AI_ML_LLM_Ops_Simplified_Pusuluripdf.pdf",i:"🔁",p:["cloud","llmbuild","architect"]},
+ {t:"AI Engineer Interview Simplified",d:"Interview questions and answers that tie every topic together",f:"AIEngineer_Interview_Simplified_Pusuluri.pdf",i:"🎯",p:["ml","genai","agents","llmbuild","architect"]},
+ {t:"AI Landscape Simplified",d:"A big-picture map of the AI world: areas, tools and players",f:"AI_Landscape_Simplified_Pusuluri.pdf",i:"🗺️",p:["product","governance","architect","quantum","robotics"]},
+ {t:"AI Explained: Learn Like a Super Student",d:"A friendly, visual introduction to AI for new learners",f:"AI_Explained_Learn_Like_a_Super_Student.pdf",i:"🌟",p:["math","ml"]}];
+const bookUrl=b=>GH+"ai_books/"+b.f;
+
+/* Agent playbooks (Agents Simplified) */
+const agentGuides=[
+ {n:1,t:"Customer Help Desk Agent",a:"Service",d:"Answers, actions and a smooth handoff, 24/7 — teaches intent routing, RAG, tool calls, memory, guardrails and human handoff",f:"01_Customer_Help_Desk_Agent.pdf",p:["agents","architect","genai"]},
+ {n:2,t:"Knowledge Deflection Agent",a:"Service",d:"Read-only RAG on the help center with trusted sources every time",f:"02_Knowledge_Deflection_Agent.pdf",p:["genai","agents","architect"]},
+ {n:3,t:"Customer Case Management Agent",a:"Service back office",d:"Event-driven triage, routing, summaries and draft replies",f:"03_Customer_Case_Management_Agent.pdf",p:["agents","ml","cloud"]},
+ {n:4,t:"Human Escalation Agent",a:"Safety and routing",d:"Knows when AI should step back and hands over with full context",f:"04_Human_Escalation_Agent.pdf",p:["agents","governance","product"]},
+ {n:5,t:"Lead Conversion Agent",a:"Sales",d:"Responds to every lead in minutes, qualifies honestly, books the meeting",f:"05_Lead_Conversion_Agent.pdf",p:["agents","product"]},
+ {n:6,t:"Marketing Campaign Agent",a:"Marketing",d:"Multi-agent campaign builder with marketer approval at every step",f:"06_Marketing_Campaign_Agent.pdf",p:["agents","product"]},
+ {n:7,t:"Product Purchase Agent",a:"Commerce",d:"A personal shopper that builds carts while customers confirm payment",f:"07_Product_Purchase_Agent.pdf",p:["agents","architect"]},
+ {n:8,t:"Customer and Employee Onboarding Agent",a:"Customer success and HR",d:"Day-one-to-ninety checklist automation with owner approvals",f:"08_Customer_and_Employee_Onboarding_Agent.pdf",p:["agents","cloud"]},
+ {n:9,t:"Renewal Risk Agent",a:"Customer success",d:"Churn-risk models (scikit-learn, XGBoost) that explain why and recommend save plans",f:"09_Renewal_Risk_Agent.pdf",p:["ml","agents","cloud","product"]},
+ {n:10,t:"Deal Desk Agent",a:"Sales ops",d:"Compliant quotes and approvals with document AI and audit logging",f:"10_Deal_Desk_Agent.pdf",p:["agents","architect","governance"]}];
+const agentUrl=a=>GH+"agents_simplified/"+a.f;
+
 </script>
 <script>
 const ACCESS_CODE="2027";
@@ -1065,10 +1154,18 @@ function renderClassroom(){const p=byId($("course-select").value),subs=allSubjec
  p.courses.map((c,ci)=>{const start=off;off+=c.s.length;const cd=c.s.filter((_,si)=>(progress[p.id]||[])[start+si]).length;
   return `<details class="module"${ci===0?" open":""}><summary><span>Course ${ci+1}: ${esc(c.n)}</span><span class="small">${cd}/${c.s.length} done</span></summary><div class="module-content">
   <div class="course-meta"><span>${c.s.length} lessons</span><span>~${c.s.length*6} study hours</span><span>${ci===0?"No prerequisite":"Prerequisite: Course "+ci}</span><span>Quiz + lab</span></div>
-  ${c.s.map(([t,body],si)=>{const idx=start+si,on=!!(progress[p.id]||[])[idx];return `<div class="lesson-detail${on?" done":""}"><h5>Lesson ${ci+1}.${si+1} — ${esc(t)}</h5><div class="two-col"><div><p>${esc(body)}</p></div><div><p class="small">${esc(practiceFor(t,p))}</p><label><input type="checkbox" ${on?"checked":""} onchange="toggleLesson('${p.id}',${idx},this.checked)"> Mark lesson complete</label></div></div></div>`}).join("")}
+  ${(courseGuides[p.id][ci]||[]).length?`<div class="gbar"><b>Course field guides:</b> ${courseGuides[p.id][ci].map(gChip).join("")}</div>`:""}
+  ${c.s.map(([t,body],si)=>{const idx=start+si,on=!!(progress[p.id]||[])[idx];return `<div class="lesson-detail${on?" done":""}"><h5>Lesson ${ci+1}.${si+1} — ${esc(t)}</h5><div class="two-col"><div><p>${esc(body)}</p></div><div>${guidesForLesson(t).length?`<div style="margin-bottom:6px">${guidesForLesson(t).map(gChip).join("")}</div>`:""}<p class="small">${esc(practiceFor(t,p))}</p><label><input type="checkbox" ${on?"checked":""} onchange="toggleLesson('${p.id}',${idx},this.checked)"> Mark lesson complete</label></div></div></div>`}).join("")}
   </div></details>`}).join("")+
- `<div class="curriculum-panel" style="margin-top:12px"><h4>🏆 Program capstone</h4><p>${esc(p.project)}</p><table class="assessment-table"><tr><th>Capstone criteria</th><th>Weight</th></tr><tr><td>Problem definition and relevance</td><td>15%</td></tr><tr><td>Technical correctness and design</td><td>25%</td></tr><tr><td>Testing, evaluation and evidence</td><td>25%</td></tr><tr><td>Safety, privacy and ethics</td><td>15%</td></tr><tr><td>Documentation and presentation</td><td>20%</td></tr></table></div>`;
- $("class-resources").innerHTML=p.res.map(resItem).join("")}
+ `<div class="curriculum-panel" style="margin-top:12px"><h4>🏆 Program capstone</h4><p>${esc(p.project)}</p><table class="assessment-table"><tr><th>Capstone criteria</th><th>Weight</th></tr><tr><td>Problem definition and relevance</td><td>15%</td></tr><tr><td>Technical correctness and design</td><td>25%</td></tr><tr><td>Testing, evaluation and evidence</td><td>25%</td></tr><tr><td>Safety, privacy and ethics</td><td>15%</td></tr><tr><td>Documentation and presentation</td><td>20%</td></tr></table>
+ ${(()=>{const ag=agentGuides.filter(a=>a.p.includes(p.id));return ag.length?`<h4 style="margin-top:16px">🤖 Sample agent playbooks for your capstone</h4><p class="small">Production-style agent designs (architecture, tools, guardrails, evals and launch targets) from the faculty's <b>Agents Simplified</b> series — use them as reference blueprints.</p>${ag.map(agentCard).join("")}`:""})()}
+ <p style="margin-top:12px"><a class="outline" style="display:inline-block;padding:8px 12px;border-radius:10px;text-decoration:none" href="${REPOS.agents}" target="_blank" rel="noopener noreferrer">🐙 All agent samples on GitHub ↗</a></p></div>`;
+ $("class-resources").innerHTML=p.res.map(resItem).join("");
+ const bk=books.filter(b=>b.p.includes(p.id)),gk=[...new Set((courseGuides[p.id]||[]).flat())];
+ $("class-books").innerHTML=(bk.length?bk.map(bookCard).join(""):`<p class="small">Browse the full series below.</p>`)+(gk.length?`<h4 style="margin:14px 0 6px">📗 AI Field Guide 2027</h4><div>${gk.map(gChip).join("")}</div>`:"")}
+const gChip=k=>{const g=guides[k];return `<a class="gchip" href="${g.u}" target="_blank" rel="noopener noreferrer" title="${esc(g.d)}">📗 ${g.t} field guide ↗</a>`};
+const bookCard=b=>`<div class="resource"><span class="ico">${b.i}</span><div><a href="${bookUrl(b)}" target="_blank" rel="noopener noreferrer">${esc(b.t)}</a><small>${esc(b.d)} · PDF · free</small></div></div>`;
+const agentCard=a=>`<div class="resource"><span class="ico">🤖</span><div><a href="${agentUrl(a)}" target="_blank" rel="noopener noreferrer">Agent ${a.n}: ${esc(a.t)}</a><small>${esc(a.a)} · ${esc(a.d)}</small></div></div>`;
 const resIcon={book:"📘",paper:"📄",course:"🎥",docs:"🛠️"};
 function resItem([type,title,by,url,free]){return `<div class="resource"><span class="ico">${resIcon[type]}</span><div><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a><small>${esc(by)} · ${type}${free?" · free":""}</small></div></div>`}
 function toggleLesson(id,i,v){progress[id]=progress[id]||[];progress[id][i]=v;store("aivu-progress",progress);
@@ -1079,9 +1176,20 @@ function expandAll(v){document.querySelectorAll("#modules details").forEach(d=>d
 /* ---------- LIBRARY ---------- */
 function renderLibrary(){const q=($("lib-search").value||"").toLowerCase(),pf=$("lib-program").value,tf=$("lib-type").value,map=new Map();
  programs.forEach(p=>p.res.forEach(r=>{const k=r[3];if(!map.has(k))map.set(k,{r,progs:[]});map.get(k).progs.push(p)}));
- const items=[...map.values()].filter(({r,progs})=>(!tf||r[0]===tf)&&(!pf||progs.some(p=>p.id===pf))&&(!q||(r[1]+" "+r[2]).toLowerCase().includes(q)));
- $("lib-count").textContent=`${items.length} resource${items.length===1?"":"s"}`;
- $("lib-grid").innerHTML=items.map(({r,progs})=>`<div class="card"><span class="tag">${resIcon[r[0]]} ${r[0].toUpperCase()}${r[4]?" • FREE":""}</span><h3 style="font-size:16px">${esc(r[1])}</h3><p class="small">${esc(r[2])}</p><p class="small">Used in: ${progs.map(p=>p.icon+" "+esc(p.name)).join(", ")}</p><a class="outline" style="display:inline-block;padding:8px 12px;border-radius:10px;text-decoration:none" href="${esc(r[3])}" target="_blank" rel="noopener noreferrer">Open resource ↗</a></div>`).join("")||`<div class="card">No resources match.</div>`}
+ const items=tf==="faculty"?[]:[...map.values()].filter(({r,progs})=>(!tf||r[0]===tf)&&(!pf||progs.some(p=>p.id===pf))&&(!q||(r[1]+" "+r[2]).toLowerCase().includes(q)));
+ const inP=arr=>!pf||arr.includes(pf),mq=t=>!q||t.toLowerCase().includes(q);
+ const fb=books.filter(b=>inP(b.p)&&mq(b.t+" "+b.d)),fa=agentGuides.filter(a=>inP(a.p)&&mq(a.t+" "+a.d)),fg=Object.entries(guides).filter(([k,g])=>(!pf||(courseGuides[pf]||[]).flat().includes(k))&&mq(g.t+" "+g.d));
+ const showF=!tf||tf==="faculty";
+ $("lib-faculty").innerHTML=showF?`
+ <div class="lib-band"><div><span class="tag">📚 FACULTY BOOK SERIES • AI SIMPLIFIED</span><h3>Free books by our Senior Faculty</h3><p class="small">Plain-language PDF books from first AI concepts to agents, MCP, LLM Ops and interview prep.</p></div><a class="btn-brand" style="text-decoration:none;padding:10px 16px;border-radius:12px" href="${REPOS.books}" target="_blank" rel="noopener noreferrer">Go to ai_books on GitHub ↗</a></div>
+ <div class="grid">${fb.map(b=>`<div class="card"><span class="tag">${b.i} PDF BOOK • FREE</span><h3 style="font-size:16px">${esc(b.t)}</h3><p class="small">${esc(b.d)}</p><p class="small">For: ${b.p.map(id=>byId(id).icon).join(" ")}</p><a class="outline" style="display:inline-block;padding:8px 12px;border-radius:10px;text-decoration:none" href="${bookUrl(b)}" target="_blank" rel="noopener noreferrer">Read PDF ↗</a></div>`).join("")||'<div class="card small">No faculty books match.</div>'}</div>
+ <div class="lib-band"><div><span class="tag">📗 AI FIELD GUIDE 2027</span><h3>Layer-by-layer field guides</h3><p class="small">Python → AI/ML → ML algorithms → LLMs → RAG → LangChain → MCP → LLM gateways.</p></div><a class="btn-brand" style="text-decoration:none;padding:10px 16px;border-radius:12px" href="${REPOS.guides}" target="_blank" rel="noopener noreferrer">Field guide repo ↗</a></div>
+ <div class="grid4">${fg.map(([k,g])=>`<a class="card glink" href="${g.u}" target="_blank" rel="noopener noreferrer"><span style="font-size:26px">${g.i}</span><h3 style="font-size:16px;margin:6px 0">${g.t}</h3><p class="small" style="margin:0">${esc(g.d)}</p></a>`).join("")||'<div class="card small">No field guides match.</div>'}</div>
+ <div class="lib-band"><div><span class="tag">🤖 AGENTS SIMPLIFIED</span><h3>Ten production-style agent playbooks</h3><p class="small">Customer and revenue lifecycle agents, each with architecture, tools, guardrails, evals and launch targets.</p></div><a class="btn-brand" style="text-decoration:none;padding:10px 16px;border-radius:12px" href="${REPOS.agents}" target="_blank" rel="noopener noreferrer">Agent samples repo ↗</a></div>
+ <div class="card">${fa.map(agentCard).join("")||'<p class="small">No agent playbooks match.</p>'}</div>
+ <div class="lib-band"><div><span class="tag">🌍 EXTERNAL READING</span><h3>Textbooks, papers, courses & official docs</h3></div></div>`:"";
+ $("lib-count").textContent=`${items.length} external resource${items.length===1?"":"s"}${showF?` · ${fb.length} faculty books · ${fg.length} field guides · ${fa.length} agent playbooks`:""}`;
+ $("lib-grid").innerHTML=items.map(({r,progs})=>`<div class="card"><span class="tag">${resIcon[r[0]]} ${r[0].toUpperCase()}${r[4]?" • FREE":""}</span><h3 style="font-size:16px">${esc(r[1])}</h3><p class="small">${esc(r[2])}</p><p class="small">Used in: ${progs.map(p=>p.icon+" "+esc(p.name)).join(", ")}</p><a class="outline" style="display:inline-block;padding:8px 12px;border-radius:10px;text-decoration:none" href="${esc(r[3])}" target="_blank" rel="noopener noreferrer">Open resource ↗</a></div>`).join("")||(tf==="faculty"?"":`<div class="card">No external resources match.</div>`)}
 
 /* ---------- EXAMS ---------- */
 function renderExam(){const p=byId($("exam-select").value);$("exam-title").textContent=p.icon+" "+p.name+" — Program exam";const prev=exams[p.id];
@@ -1163,7 +1271,7 @@ async function downloadCertificatePDF(c){const W=842,H=595,jpg=await logoJpeg();
 
 /* ---------- FACULTY ---------- */
 const faculty=[{name:"Srinivasa Pusuluri",title:"Senior Faculty",url:"https://www.linkedin.com/in/pusulurisrinivasa/"},{name:"Geeta Pusuluri",title:"Senior Faculty",url:"https://www.linkedin.com/in/geeta-pusuluri-80a84516/"}];
-function renderFaculty(){$("faculty-grid").innerHTML=faculty.map(f=>`<article class="card fac"><div class="fac-avatar">${f.name.split(" ").map(x=>x[0]).join("")}</div><span class="tag">${f.title.toUpperCase()}</span><h3>${esc(f.name)}</h3><p>${f.title} · AI Virtual University</p><p class="small">Teaching, mentoring and capstone guidance across the university's AI programs. Full professional profile on LinkedIn.</p><a class="btn-li" href="${f.url}" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> View LinkedIn profile</a></article>`).join("")}
+function renderFaculty(){$("faculty-pubs").innerHTML=[["📚","AI Simplified book series",`${books.length} free PDF books, from AI foundations to agents, MCP and interview prep`,REPOS.books],["📗","AI Field Guide 2027","Layer-by-layer guides: Python, AI/ML, ML algorithms, LLMs, RAG, LangChain, MCP and LLM gateways",REPOS.guides],["🤖","Agents Simplified","Ten production-style AI agent playbooks for builders, architects and business leaders",REPOS.agents]].map(([i,t,d,u])=>`<a class="card glink" href="${u}" target="_blank" rel="noopener noreferrer"><span style="font-size:28px">${i}</span><h3 style="font-size:17px">${t}</h3><p class="small">${d}</p><span class="small" style="color:var(--brand);font-weight:700">Open on GitHub ↗</span></a>`).join("");$("faculty-grid").innerHTML=faculty.map(f=>`<article class="card fac"><div class="fac-avatar">${f.name.split(" ").map(x=>x[0]).join("")}</div><span class="tag">${f.title.toUpperCase()}</span><h3>${esc(f.name)}</h3><p>${f.title} · AI Virtual University</p><p class="small">Teaching, mentoring and capstone guidance across the university's AI programs. Full professional profile on LinkedIn.</p><a class="btn-li" href="${f.url}" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> View LinkedIn profile</a></article>`).join("")}
 
 /* ---------- INIT ---------- */
 function fillSelects(){const opts=programs.map(p=>`<option value="${p.id}">${p.icon} ${esc(p.name)}</option>`).join("");["course-select","exam-select","cert-course","reg-program"].forEach(id=>$(id).innerHTML=opts);$("lib-program").innerHTML=`<option value="">All programs</option>`+opts}
