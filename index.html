@@ -92,6 +92,34 @@ input[type=text],input[type=email],input[type=search],select,.field{border:1px s
 [data-theme="dark"] .nav-jobs{color:#34d399;border-color:#1f4d3c}[data-theme="dark"] .nav-jobs:hover{background:#0f2a20}
 .nav-interview{color:#b45309;border-color:#f3d9b1}.nav-interview:hover{background:#fff7ed;border-color:#b45309}
 [data-theme="dark"] .nav-interview{color:#fbbf24;border-color:#4d3a14}[data-theme="dark"] .nav-interview:hover{background:#2a2010}
+.posts-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.posts-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.posts-actions .btn-posts{margin-top:0}
+.ptop{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.ptop:last-child{border:0}
+.prank{width:28px;height:28px;flex:none;border-radius:50%;background:var(--chip);color:var(--chip-ink);display:grid;place-items:center;font-weight:800;font-size:13px}
+.pbody{flex:1;min-width:0}.ptitle{font-weight:700;font-size:14px}
+.pbar{height:6px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:9px}
+.pviews{white-space:nowrap;font-size:13px;color:var(--brand)}
+#posts-detail{margin-top:10px;border-top:1px dashed var(--line);padding-top:6px}
+.pgroup h4{margin:18px 0 10px}
+.post{padding:16px;box-shadow:none;display:flex;flex-direction:column}
+.post h5{margin:8px 0 4px;font-size:15px}.post p{margin:4px 0 8px}
+.pmeta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.plink{background:var(--chip);color:var(--chip-ink)}.plink:hover{border-color:var(--brand)}
+button.btn-posts{background:transparent;font:inherit;font-weight:700;cursor:pointer}
+.rmodal{position:fixed;inset:0;z-index:70;background:rgba(8,14,30,.6);display:grid;place-items:start center;overflow:auto;padding:30px 16px;backdrop-filter:blur(3px)}
+.rmodal[hidden]{display:none}
+.rcard{width:min(860px,100%);margin:auto;background:var(--surface);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.4);overflow:hidden;animation:chatin .25s ease-out}
+.rbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface2);position:sticky;top:0}
+.ractions{display:flex;gap:8px;flex-wrap:wrap}
+.resume{padding:28px 34px 34px;line-height:1.6}
+.resume h2{font-size:30px;margin:0 0 6px;color:var(--brand)}
+.resume h3{font-size:17px;text-transform:uppercase;letter-spacing:.06em;margin:24px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.resume p{margin:6px 0}.resume ul{margin:6px 0;padding-left:20px}.resume li{margin:5px 0}
+.resume a{color:var(--brand);font-weight:700}
+@media(max-width:600px){.resume{padding:20px}.resume h2{font-size:24px}}
+@media print{body.print-resume *{visibility:hidden}body.print-resume #resume-body,body.print-resume #resume-body *{visibility:visible}body.print-resume #resume-body{position:absolute;left:0;top:0;width:100%;padding:0}body.print-resume .rmodal{position:static;background:none}}
 .btn-posts{display:inline-flex;gap:6px;align-items:center;margin-top:8px;padding:8px 14px;border-radius:12px;font-weight:700;text-decoration:none;color:#0a66c2;border:1px solid #bcd6f0}
 .btn-posts:hover{background:#eef5fc;border-color:#0a66c2}
 [data-theme="dark"] .btn-posts{color:#70b5f9;border-color:#1d3a5c}
@@ -536,6 +564,12 @@ body.locked .app{display:none}
 <section class="container view hidden" id="faculty">
  <div class="section-head"><div><h2>Faculty</h2><p>Meet the senior faculty guiding AI Virtual University's programs.</p></div></div>
  <div class="grid" id="faculty-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,380px))"></div>
+ <section id="faculty-posts" class="card posts-card" style="margin-top:22px">
+  <div class="posts-head"><div><span class="tag">📝 FACULTY POSTS &amp; ACTIVITY</span><h2 style="margin:8px 0 2px">What our Senior Faculty is sharing</h2><p class="small" id="posts-asof"></p></div><div class="posts-actions"><button class="btn-brand" id="posts-more" type="button" aria-expanded="false" aria-controls="posts-detail" onclick="togglePosts()">More details ▾</button><a class="btn-posts" href="https://www.linkedin.com/in/pusulurisrinivasa/recent-activity/all/" target="_blank" rel="noopener noreferrer">View all on LinkedIn ↗</a></div></div>
+  <h4 style="margin:14px 0 8px">🏆 Top performers</h4>
+  <div id="posts-top"></div>
+  <div id="posts-detail" hidden></div>
+ </section>
  <div class="section-head"><div><h2>Faculty publications</h2><p>Open learning resources written by our Senior Faculty and used throughout the curriculum.</p></div></div>
  <div class="grid" id="faculty-pubs"></div>
  <div class="card" style="margin-top:18px"><h3>How faculty support you</h3><div class="grid"><div><b>🎥 Classes &amp; office hours</b><p>Weekly live or recorded sessions and Q&amp;A.</p></div><div><b>🧪 Lab &amp; capstone mentoring</b><p>Feedback on project checkpoints and final capstones.</p></div><div><b>🧭 Career guidance</b><p>Help choosing programs that match your target role.</p></div></div></div>
@@ -598,6 +632,12 @@ body.locked .app{display:none}
  <button class="chat-fab" id="chat-fab" aria-expanded="false" aria-controls="chat-panel"><span class="chat-ico">💬</span><span class="chat-lbl">Reach me out</span><i class="chat-badge">1</i></button>
 </div>
 <button id="to-top" aria-label="Back to top" onclick="window.scrollTo({top:0})">↑</button>
+</div>
+<div id="resume-modal" class="rmodal" hidden role="dialog" aria-modal="true" aria-labelledby="resume-title" onclick="if(event.target===this)closeResume()">
+ <div class="rcard">
+  <div class="rbar"><span class="tag" id="resume-title">📄 SENIOR FACULTY RESUME</span><div class="ractions"><button class="outline" type="button" onclick="printResume()">🖨️ Print</button><button class="outline" type="button" onclick="downloadResume()">⬇️ Download .md</button><a class="outline" style="text-decoration:none;padding:10px 16px;border-radius:12px;font-weight:700" href="https://github.com/srinipusuluri/AIWorld/blob/main/Srinivasa_Pusuluri_Resume.md" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a><button class="btn-brand" id="resume-close" type="button" onclick="closeResume()" aria-label="Close resume">✕</button></div></div>
+  <article class="resume" id="resume-body"></article>
+ </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1140,6 +1180,50 @@ const agentGuides=[
  {n:10,t:"Deal Desk Agent",a:"Sales ops",d:"Compliant quotes and approvals with document AI and audit logging",f:"10_Deal_Desk_Agent.pdf",p:["agents","architect","governance"]}];
 const agentUrl=a=>GH+"agents_simplified/"+a.f;
 
+/* ---------- Faculty posts snapshot (LinkedIn recent activity) ---------- */
+const facultyPosts={
+ asOf:"Nov 28, 2026",
+ profile:"https://www.linkedin.com/in/pusulurisrinivasa/recent-activity/all/",
+ top:[["Udemy launch: Principal AI Engineer & Architect Interview Q&A",44489],["Stanford CME 295 recommendation",1615],["“Tech is laying off… who is getting hired?”",1593],["Claude Learning Portal + Claude Simplified ebook",1561],["AI FOR ALL charity training",1355],["AI job market",1305]],
+ groups:[
+ {t:"Things built",i:"🛠️",items:[
+  {t:"VoiceCanvas",a:"2d",v:88,d:"A local video studio that turns images and text into a narrated MP4 with a cloned voice, at zero cost per video.",l:[["Code (MIT)","https://lnkd.in/g4M6nBjt"]]},
+  {t:"Claude + AWS “7 levels” repo",a:"5d",v:279,d:"A Claude chatbot deployed seven ways, from Lambda and API Gateway up to a multi-tenant gateway with DLP and token budgets.",l:[["Code","https://lnkd.in/gpfmfFJg"],["Guide","https://lnkd.in/g6Tdnzpz"],["Architecture","https://lnkd.in/gwwxE7xa"]]},
+  {t:"Interactive ML/LLM visual",a:"1w",v:639,d:"Lessons on linear regression, logistic regression, a CNN and a Transformer, built for the Sunday class.",l:[["Concept","https://lnkd.in/gvNFJ_py"],["Join","https://lnkd.in/giEKmmU8"]]},
+  {t:"Agent Atlas",a:"1w",v:475,d:"An interactive map of 250+ AI companies across 17 categories.",l:[["Site","https://lnkd.in/g4NTYK3i"],["GitHub","https://lnkd.in/gmZhkxKP"]]},
+  {t:"RAG lab + paper: “Stop reading about RAG. Start breaking it”",a:"2w",v:736,d:"Findings: hybrid retrieval beat dense-only and sparse-only, and contextual compression cut evidence recall by about 0.26. The author notes it is a small study (124 documents, 18 questions).",l:[["Paper","https://lnkd.in/gp8FGjG3"],["Code","https://lnkd.in/gCbAvf94"]]}]},
+ {t:"Courses, channel & learning resources",i:"🎓",items:[
+  {t:"Claude Learning Portal + “Claude Simplified” ebook",a:"5d",v:1561,d:"An interactive Claude learning portal plus a free ebook.",l:[["Portal","https://lnkd.in/gJpNWVdK"],["Ebook","https://lnkd.in/dVVASr-U"]]},
+  {t:"YouTube channel is live",a:"2d",v:31,d:"The AI Quantum Simplified channel launch.",l:[["Channel","https://lnkd.in/gjV5nuQz"]]},
+  {t:"Udemy: Principal AI Engineer & Architect Interview Q&A",a:"2w",v:44489,d:"Course launch with a free toolkit and coupons. Coupon code from the repost: PRINCIPALAI.",l:[["Course","https://lnkd.in/gXPHd2Yp"],["Free toolkit","https://lnkd.in/gGTxtA9g"],["Coupons","https://lnkd.in/gwr7pnTA"]]},
+  {t:"Udemy catalog",a:"1w",v:117,d:"The full Udemy course catalog.",l:[["Catalog","https://lnkd.in/gsueADbB"]]},
+  {t:"Sunday class WhatsApp group",a:"7h",v:135,d:"Join the weekly Sunday class community.",l:[["Join group","https://lnkd.in/gQDf5sW5"]]}]},
+ {t:"Free resources shared",i:"📚",items:[
+  {t:"Stanford CME 295",a:"1w",v:1615,d:"Recommended Stanford course.",l:[["Course","https://lnkd.in/gvkC_nZK"]]},
+  {t:"Hugging Face Agents Course",a:"2w",v:555,d:"Free course on building AI agents.",l:[["Course","https://lnkd.in/guiFF2CB"]]},
+  {t:"AI job market",a:"2w",v:1305,d:"Points to free learning from DeepLearning.AI, Microsoft Learn, Google Cloud Skills Boost, AWS Skill Builder and Trailhead.",l:[]}]},
+ {t:"Video commentary",i:"🎥",items:[
+  {t:"Microsoft Ignite 2026 keynote",a:"1w",v:438,d:"Commentary on the keynote.",l:[["Video","https://lnkd.in/g47ZFamU"]]},
+  {t:"Andrew Ng: “Coding is no longer the bottleneck”",a:"1w",v:575,d:"Commentary on the talk.",l:[["Video","https://lnkd.in/grKQbdrq"]]},
+  {t:"“Here we go”",a:"1w",v:267,d:"A link post.",l:[["Link","https://lnkd.in/gNeHs3qm"]]}]},
+ {t:"Concepts & thought leadership",i:"💡",items:[
+  {t:"Claude cost optimization (two posts)",a:"3–4w",v:650,d:"“Reducing Claude AI Costs: Beyond Token Optimization” and “Rethinking Enterprise AI Cost Optimization”: planner models, choosing the right mechanism (Artifacts, Skills, MCP, code), context management, tool orchestration, and budgets or kill switches.",l:[]},
+  {t:"AI Systems Design: 12 fundamentals",a:"2w",v:76,d:"Rate limiting, streaming, idempotency, LLM serving, batching, caching, fault tolerance and more.",l:[]},
+  {t:"Salesforce + AWS + Claude architecture",a:"1w",v:683,d:"LWC, API Gateway, ECS Fargate, the Claude Agent SDK, MCP servers and SQS/Step Functions.",l:[]},
+  {t:"Production AI series: seven pillars of tracing & observability",a:"1w",v:85,d:"Part of the Production AI series.",l:[]},
+  {t:"Production AI series: golden datasets for model upgrades",a:"1w",v:96,d:"Part of the Production AI series.",l:[]},
+  {t:"Production AI series: prove an AI product in a POC before buying",a:"1w",v:95,d:"Part of the Production AI series.",l:[]},
+  {t:"India's AI-native managed services opportunity",a:"1w",v:446,d:"Market perspective on AI-native managed services.",l:[]},
+  {t:"Build your first agent locally",a:"1w",v:483,d:"Streamlit, LangChain, LangGraph, LangSmith, Ollama and SQLite.",l:[]},
+  {t:"Quantum AI & FinTech Research Group invite",a:"2w",v:433,d:"Invitation to join the research group.",l:[]}]},
+ {t:"Community & career outreach",i:"🤝",items:[
+  {t:"AI FOR ALL charity training program",a:"2w",v:1355,d:"Four hours of in-person training plus a $100 Udemy coupon, with a charity contribution or volunteering in return.",l:[]},
+  {t:"Free 1:1 career guidance",a:"1w",v:1593,d:"The “Tech is laying off… who is getting hired?” post. A follow-up on 1:1 slots and Udemy coupons reached 117 views.",l:[]},
+  {t:"Thanksgiving gratitude",a:"4d",v:746,d:"Thanks to BILL, students and the community.",l:[]},
+  {t:"Sunday 10 AM class reminder",a:"7h",v:135,d:"Weekly live class reminder.",l:[]}]}]};
+
+const RESUME_MD="# Srinivasa (Srini) Pusuluri\n\n**AI Architect | Senior Salesforce Architect | Claude, Agentic AI & MCP**\nFrisco / McKinney, Texas\n[LinkedIn](https://www.linkedin.com/in/pusulurisrinivasa/) \u00b7 [GitHub](https://github.com/srinipusuluri)\n\n## Summary\n\nAI and CRM architect with 15+ years of Salesforce experience and hands-on depth in Claude, LLMs, RAG, MCP and agentic AI. Designs and ships production-grade AI solutions on Salesforce and AWS. Dreamforce speaker, Salesforce trainer and Udemy instructor who shares open-source work and free learning resources with the community.\n\n## Experience\n\n**Senior Salesforce / AI Architect, BILL (bill.com)**\n- Architect Salesforce and AI/CRM solutions, including Claude-powered, RAG-based support and case-deflection use cases.\n\n**Founder, Next Gen Cloud LLC**\n- Independent consulting, training and AI product work.\n\n**Earlier roles:** Elastic, Google, GE\n\n## Selected Projects (open source, personal)\n\n- **Claude on AWS, 7-level deployment ladder:** Lambda and API Gateway, Cognito and DynamoDB, Bedrock RAG, human-approved tool-calling agents, SQS and WAF, and a multi-tenant gateway with DLP and token budgets.\n- **RAG Lab + paper:** configurable framework comparing naive, hybrid, reranked and graph RAG, with a measured evaluation.\n- **VoiceCanvas:** local, zero-cost narrated video studio with voice cloning (open-source models, ffmpeg, Python).\n- **Agent Atlas:** interactive map of 250+ AI companies across 17 categories.\n- **Claude Code / SFDX agent framework:** 11-agent framework and plugins for Salesforce development.\n- **AI Field Guide 2027, \"Simplified\" book series, Agents Simplified:** free guides and repos on AI, LLMs, RAG, MCP and Claude.\n\n## Skills\n\n- **AI:** Claude, Claude Agent SDK, LLMs, RAG, MCP, multi-agent systems, evaluation and golden datasets, LLM observability and guardrails\n- **Salesforce:** architecture, CPQ, Data Cloud, Agentforce, LWC, integrations, SFDX\n- **Cloud and tools:** AWS (Lambda, ECS Fargate, Bedrock, DynamoDB, SQS, Step Functions), GCP, Azure, n8n, Python, TypeScript, LangChain, LangGraph\n\n## Certifications\n\n20 Salesforce certifications (including architect-level) and 5 AI certifications.\n\n## Education\n\nIIT Kharagpur \u00b7 Purdue University\n\n## Teaching and Community\n\n- Dreamforce speaker and Salesforce trainer\n- 100+ Udemy courses with 250+ enrollments, including *Principal AI Engineer & Architect Interview Q&A*\n- Weekly \"AI Sunday\" classes and free 1:1 career guidance for aspiring AI engineers\n- YouTube channel: AI & Quantum Simplified\n- 10,000+ LinkedIn followers\n";
+
 </script>
 <script>
 const ACCESS_CODE="2027";
@@ -1341,9 +1425,33 @@ async function downloadCertificatePDF(c){const W=842,H=595,jpg=await logoJpeg();
  const blob=new Blob(parts,{type:"application/pdf"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`AIVU_Certificate_${(c.name.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"")||"Student")}_${c.id}.pdf`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 
 /* ---------- FACULTY ---------- */
-const faculty=[{name:"Srinivasa Pusuluri",title:"Senior Faculty",url:"https://www.linkedin.com/in/pusulurisrinivasa/",posts:"https://www.linkedin.com/in/pusulurisrinivasa/recent-activity/all/"},{name:"Geeta Pusuluri",title:"Senior Faculty",url:"https://www.linkedin.com/in/geeta-pusuluri-80a84516/"}];
-function renderFaculty(){$("faculty-pubs").innerHTML=[["📚","AI Simplified book series",`${books.length} free PDF books, from AI foundations to agents, MCP and interview prep`,REPOS.books],["📗","AI Field Guide 2027","Layer-by-layer guides: Python, AI/ML, ML algorithms, LLMs, RAG, LangChain, MCP and LLM gateways",REPOS.guides],["🤖","Agents Simplified","Ten production-style AI agent playbooks for builders, architects and business leaders",REPOS.agents]].map(([i,t,d,u])=>`<a class="card glink" href="${u}" target="_blank" rel="noopener noreferrer"><span style="font-size:28px">${i}</span><h3 style="font-size:17px">${t}</h3><p class="small">${d}</p><span class="small" style="color:var(--brand);font-weight:700">Open on GitHub ↗</span></a>`).join("");$("faculty-grid").innerHTML=faculty.map(f=>`<article class="card fac"><div class="fac-avatar">${f.name.split(" ").map(x=>x[0]).join("")}</div><span class="tag">${f.title.toUpperCase()}</span><h3>${esc(f.name)}</h3><p>${f.title} · AI Virtual University</p><p class="small">Teaching, mentoring and capstone guidance across the university's AI programs. Full professional profile on LinkedIn.</p><a class="btn-li" href="${f.url}" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> View LinkedIn profile</a>${f.posts?`<br><a class="btn-posts" href="${f.posts}" target="_blank" rel="noopener noreferrer">📝 Recent posts ↗</a>`:""}</article>`).join("")}
+const faculty=[{name:"Srinivasa Pusuluri",title:"Senior Faculty",url:"https://www.linkedin.com/in/pusulurisrinivasa/",posts:"https://www.linkedin.com/in/pusulurisrinivasa/recent-activity/all/",resume:true},{name:"Geeta Pusuluri",title:"Senior Faculty",url:"https://www.linkedin.com/in/geeta-pusuluri-80a84516/"}];
+function renderFaculty(){$("faculty-pubs").innerHTML=[["📚","AI Simplified book series",`${books.length} free PDF books, from AI foundations to agents, MCP and interview prep`,REPOS.books],["📗","AI Field Guide 2027","Layer-by-layer guides: Python, AI/ML, ML algorithms, LLMs, RAG, LangChain, MCP and LLM gateways",REPOS.guides],["🤖","Agents Simplified","Ten production-style AI agent playbooks for builders, architects and business leaders",REPOS.agents]].map(([i,t,d,u])=>`<a class="card glink" href="${u}" target="_blank" rel="noopener noreferrer"><span style="font-size:28px">${i}</span><h3 style="font-size:17px">${t}</h3><p class="small">${d}</p><span class="small" style="color:var(--brand);font-weight:700">Open on GitHub ↗</span></a>`).join("");$("faculty-grid").innerHTML=faculty.map(f=>`<article class="card fac"><div class="fac-avatar">${f.name.split(" ").map(x=>x[0]).join("")}</div><span class="tag">${f.title.toUpperCase()}</span><h3>${esc(f.name)}</h3><p>${f.title} · AI Virtual University</p><p class="small">Teaching, mentoring and capstone guidance across the university's AI programs. Full professional profile on LinkedIn.</p><a class="btn-li" href="${f.url}" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> View LinkedIn profile</a>${f.posts?`<br><a class="btn-posts" href="${f.posts}" target="_blank" rel="noopener noreferrer">📝 Recent posts ↗</a> <button class="btn-posts" type="button" onclick="togglePosts(true)">📊 More details</button>`:""}${f.resume?` <button class="btn-posts btn-resume" type="button" onclick="openResume()">📄 Resume</button>`:""}</article>`).join("")}
 
+
+/* ---------- FACULTY POSTS ---------- */
+const fmtV=n=>n.toLocaleString("en-US");
+function renderPosts(){const fp=facultyPosts,max=fp.top[0][1];
+ $("posts-asof").textContent=`Snapshot of Srinivasa Pusuluri's LinkedIn activity as of ${fp.asOf} · 👁 = views`;
+ $("posts-top").innerHTML=fp.top.map(([t,v],i)=>`<div class="ptop"><span class="prank">${i+1}</span><div class="pbody"><div class="ptitle">${esc(t)}</div><div class="pbar"><i style="width:${Math.max(3,v/max*100)}%"></i></div></div><b class="pviews">👁 ${fmtV(v)}</b></div>`).join("");
+ $("posts-detail").innerHTML=fp.groups.map(g=>`<div class="pgroup"><h4>${g.i} ${esc(g.t)} <span class="small">· ${g.items.length} post${g.items.length>1?"s":""}</span></h4><div class="grid pgrid">${g.items.map(p=>`<article class="card post"><div class="pmeta"><span class="tag">${esc(p.a)} ago</span><span class="small">👁 ${fmtV(p.v)}</span></div><h5>${esc(p.t)}</h5><p class="small">${esc(p.d)}</p>${p.l.length?`<div>${p.l.map(([lb,u])=>`<a class="gchip plink" href="${u}" target="_blank" rel="noopener noreferrer">${esc(lb)} ↗</a>`).join("")}</div>`:""}</article>`).join("")}</div></div>`).join("")}
+function togglePosts(force){const d=$("posts-detail"),b=$("posts-more"),open=force??d.hidden;d.hidden=!open;b.setAttribute("aria-expanded",open);b.textContent=open?"Hide details ▴":"More details ▾";if(open&&force)setTimeout(()=>$("faculty-posts").scrollIntoView({behavior:"smooth",block:"start"}),60)}
+function openPostDetails(){showView("faculty");setTimeout(()=>togglePosts(true),350)}
+
+/* ---------- RESUME (markdown → HTML) ---------- */
+function mdInline(t){return esc(t).replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>').replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*]+)\*/g,"<em>$1</em>")}
+function mdToHtml(md){const out=[];let list=false,para=[];const flushP=()=>{if(para.length){out.push("<p>"+para.map(mdInline).join("<br>")+"</p>");para=[]}},flushL=()=>{if(list){out.push("</ul>");list=false}};
+ md.split(/\r?\n/).forEach(line=>{let m;
+  if(m=line.match(/^(#{1,3})\s+(.*)/)){flushP();flushL();const n=m[1].length;out.push(`<h${n+1}>${mdInline(m[2])}</h${n+1}>`)}
+  else if(m=line.match(/^\s*[-*]\s+(.*)/)){flushP();if(!list){out.push("<ul>");list=true}out.push("<li>"+mdInline(m[1])+"</li>")}
+  else if(!line.trim()){flushP();flushL()}
+  else{flushL();para.push(line.trim())}});
+ flushP();flushL();return out.join("\n")}
+function openResume(){const m=$("resume-modal");$("resume-body").innerHTML=mdToHtml(RESUME_MD);m.hidden=false;document.body.style.overflow="hidden";$("resume-close").focus()}
+function closeResume(){$("resume-modal").hidden=true;document.body.style.overflow=""}
+function downloadResume(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([RESUME_MD],{type:"text/markdown"}));a.download="Srinivasa_Pusuluri_Resume.md";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function printResume(){document.body.classList.add("print-resume");window.print();setTimeout(()=>document.body.classList.remove("print-resume"),500)}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("resume-modal").hidden)closeResume()});
 
 /* ---------- REACH-ME-OUT CHAT ---------- */
 (function(){const fab=$("chat-fab"),panel=$("chat-panel"),box=$("chat");
@@ -1353,7 +1461,7 @@ function renderFaculty(){$("faculty-pubs").innerHTML=[["📚","AI Simplified boo
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden){set(false);fab.focus()}});})();
 /* ---------- INIT ---------- */
 function fillSelects(){const opts=programs.map(p=>`<option value="${p.id}">${p.icon} ${esc(p.name)}</option>`).join("");["course-select","exam-select","cert-course","reg-program"].forEach(id=>$(id).innerHTML=opts);$("lib-program").innerHTML=`<option value="">All programs</option>`+opts}
-function renderAll(){renderHome();renderPrograms();renderClassroom();renderExam();renderReqs();renderFaculty()}
+function renderAll(){renderHome();renderPrograms();renderClassroom();renderExam();renderReqs();renderFaculty();renderPosts()}
 $("year").textContent=new Date().getFullYear();
 fillSelects();setTheme(document.documentElement.dataset.theme||"light");
 window.addEventListener("scroll",()=>$("to-top").style.display=window.scrollY>500?"block":"none");$("to-top").style.display="none";
