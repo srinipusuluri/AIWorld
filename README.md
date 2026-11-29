@@ -4,7 +4,8 @@ A single-page learning portal for AI, LLMs, agents, robotics, quantum computing 
 
 > Independent virtual learning programs. **Not an accredited degree.** Certificates recognise completion of portal activities only.
 
-<img width="115" height="54" alt="Screenshot 2026-11-28 at 9 51 47 PM" src="https://github.com/user-attachments/assets/7523a7e4-44d7-4fb6-b7d1-3126727a68f1" />
+<img width="1131" height="762" alt="Screenshot 2026-11-28 at 9 52 54 PM" src="https://github.com/user-attachments/assets/fc8d535e-4613-4658-b2d8-8393f3161701" />
+
 
 ---
 
