@@ -87,6 +87,25 @@ input[type=text],input[type=email],input[type=search],select,.field{border:1px s
 .nav button[data-view="faculty"]{--tab:#047857}[data-theme="dark"] .nav button[data-view="faculty"]{--tab:#34d399}
 .nav button[data-view="admissions"]{--tab:#c2410c}[data-theme="dark"] .nav button[data-view="admissions"]{--tab:#ff9a6b}
 .nav button[data-view="jobs"]{--tab:#db2777}[data-theme="dark"] .nav button[data-view="jobs"]{--tab:#f472b6}
+.nav button[data-view="roleprograms"]{--tab:#4338ca}[data-theme="dark"] .nav button[data-view="roleprograms"]{--tab:#a5b4fc}
+.rp-head{display:flex;gap:14px;align-items:center}
+.rp-sub{margin:18px 0 6px}
+.rp-ladder{align-items:stretch}
+.rp-step{cursor:pointer;color:var(--ink);font:inherit;font-weight:800;line-height:1.3}
+.rp-step:hover,.rp-step:focus-visible{border-color:var(--rc)}
+.rp-arrow{align-self:center;color:var(--rc);font-weight:900}
+.rp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rp-tier{scroll-margin-top:150px}
+.rp-tier h3{margin:6px 0}
+.rp-facts{margin:6px 0;font-size:14px}
+.rp-mini th{width:110px;text-align:left;vertical-align:top}
+.rp-roles button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+[data-theme="dark"] .rp-roles button.on{color:#0d1220}
+.rp-form{display:flex;gap:12px;flex-wrap:wrap}
+.rp-form label{display:flex;flex-direction:column;font-weight:700;font-size:13px;gap:4px;min-width:200px;flex:1}
+.rp-form select{padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+#rp-advice{margin:12px 0 0;padding:12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line)}
+@media(max-width:800px){.rp-grid{grid-template-columns:1fr}.rp-ladder{flex-direction:column;align-items:stretch}.rp-arrow{transform:rotate(90deg)}}
 [data-theme="dark"] .nav button.active{color:#0d1220}
 .nav-ext{display:inline-flex;align-items:center;padding:7px 10px;font-size:14px;border-radius:12px;font-weight:800;text-decoration:none;color:var(--brand);border:1px solid var(--line);white-space:nowrap}
 .nav-ext:hover{background:var(--chip);border-color:var(--brand)}
@@ -417,7 +436,7 @@ body.locked .app{display:none}
    <img data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="AI Virtual University logo">
    <div class="eyebrow">Admissions open • January 2027 cohort</div>
    <h1>Welcome to AI Virtual University</h1>
-   <p>Register to unlock 16 multi-course programs, 85+ courses, 260+ subject lessons, a curated library of real textbooks and papers, program exams and completion certificates.</p>
+   <p>Register to unlock 17 multi-course programs, 90+ courses, 280+ subject lessons, a curated library of real textbooks and papers, program exams and completion certificates.</p>
    <ul>
     <li>🐍 Python &amp; TypeScript → 🦜 LangChain/LangGraph → ✳️ Claude → ⚛️ Quantum AI</li>
     <li>📚 Real reading lists: free textbooks, papers & official docs</li>
@@ -483,6 +502,7 @@ body.locked .app{display:none}
   <button data-view="faculty">Faculty</button>
   <button data-view="admissions">Admissions &amp; FAQ</button>
   <button data-view="jobs">💼 AI Jobs We Teach</button>
+  <button data-view="roleprograms">🎓 Roles &amp; Programs</button>
  </nav>
  <div class="subnav" aria-label="Explore more"><span class="subnav-lbl">Explore:</span><a class="nav-ext" href="https://srinipusuluri.github.io/ai-for-all/" target="_blank" rel="noopener noreferrer">🌍 AI For All Interactive Guide ↗</a><a class="nav-ext nav-claude" href="https://srinipusuluri.github.io/claude-learning-portal/" target="_blank" rel="noopener noreferrer">✳️ CLAUDE ↗</a><a class="nav-ext nav-jobs" href="https://srinipusuluri.github.io/ai-for-all/#AIJobsSearch" target="_blank" rel="noopener noreferrer" title="AI Jobs Search on the AI For All Interactive Guide">💼 AI Job Search ↗</a><a class="nav-ext nav-interview" href="https://srinipusuluri.github.io/ai-for-all-global-university/" target="_blank" rel="noopener noreferrer" title="Interview preparation aid">🎤 Interview AID ↗</a><a class="nav-ext nav-yt" href="https://www.youtube.com/@AIQuantumSimplified" target="_blank" rel="noopener noreferrer"><svg width="18" height="13" viewBox="0 0 24 17" aria-hidden="true"><rect width="24" height="17" rx="4" fill="#ff0000"/><path d="M9.5 4.5v8l6.5-4z" fill="#fff"/></svg> YouTube ↗</a><a class="nav-ext nav-udemy" href="https://www.udemy.com/user/ai-for-all2" target="_blank" rel="noopener noreferrer">🎓 Udemy ↗</a><a class="nav-ext nav-gh" href="https://github.com/srinipusuluri/srini-ai-repo" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub ↗</a><a class="nav-ext nav-li" href="https://www.linkedin.com/groups/21490021/" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn Group ↗</a><a class="nav-ext nav-li" href="https://www.linkedin.com/in/pusulurisrinivasa/recent-activity/all/" target="_blank" rel="noopener noreferrer" title="Latest posts from our Senior Faculty on LinkedIn">📝 Faculty Posts ↗</a></div>
  <div class="tools">
@@ -646,6 +666,25 @@ body.locked .app{display:none}
  <div class="card" style="overflow:auto"><table class="assessment-table" id="jobs-compare"></table></div>
  <div id="jobs-roles"></div>
  <div class="notice">📌 <b>About job counts:</b> LinkedIn does not publish live job counts through a public API, so each role links to a LinkedIn job search for its title, where the current number of openings appears. Counts change daily and depend on location and filters. Learning-path weeks are calculated from this portal's program durations at the suggested 3–5 hours of study per week.</div>
+</section>
+
+<!-- ROLES & PROGRAMS -->
+<section class="container view hidden" id="roleprograms">
+ <div class="section-head"><div><h2>🎓 Roles &amp; Programs</h2><p>Pick a role, then choose how far to go: from a one-week sprint to a two-year advanced program. Every tier is a bundle of the courses and programs we teach, and each step includes the one before it.</p></div></div>
+ <div class="notice">🎓 <b>About these credentials:</b> AI Virtual University is an independent, virtual learning community. Tier names describe the depth and length of study; badges, certificates, diplomas and awards are credentials of this portal, not accredited qualifications or university degrees. Durations and study hours are calculated from the programs themselves (about 6 study hours per lesson). Tier names give the typical length; each bundle's own planned length, which can be shorter or longer, is shown on its card. Studying fewer hours a week makes each tier take longer — use the planner below.</div>
+ <div class="gl-chips rp-roles" id="rp-roles" role="group" aria-label="Choose a role"></div>
+ <div class="card role-card" id="rp-role"></div>
+ <div class="section-head"><div><h2 id="rp-compare-title">Compare the tiers</h2><p>Six tiers, from a single course to a multi-program specialisation.</p></div></div>
+ <div class="card" style="overflow:auto"><table class="assessment-table" id="rp-compare"></table></div>
+ <div class="card rp-helper" style="margin-top:18px">
+  <h3>🧭 Which tier is right for me?</h3>
+  <div class="rp-form">
+   <label>My goal<select id="rp-goal" onchange="rpAdvise()"><option value="try">Try a topic</option><option value="skill">Learn one skill for work</option><option value="job" selected>Become job-ready in one area</option><option value="combine">Combine two disciplines</option><option value="change">Change career into AI</option><option value="deep">Deep specialisation / lead role</option></select></label>
+   <label>Hours per week<select id="rp-pace" onchange="rpAdvise()"><option value="4">3–5 hours</option><option value="8" selected>6–10 hours</option><option value="12">10–15 hours</option><option value="18">15+ hours</option></select></label>
+   <label>Background<select id="rp-bg" onchange="rpAdvise()"><option value="new">New to tech</option><option value="pro" selected>Working professional</option></select></label>
+  </div>
+  <p id="rp-advice" role="status" aria-live="polite"></p>
+ </div>
 </section>
 
 <!-- FACULTY -->
@@ -885,6 +924,88 @@ quiz:[["Which Claude API feature lowers cost and latency when many requests shar
 ["After Claude returns a tool_use block, your application should…",["Ignore it","Run the tool and send the result back in a tool_result block","Restart the conversation","Ask Claude to repeat itself"],1,"That round trip is the core of the tool-use loop."],
 ["In Claude Code, CLAUDE.md is…",["A licence file","A project memory file with instructions Claude Code reads automatically","A test report","An API key store"],1,"It carries project conventions, commands and context into each session."],
 ["Agent Skills are…",["Fine-tuned model variants","Folders with a SKILL.md file and optional scripts/resources that Claude loads when relevant","Browser extensions","Billing plans"],1,"Skills package reusable expertise that loads on demand."]]};
+
+const AWS_GUIDE="https://srinipusuluri.github.io/aws-deploy-methods-code/deployment-guide.html";
+const AWS_ATLAS="https://srinipusuluri.github.io/AWS-Agent-Deploy-Methods/";
+const NEW_AIOPS={id:"aiops",icon:"⚙️",name:"AIOps: Git, CI/CD, MLOps, LLMOps & AWS",level:"Intermediate",duration:"12–16 weeks",roles:"MLOps Engineer · LLMOps / AI Platform Engineer · DevOps & SRE for AI",
+desc:"Take AI from a laptop to production on AWS: version everything with Git and GitHub, automate with CI/CD, run ML and LLM systems with MLOps and LLMOps, and use AI to operate them (AIOps).",
+courses:[
+{n:"Git & GitHub Foundations",s:[
+["Version control with Git","Git records snapshots of your project as commits. The everyday loop is git status, git add, git commit and git log; git diff shows what changed, and .gitignore keeps secrets, data files and build output out of the repository."],
+["Branches, merges and pull requests","Work on a short-lived feature branch, push it, and open a pull request for review. Merge, squash-merge or rebase to bring it into main, and resolve conflicts by editing the marked lines and committing the result."],
+["GitHub for teams and security","Protect main with branch protection or rulesets (required reviews and status checks), assign owners with CODEOWNERS, track work in Issues and Projects, and turn on Dependabot alerts, code scanning and secret scanning with push protection (free on public repositories; private repositories need GitHub Secret Protection and Code Security)."]]},
+{n:"CI/CD with GitHub Actions",s:[
+["Workflows, jobs and runners","A workflow is a YAML file in .github/workflows that runs on events such as push or pull_request. It contains jobs that run on runners (GitHub-hosted or self-hosted), and each job runs steps: shell commands or reusable actions."],
+["Continuous integration for AI code","On every pull request: install dependencies with a lockfile, lint, type-check, run unit tests, run a small data or model check, and build the container image. A red check blocks the merge, so main always stays releasable. Pin third-party actions to a full commit SHA and give the GITHUB_TOKEN minimal permissions."],
+["Continuous delivery to AWS with OIDC","Use GitHub's OpenID Connect provider and the aws-actions/configure-aws-credentials action to assume an IAM role with short-lived credentials (permission id-token: write) instead of storing long-lived access keys. Limit the role's trust policy to your repository and branch or environment with the token's sub claim, and use environments with required reviewers to gate production deploys."]]},
+{n:"Containers & Infrastructure as Code",s:[
+["Docker for ML and LLM services","Package the model server or API with a Dockerfile: a slim base image, pinned dependencies, a non-root user and a health-check endpoint. Push images to Amazon ECR and scan them for vulnerabilities."],
+["Infrastructure as code on AWS","Describe infrastructure in code that is reviewed like any other change: AWS CloudFormation and SAM templates, the AWS CDK in TypeScript or Python, or Terraform. Preview changes (cdk diff, change sets, terraform plan) before applying them."],
+["Choosing where to run: Lambda, ECS, EKS","Lambda suits event-driven, stateless work that can scale to zero; ECS on Fargate runs containers without managing servers; EKS gives full Kubernetes control at the cost of more operations work. Course 7 compares all twelve AWS options."]]},
+{n:"MLOps: from Experiment to Production",s:[
+["Experiment tracking and reproducibility","Log parameters, metrics, code version and artifacts for every training run with a tracker such as MLflow (also available as a managed service in SageMaker AI). Version data with tools such as DVC or immutable S3 paths so any model can be rebuilt."],
+["Pipelines and the model registry","Build the pipeline hands-on in Amazon SageMaker AI: SageMaker Pipelines automates data preparation, training, evaluation and registration, and the SageMaker Model Registry stores versions with their metrics and an approval status (PendingManualApproval → Approved) that triggers deployment."],
+["Deployment patterns and model monitoring","Release safely with shadow, canary or blue/green deployments and keep instant rollback. In production, schedule SageMaker Model Monitor jobs for data quality, model quality and bias drift against a baseline, alarm through CloudWatch, and retrain when metrics decay."]]},
+{n:"LLMOps: Operating LLM Applications",s:[
+["Prompts, versions and evaluation","Treat prompts, model IDs and retrieval settings as versioned configuration. Keep a golden evaluation set, score outputs with checks, human review and LLM-as-judge, and run the evaluation in CI so a quality drop blocks the release."],
+["Observability, latency and cost","Trace every request across retrieval, model and tool calls (OpenTelemetry's generative-AI semantic conventions, still in development, standardise these spans). Track latency, errors, tokens and cost per user or tenant, and use caching, model routing and token budgets to control spend."],
+["Guardrails and LLM security","Defend against the OWASP Top 10 for LLM Applications, including prompt injection and sensitive-information disclosure. Filter inputs and outputs (for example with Amazon Bedrock Guardrails), redact PII, give tools least privilege and require human approval for risky actions."]]},
+{n:"AIOps: AI for IT Operations",s:[
+["What AIOps is","AIOps applies machine learning to operations data (metrics, logs, traces and events) to detect anomalies, group related alerts into one incident, and point to likely root causes faster than people scanning dashboards."],
+["Observability and anomaly detection on AWS","Collect metrics, logs and traces with Amazon CloudWatch and OpenTelemetry (for example the AWS Distro for OpenTelemetry, sending traces to X-Ray and Application Signals). CloudWatch anomaly detection learns a metric's normal band and alarms on unusual values; Logs Insights queries logs, and Logs anomaly detection and CloudWatch investigations (AI-assisted) speed up triage."],
+["SRE practices and AI-assisted incident response","Define SLOs and error budgets, write runbooks, and hold blameless postmortems. AI assistants and agents can summarise an incident, correlate signals and suggest runbook steps, but a human approves any change to production."]]},
+{n:"Deploying AI on AWS",s:[
+["The twelve ways to deploy an agent","Compare Bedrock AgentCore Runtime, Lambda (container or zip), App Runner, ECS on Fargate, EKS, EC2, SageMaker, Amplify, calling Bedrock directly, AgentCore Gateway for tools, and legacy Bedrock Agents (Classic, closed to new customers after 30 July 2026) by cost, scale-to-zero, container support and best fit, using the AWS Agent Deployment Atlas."],
+["A chatbot in seven levels","Follow the hands-on deployment guide from a basic Q&A and multi-turn chatbot (Levels 1–2), through login and saved chats, RAG and tools/agents, to production scale and a governed enterprise platform (Level 7), each with CLI deploy steps and manual console steps. Treat your first deployment as a test, in a sandbox account."],
+["Accounts, secrets and cost tripwires","Create the account safely: set a billing budget and alarm first, keep API keys in AWS Secrets Manager (never in code or prompts), use least-privilege IAM roles in a sandbox account, and restrict which Bedrock models can be invoked with IAM policies or service control policies."]]},
+{n:"AIOps Capstone",s:[
+["Build the pipeline","Put an LLM or ML service in a GitHub repository with branch protection, CI (tests, lint, evaluation set, image build) and OIDC-based deployment to AWS through infrastructure as code."],
+["Operate it","Add tracing, dashboards, cost tracking, guardrails, an SLO with an alarm, and a runbook. Run a game-day: break something on purpose and recover using your runbook."],
+["Document and present","Write the architecture diagram, an architecture decision record for the deployment method you chose, the cost estimate and a short postmortem from the game-day."]]}],
+res:[["docs","Claude Chatbot on AWS: 7-level deployment guide (CLI + console steps)","Srinivasa Pusuluri (Senior Faculty)",AWS_GUIDE,1],
+["docs","AWS AI Agent Deployment Atlas: 12 methods, CDK project, cost tripwires","Srinivasa Pusuluri (Senior Faculty)",AWS_ATLAS,1],
+["book","Pro Git (2nd ed.)","Scott Chacon & Ben Straub (free online)","https://git-scm.com/book/en/v2",1],
+["docs","GitHub Actions documentation","GitHub","https://docs.github.com/en/actions",1],
+["docs","Rules of Machine Learning: best practices for ML engineering","Martin Zinkevich (Google)","https://developers.google.com/machine-learning/guides/rules-of-ml",1],
+["paper","Hidden Technical Debt in Machine Learning Systems","Sculley et al. (NeurIPS 2015)","https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html",1],
+["docs","MLOps with Amazon SageMaker AI","AWS","https://docs.aws.amazon.com/sagemaker/latest/dg/mlops.html",1],
+["docs","MLflow documentation","MLflow (Linux Foundation)","https://mlflow.org/docs/latest/",1],
+["docs","AWS Well-Architected Machine Learning Lens","AWS","https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lens.html",1],
+["docs","OWASP Top 10 for LLM Applications (2025)","OWASP GenAI Security Project","https://genai.owasp.org/llm-top-10/",1],
+["book","Site Reliability Engineering (free online)","Google (O'Reilly, 2016)","https://sre.google/sre-book/table-of-contents/",1]],
+project:"Ship an LLM-powered service on AWS end to end: GitHub repository with branch protection, GitHub Actions CI with tests and an evaluation gate, OIDC deployment through infrastructure as code (using a method chosen from the Deployment Atlas), tracing, cost and drift dashboards, guardrails, an SLO alarm, a runbook and a game-day postmortem.",
+quiz:[["Why use GitHub's OIDC provider to deploy to AWS instead of storing access keys as secrets?",["It is faster to type","The workflow gets short-lived credentials by assuming an IAM role, so there are no long-lived keys to leak","It removes the need for IAM","It only works with self-hosted runners"],1,"OIDC federation issues temporary credentials per run; nothing long-lived is stored in GitHub."],
+["What does a model registry add to an MLOps pipeline?",["Faster GPUs","Versioned models with metrics and an approval status, so only approved versions are deployed","Automatic labelling","A web UI for chat"],1,"The registry is the hand-off point between training and deployment."],
+["An IAM role for GitHub Actions OIDC should trust…",["Any GitHub repository","Only tokens whose sub claim matches your repository and branch or environment","Every AWS account","Long-lived access keys"],1,"Scoping the trust policy with the sub claim stops other repositories from assuming your role."],
+["Which practice best prevents a prompt change from silently lowering answer quality?",["Editing prompts directly in production","Running a golden evaluation set in CI and blocking the release on a score drop","Using a bigger model","Turning off logging"],1,"Evaluation gates turn quality into a check, like unit tests."],
+["In AIOps, anomaly detection on operations metrics is mainly used to…",["Train the production model","Spot unusual behaviour early and reduce alert noise","Replace all human on-call","Encrypt logs"],1,"AIOps helps people find and triage problems faster; humans still approve changes."]]};
+
+/* Hands-on links shown beside each lesson: programId -> courses -> lessons -> [[label, url]] */
+const LESSON_LINKS={aiops:[
+ [[["Pro Git: Git basics","https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository"]],
+  [["Pro Git: branching","https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell"]],
+  [["GitHub: protected branches","https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"]]],
+ [[["GitHub Actions docs","https://docs.github.com/en/actions"]],
+  [["AWS guide: repo map, tools & 15 unit tests",AWS_GUIDE+"#start"],["AWS guide: Level 7 CI eval gate",AWS_GUIDE+"#l7"]],
+  [["configure-aws-credentials (OIDC)","https://github.com/aws-actions/configure-aws-credentials"],["GitHub: OIDC in AWS","https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws"],["AWS Atlas: the cdk deploy your workflow runs",AWS_ATLAS+"#deploy"]]],
+ [[["AWS Atlas: Dockerfile & FastAPI app",AWS_ATLAS+"#project"]],
+  [["AWS Atlas: CDK project (TypeScript)",AWS_ATLAS+"#project"],["AWS Atlas: IaC MCP servers",AWS_ATLAS+"#mcp"]],
+  [["AWS Atlas: side-by-side comparison",AWS_ATLAS+"#compare"]]],
+ [[["MLflow tracking","https://mlflow.org/docs/latest/"]],
+  [["MLOps with SageMaker AI","https://docs.aws.amazon.com/sagemaker/latest/dg/mlops.html"]],
+  [["AWS ML Lens","https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lens.html"]]],
+ [[["AWS guide: Level 7 versioned prompts + eval gate",AWS_GUIDE+"#l7"]],
+  [["AWS guide: Level 6 production scale",AWS_GUIDE+"#l6"]],
+  [["AWS guide: Level 7 governed platform",AWS_GUIDE+"#l7"],["AWS guide: Level 5 human approval & audit",AWS_GUIDE+"#l5"],["OWASP LLM Top 10","https://genai.owasp.org/llm-top-10/"]]],
+ [[["Google SRE book","https://sre.google/sre-book/table-of-contents/"]],
+  [["AWS guide: Level 6 alarms & dashboard",AWS_GUIDE+"#l6"],["AWS guide: Level 7 Logs Insights queries",AWS_GUIDE+"#l7"],["CloudWatch anomaly detection","https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Anomaly_Detection.html"]],
+  [["SRE: postmortem culture","https://sre.google/sre-book/postmortem-culture/"],["AWS guide: Level 7 game day",AWS_GUIDE+"#l7"],["AWS Atlas: AgentCore and agent use cases",AWS_ATLAS+"#methods"]]],
+ [[["AWS Atlas: the twelve methods",AWS_ATLAS+"#methods"],["AWS Atlas: comparison",AWS_ATLAS+"#compare"]],
+  [["AWS guide: Levels 1–2",AWS_GUIDE+"#l1"],["Level 3",AWS_GUIDE+"#l3"],["Level 4",AWS_GUIDE+"#l4"],["Level 5",AWS_GUIDE+"#l5"],["Level 6",AWS_GUIDE+"#l6"],["Level 7",AWS_GUIDE+"#l7"]],
+  [["AWS Atlas: getting an account",AWS_ATLAS+"#signup"],["AWS Atlas: cost tripwires",AWS_ATLAS+"#costs"],["AWS guide: one-time setup",AWS_GUIDE+"#start"]]],
+ [[["AWS Atlas: deploy commands",AWS_ATLAS+"#deploy"]],
+  [["AWS guide: Level 6 production scale",AWS_GUIDE+"#l6"],["AWS guide: Level 7 game day",AWS_GUIDE+"#l7"]],
+  [["AWS Atlas: comparison (for your ADR)",AWS_ATLAS+"#compare"],["AWS Atlas: cost tripwires",AWS_ATLAS+"#costs"]]]]};
 
 const programs=[
 {id:"math",icon:"🧮",name:"AI & Mathematics Foundations",level:"Foundation",duration:"8–12 weeks",roles:"All AI pathways",
@@ -1344,6 +1465,7 @@ quiz:[["An Architecture Decision Record (ADR) typically captures…",["Only sour
 
 programs.splice(programs.findIndex(p=>p.id==="math")+1,0,NEW_PYTHON,NEW_TS);
 programs.splice(programs.findIndex(p=>p.id==="agents")+1,0,NEW_LANGCHAIN,NEW_CLAUDE);
+programs.splice(programs.findIndex(p=>p.id==="cloud")+1,0,NEW_AIOPS);
 const glossaryCats=[["ai","🧠 AI Foundations"],["ml","📈 Machine Learning"],["nn","🕸️ Neural Networks"],["dl","🔬 Deep Learning"],["llm","✨ GenAI & LLMs"],["rag","🔎 RAG & Retrieval"],["agent","🤖 AI Agents"],["proto","🔌 Protocols & Frameworks"],["ops","⚙️ MLOps & Production"],["rai","🛡️ Responsible AI"],["q","⚛️ Quantum"]];
 const glossary=[
 ["ai","Artificial intelligence (AI)","Computer systems that perform tasks that normally need human intelligence, such as understanding language, recognising images or making decisions."],
@@ -1502,7 +1624,8 @@ const courseGuides={
  python:[["python"],["python"],["python"],["python"],["python","aiml"]],
  typescript:[[],[],[],[],["mcp","llm"]],
  langchain:[["langchain"],["rag","langchain"],["langchain"],["langchain"],["langchain"],["gateway","langchain"]],
- claude:[["llm"],[],["llm","gateway"],["mcp","langchain"],["gateway","mcp"],["mcp"]]};
+ claude:[["llm"],[],["llm","gateway"],["mcp","langchain"],["gateway","mcp"],["mcp"]],
+ aiops:[[],[],[],["aiml"],["llm","gateway"],[],["gateway"],["gateway"]]};
 /* lesson-level guides: matched against lesson titles */
 const lessonGuideRules=[[/python|numpy|pandas|reproducible problem/i,"python"],[/tree|ensemble|svm|neighbou?r|cluster|dimensionality|linear and logistic/i,"algos"],
  [/token|transformer|attention|positional|decoder|pretrain|instruction tuning|lora|preference|fine-tun|quantiz|kv cache/i,"llm"],
@@ -1523,10 +1646,10 @@ const books=[
  {t:"AI Agents Simplified",d:"AI that plans, uses tools and gets tasks done on its own",f:"AIAgents_Simplified_Pusuluri.pdf",i:"🕹️",p:["agents","architect","product","langchain","claude"]},
  {t:"LangChain Simplified",d:"Building AI apps by chaining models, prompts and tools",f:"LangChain_Simplified_Pusuluri.pdf",i:"🦜",p:["agents","genai","langchain"]},
  {t:"Claude Simplified",d:"Working with Claude, Anthropic's AI assistant, step by step",f:"Claude_Simplified_Pusuluri.pdf",i:"🧠",p:["genai","agents","claude"]},
- {t:"AWS Simplified",d:"Cloud and AI services on Amazon Web Services",f:"AWS_Simplified_Pusuluri.pdf",i:"☁️",p:["cloud","architect","claude"]},
+ {t:"AWS Simplified",d:"Cloud and AI services on Amazon Web Services",f:"AWS_Simplified_Pusuluri.pdf",i:"☁️",p:["cloud","architect","claude","aiops"]},
  {t:"Salesforce AI Simplified",d:"AI inside Salesforce and CRM, explained clearly",f:"SalesforceAI_Simplified_Pusuluri.pdf",i:"⚡",p:["product","architect","agents"]},
- {t:"AI/ML/LLM Ops Simplified",d:"From notebook to production: deploying, monitoring and operating ML and LLM systems",f:"AI_ML_LLM_Ops_Simplified_Pusuluripdf.pdf",i:"🔁",p:["cloud","llmbuild","architect"]},
- {t:"AI Engineer Interview Simplified",d:"Interview questions and answers that tie every topic together",f:"AIEngineer_Interview_Simplified_Pusuluri.pdf",i:"🎯",p:["ml","genai","agents","llmbuild","architect","python","typescript","langchain","claude"]},
+ {t:"AI/ML/LLM Ops Simplified",d:"From notebook to production: deploying, monitoring and operating ML and LLM systems",f:"AI_ML_LLM_Ops_Simplified_Pusuluripdf.pdf",i:"🔁",p:["cloud","llmbuild","architect","aiops"]},
+ {t:"AI Engineer Interview Simplified",d:"Interview questions and answers that tie every topic together",f:"AIEngineer_Interview_Simplified_Pusuluri.pdf",i:"🎯",p:["ml","genai","agents","llmbuild","architect","python","typescript","langchain","claude","aiops"]},
  {t:"AI Landscape Simplified",d:"A big-picture map of the AI world: areas, tools and players",f:"AI_Landscape_Simplified_Pusuluri.pdf",i:"🗺️",p:["product","governance","architect","quantum","robotics"]},
  {t:"AI Explained: Learn Like a Super Student",d:"A friendly, visual introduction to AI for new learners",f:"AI_Explained_Learn_Like_a_Super_Student.pdf",i:"🌟",p:["math","ml"]}];
 const bookUrl=b=>GH+"ai_books/"+b.f;
@@ -1654,6 +1777,45 @@ const TSPRIMER={"base": "https://srinipusuluri.github.io/typescript2027/", "home
 const PRIMERS=[PRIMER,TSPRIMER];
 
 
+/* ---------- ROLES & PROGRAMS: study tiers and role bundles ---------- */
+const RP_HOURS_PER_LESSON=6; // mirrors the Classroom's "~(lessons x 6) study hours"
+const RP_NOTE="AI Virtual University credential · independent and non-accredited · not a university degree";
+const studyTiers=[
+ {id:"week",icon:"⚡",name:"Weekly Sprint",kind:"courses",weeks:[1,2],
+  entry:"None — open to everyone",assess:"Three lesson practice tasks from one course",credential:"Course Badge (recognition shown here; no certificate is issued)",
+  who:"Try a topic, or close one specific skill gap fast."},
+ {id:"month",icon:"📅",name:"Monthly Skill Pack",kind:"courses",weeks:[4,4],
+  entry:"None — the Weekly Sprint is the first course",assess:"Six lesson practice tasks across two courses",credential:"Skill Badge (recognition shown here; no certificate is issued)",
+  who:"Learn one practical skill you can use at work."},
+ {id:"m3",icon:"🎖️",name:"Three-Month Certificate",kind:"programs",
+  entry:"The program's prerequisites (see Programs)",assess:"Every lesson + program exam (4/5 or better) + program capstone",credential:"Certificate of Completion (the existing program certificate)",
+  who:"Become job-ready in one area with a portfolio project."},
+ {id:"m6",icon:"📜",name:"Six-Month Diploma",kind:"programs",
+  entry:"A Three-Month Certificate or equivalent experience",assess:"Two program exams + two capstones",credential:"Portal Diploma (earned by holding both program certificates)",
+  who:"Combine two disciplines for a role (for example GenAI + cloud)."},
+ {id:"y1",icon:"🎓",name:"One-Year Undergrad Track",kind:"programs",
+  entry:"None — starts from the foundations",assess:"Four program exams + four capstones",credential:"One-Year Program Award (earned by holding all four program certificates)",
+  who:"A career change into an AI role, from the basics up."},
+ {id:"y2",icon:"🏛️",name:"Two-Year Advanced Program",kind:"programs",
+  entry:"The One-Year program or equivalent experience",assess:"Seven or eight program exams + capstones, ending with a culminating project",credential:"Two-Year Program Award (earned by holding every included program certificate)",
+  who:"Deep specialisation toward senior and lead roles."}];
+/* Bundles per role. Course tiers: [programId, courseIndex]; program tiers: programId. Each tier contains the previous one. */
+const rolePrograms=[
+ {id:"aieng",ref:"aieng",bundles:{week:[["genai",1]],month:[["genai",1],["genai",2]],m3:["genai"],m6:["genai","langchain"],
+   y1:["python","ml","genai","langchain"],y2:["python","math","ml","nn","genai","agents","langchain","cloud"]}},
+ {id:"dataarch",ref:"dataarch",bundles:{week:[["genai",3]],month:[["genai",2],["genai",3]],m3:["genai"],m6:["genai","cloud"],
+   y1:["python","ml","genai","cloud"],y2:["python","math","ml","genai","cloud","aiops","governance","architect"]}},
+ {id:"po",ref:"po",bundles:{week:[["product",0]],month:[["product",0],["product",1]],m3:["product"],m6:["product","governance"],
+   y1:["product","ml","genai","governance"],y2:["product","python","ml","genai","governance","cloud","architect"]}},
+ {id:"fde",ref:"fde",bundles:{week:[["claude",2]],month:[["claude",2],["claude",3]],m3:["claude"],m6:["genai","claude"],
+   y1:["python","typescript","genai","claude"],y2:["python","typescript","genai","agents","langchain","claude","cloud","aiops"]}},
+ {id:"aiarch",ref:"aiarch",bundles:{week:[["architect",0]],month:[["architect",0],["architect",1]],m3:["architect"],m6:["genai","architect"],
+   y1:["python","genai","cloud","architect"],y2:["python","genai","agents","cloud","governance","architect","claude","aiops"]}},
+ {id:"mlops",t:"MLOps / AIOps Engineer",icon:"⚙️",color:"#0f766e",
+  one:"Builds the pipelines and platforms that take ML and LLM systems to production on the cloud, and keeps them reliable, observable and affordable.",
+  bundles:{week:[["aiops",0]],month:[["aiops",0],["aiops",1]],m3:["aiops"],m6:["cloud","aiops"],
+   y1:["python","ml","cloud","aiops"],y2:["python","ml","nn","genai","cloud","aiops","llmbuild"]}}];
+
 const RESUME_MD="# Srinivasa (Srini) Pusuluri\n\n**AI Architect | Senior Salesforce Architect | Claude, Agentic AI & MCP**\nFrisco / McKinney, Texas\n[LinkedIn](https://www.linkedin.com/in/pusulurisrinivasa/) \u00b7 [GitHub](https://github.com/srinipusuluri)\n\n## Summary\n\nAI and CRM architect with 15+ years of Salesforce experience and hands-on depth in Claude, LLMs, RAG, MCP and agentic AI. Designs and ships production-grade AI solutions on Salesforce and AWS. Dreamforce speaker, Salesforce trainer and Udemy instructor who shares open-source work and free learning resources with the community.\n\n## Experience\n\n**Senior Salesforce / AI Architect, BILL (bill.com)**\n- Architect Salesforce and AI/CRM solutions, including Claude-powered, RAG-based support and case-deflection use cases.\n\n**Founder, Next Gen Cloud LLC**\n- Independent consulting, training and AI product work.\n\n**Earlier roles:** Elastic, Google, GE\n\n## Selected Projects (open source, personal)\n\n- **Claude on AWS, 7-level deployment ladder:** Lambda and API Gateway, Cognito and DynamoDB, Bedrock RAG, human-approved tool-calling agents, SQS and WAF, and a multi-tenant gateway with DLP and token budgets.\n- **RAG Lab + paper:** configurable framework comparing naive, hybrid, reranked and graph RAG, with a measured evaluation.\n- **VoiceCanvas:** local, zero-cost narrated video studio with voice cloning (open-source models, ffmpeg, Python).\n- **Agent Atlas:** interactive map of 250+ AI companies across 17 categories.\n- **Claude Code / SFDX agent framework:** 11-agent framework and plugins for Salesforce development.\n- **AI Field Guide 2027, \"Simplified\" book series, Agents Simplified:** free guides and repos on AI, LLMs, RAG, MCP and Claude.\n\n## Skills\n\n- **AI:** Claude, Claude Agent SDK, LLMs, RAG, MCP, multi-agent systems, evaluation and golden datasets, LLM observability and guardrails\n- **Salesforce:** architecture, CPQ, Data Cloud, Agentforce, LWC, integrations, SFDX\n- **Cloud and tools:** AWS (Lambda, ECS Fargate, Bedrock, DynamoDB, SQS, Step Functions), GCP, Azure, n8n, Python, TypeScript, LangChain, LangGraph\n\n## Certifications\n\n20 Salesforce certifications (including architect-level) and 5 AI certifications.\n\n## Education\n\nIIT Kharagpur \u00b7 Purdue University\n\n## Teaching and Community\n\n- Dreamforce speaker and Salesforce trainer\n- 100+ Udemy courses with 250+ enrollments, including *Principal AI Engineer & Architect Interview Q&A*\n- Weekly \"AI Sunday\" classes and free 1:1 career guidance for aspiring AI engineers\n- YouTube channel: AI & Quantum Simplified\n- 10,000+ LinkedIn followers\n";
 
 </script>
@@ -1707,7 +1869,7 @@ $("signout").addEventListener("click",lock);
 
 /* ---------- NAV ---------- */
 function showView(view){document.querySelectorAll("main .view").forEach(x=>x.classList.toggle("hidden",x.id!==view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));$("nav").classList.remove("open");
- if(view==="programs")renderPrograms();if(view==="classroom")renderClassroom();if(view==="library")renderLibrary();if(view==="exam")renderExam();if(view==="certificates")renderReqs();if(view==="overview")renderHome();if(view==="jobs")renderJobs();
+ if(view==="programs")renderPrograms();if(view==="classroom")renderClassroom();if(view==="library")renderLibrary();if(view==="exam")renderExam();if(view==="certificates")renderReqs();if(view==="overview")renderHome();if(view==="jobs")renderJobs();if(view==="roleprograms")renderRolePrograms();
  window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 $("menu-toggle").addEventListener("click",()=>{const o=$("nav").classList.toggle("open");$("menu-toggle").setAttribute("aria-expanded",o)});
@@ -1741,7 +1903,7 @@ function renderClassroom(){const p=byId($("course-select").value),subs=allSubjec
   <div class="course-meta"><span>${c.s.length} lessons</span><span>~${c.s.length*6} study hours</span><span>${ci===0?"No prerequisite":"Prerequisite: Course "+ci}</span><span>Quiz + lab</span></div>
   ${(courseGuides[p.id][ci]||[]).length?`<div class="gbar"><b>Course field guides:</b> ${courseGuides[p.id][ci].map(gChip).join("")}</div>`:""}
   ${(()=>{const pm=primerFor(p.id,ci);return pm?`<div class="gbar primer-bar"><b>🧪 Practise this course in ${esc(pm.P.name)}:</b> ${pm.mod.map(m=>primerLink(pm.P,m,pm.P.modules[m]+" module")).join("")}</div>`:""})()}
-  ${c.s.map(([t,body],si)=>{const idx=start+si,on=!!(progress[p.id]||[])[idx];return `<div class="lesson-detail${on?" done":""}"><h5>Lesson ${ci+1}.${si+1} — ${esc(t)}</h5><div class="two-col"><div><p>${esc(body)}</p></div><div>${guidesForLesson(t).length?`<div style="margin-bottom:6px">${guidesForLesson(t).map(gChip).join("")}</div>`:""}${(()=>{const pm=primerFor(p.id,ci);const ids=pm?pm.lessons[si]:null;return ids?`<div class="primer-box"><b>🧪 Practise now in ${esc(pm.P.name)}</b><span class="small">Read the lesson, copy the commented code, ${esc(pm.P.run)}, then try the exercise:</span><div>${ids.map(id=>primerLink(pm.P,id,pm.P.lessons[id])).join("")}</div></div>`:`<p class="small">${esc(practiceFor(t,p))}</p>`})()}<label><input type="checkbox" ${on?"checked":""} onchange="toggleLesson('${p.id}',${idx},this.checked)"> Mark lesson complete</label></div></div></div>`}).join("")}
+  ${c.s.map(([t,body],si)=>{const idx=start+si,on=!!(progress[p.id]||[])[idx];return `<div class="lesson-detail${on?" done":""}"><h5>Lesson ${ci+1}.${si+1} — ${esc(t)}</h5><div class="two-col"><div><p>${esc(body)}</p></div><div>${guidesForLesson(t).length?`<div style="margin-bottom:6px">${guidesForLesson(t).map(gChip).join("")}</div>`:""}${handsOn(p.id,ci,si)}${(()=>{const pm=primerFor(p.id,ci);const ids=pm?pm.lessons[si]:null;return ids?`<div class="primer-box"><b>🧪 Practise now in ${esc(pm.P.name)}</b><span class="small">Read the lesson, copy the commented code, ${esc(pm.P.run)}, then try the exercise:</span><div>${ids.map(id=>primerLink(pm.P,id,pm.P.lessons[id])).join("")}</div></div>`:`<p class="small">${esc(practiceFor(t,p))}</p>`})()}<label><input type="checkbox" ${on?"checked":""} onchange="toggleLesson('${p.id}',${idx},this.checked)"> Mark lesson complete</label></div></div></div>`}).join("")}
   </div></details>`}).join("")+
  `<div class="curriculum-panel" style="margin-top:12px"><h4>🏆 Program capstone</h4><p>${esc(p.project)}</p>${(()=>{const P=primerOf(p.id);return P&&P.capstone[p.id]?`<div class="primer-box"><b>🧪 Warm-up projects in ${esc(P.name)}</b><span class="small">Build these four guided projects first, with solutions and interview tips:</span><div>${P.capstone[p.id].map(id=>primerLink(P,id,P.lessons[id])).join("")}</div></div>`:""})()}<table class="assessment-table"><tr><th>Capstone criteria</th><th>Weight</th></tr><tr><td>Problem definition and relevance</td><td>15%</td></tr><tr><td>Technical correctness and design</td><td>25%</td></tr><tr><td>Testing, evaluation and evidence</td><td>25%</td></tr><tr><td>Safety, privacy and ethics</td><td>15%</td></tr><tr><td>Documentation and presentation</td><td>20%</td></tr></table>
  ${(()=>{const ag=agentGuides.filter(a=>a.p.includes(p.id));return ag.length?`<h4 style="margin-top:16px">🤖 Sample agent playbooks for your capstone</h4><p class="small">Production-style agent designs (architecture, tools, guardrails, evals and launch targets) from the faculty's <b>Agents Simplified</b> series — use them as reference blueprints.</p>${ag.map(agentCard).join("")}`:""})()}
@@ -1750,6 +1912,7 @@ function renderClassroom(){const p=byId($("course-select").value),subs=allSubjec
  const bk=books.filter(b=>b.p.includes(p.id)),gk=[...new Set((courseGuides[p.id]||[]).flat())];
  $("class-books").innerHTML=(bk.length?bk.map(bookCard).join(""):`<p class="small">Browse the full series below.</p>`)+(gk.length?`<h4 style="margin:14px 0 6px">📗 AI Field Guide 2027</h4><div>${gk.map(gChip).join("")}</div>`:"")}
 const primerLink=(P,id,label)=>`<a class="pchip" href="${P.base}#${id}" target="_blank" rel="noopener noreferrer" title="Open this lesson in ${esc(P.name)} to read, copy the code and ${esc(P.run)}">🧪 ${esc(label)} ↗</a>`;
+const handsOn=(pid,ci,si)=>{const ls=((LESSON_LINKS[pid]||[])[ci]||[])[si];return ls&&ls.length?`<div class="primer-box"><b>🛠️ Hands-on</b><div>${ls.map(([l,u])=>`<a class="pchip" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l)} ↗</a>`).join("")}</div></div>`:""};
 const primerOf=pid=>PRIMERS.find(P=>P.map[pid]||P.capstone[pid])||null;
 const primerFor=(pid,ci)=>{const P=primerOf(pid);const e=P&&(P.map[pid]||[])[ci];return e?{...e,P}:null};
 const gChip=k=>{const g=guides[k];return `<a class="gchip" href="${g.u}" target="_blank" rel="noopener noreferrer" title="${esc(g.d)}">📗 ${g.t} field guide ↗</a>`};
@@ -1777,7 +1940,7 @@ function renderLibrary(){const q=($("lib-search").value||"").toLowerCase(),pf=$(
  <div class="lib-band"><div><span class="tag">🤖 AGENTS SIMPLIFIED</span><h3>Ten production-style agent playbooks</h3><p class="small">Customer and revenue lifecycle agents, each with architecture, tools, guardrails, evals and launch targets.</p></div><a class="btn-brand" style="text-decoration:none;padding:10px 16px;border-radius:12px" href="${REPOS.agents}" target="_blank" rel="noopener noreferrer">Agent samples repo ↗</a></div>
  <div class="card">${fa.map(agentCard).join("")||'<p class="small">No agent playbooks match.</p>'}</div>
  <div class="lib-band"><div><span class="tag">🧭 INTERACTIVE PORTALS</span><h3>More from our faculty</h3><p class="small">Hands-on interactive guides that complement the programs.</p></div></div>
- <div class="grid"><a class="card glink" href="https://srinipusuluri.github.io/ai-for-all/" target="_blank" rel="noopener noreferrer"><span style="font-size:26px">🌍</span><h3 style="font-size:16px">AI For All Interactive Guide</h3><p class="small">An interactive, beginner-friendly guide to AI for everyone.</p><span class="small" style="color:var(--brand);font-weight:700">Open guide ↗</span></a><a class="card glink" href="https://srinipusuluri.github.io/claude-learning-portal/" target="_blank" rel="noopener noreferrer"><span style="font-size:26px">✳️</span><h3 style="font-size:16px">Claude AI Products &amp; Certifications Portal</h3><p class="small">Learn Claude's products and prepare for certifications.</p><span class="small" style="color:var(--brand);font-weight:700">Open portal ↗</span></a></div>
+ <div class="grid"><a class="card glink" href="https://srinipusuluri.github.io/ai-for-all/" target="_blank" rel="noopener noreferrer"><span style="font-size:26px">🌍</span><h3 style="font-size:16px">AI For All Interactive Guide</h3><p class="small">An interactive, beginner-friendly guide to AI for everyone.</p><span class="small" style="color:var(--brand);font-weight:700">Open guide ↗</span></a><a class="card glink" href="https://srinipusuluri.github.io/claude-learning-portal/" target="_blank" rel="noopener noreferrer"><span style="font-size:26px">✳️</span><h3 style="font-size:16px">Claude AI Products &amp; Certifications Portal</h3><p class="small">Learn Claude's products and prepare for certifications.</p><span class="small" style="color:var(--brand);font-weight:700">Open portal ↗</span></a><a class="card glink" href="${AWS_ATLAS}" target="_blank" rel="noopener noreferrer"><span style="font-size:26px">🗺️</span><h3 style="font-size:16px">AWS AI Agent Deployment Atlas</h3><p class="small">Twelve ways to deploy an AI agent on AWS, compared, with a ready-to-run CDK project and cost tripwires.</p><span class="small" style="color:var(--brand);font-weight:700">Open atlas ↗</span></a><a class="card glink" href="${AWS_GUIDE}" target="_blank" rel="noopener noreferrer"><span style="font-size:26px">☁️</span><h3 style="font-size:16px">Claude Chatbot on AWS: 7-Level Deployment Guide</h3><p class="small">Build and deploy a chatbot from basic Q&amp;A to a governed enterprise platform, with CLI and console steps.</p><span class="small" style="color:var(--brand);font-weight:700">Open guide ↗</span></a></div>
  <div class="lib-band"><div><span class="tag">🌍 EXTERNAL READING</span><h3>Textbooks, papers, courses & official docs</h3></div></div>`:"";
  $("lib-count").textContent=`${items.length} external resource${items.length===1?"":"s"}${showF?` · ${fb.length} faculty books · ${fg.length} field guides · ${fa.length} agent playbooks`:""}`;
  $("lib-grid").innerHTML=items.map(({r,progs})=>`<div class="card"><span class="tag">${resIcon[r[0]]} ${r[0].toUpperCase()}${r[4]?" • FREE":""}</span><h3 style="font-size:16px">${esc(r[1])}</h3><p class="small">${esc(r[2])}</p><p class="small">Used in: ${progs.map(p=>p.icon+" "+esc(p.name)).join(", ")}</p><a class="outline" style="display:inline-block;padding:8px 12px;border-radius:10px;text-decoration:none" href="${esc(r[3])}" target="_blank" rel="noopener noreferrer">Open resource ↗</a></div>`).join("")||(tf==="faculty"?"":`<div class="card">No external resources match.</div>`)}
@@ -1971,6 +2134,68 @@ fillSelects();setTheme(document.documentElement.dataset.theme||"light");
 window.addEventListener("scroll",()=>$("to-top").style.display=window.scrollY>500?"block":"none");$("to-top").style.display="none";
 const session=load("aivu-session",null);
 if(user&&session&&session.email===user.email)unlock();else{renderAll();gateStep(user?3:1)}
+
+/* ---------- ROLES & PROGRAMS (new tab; reads shared data, changes nothing else) ---------- */
+const rpRole=r=>{const j=r.ref?jobRoles.find(x=>x.id===r.ref):null;return {id:r.id,t:j?j.t:r.t,icon:j?j.icon:r.icon,color:j?j.color:r.color,one:j?j.one:r.one,bundles:r.bundles}};
+const rpHas=id=>programs.some(p=>p.id===id);
+const rpCourses=(tier,b)=>tier.kind==="courses"?b:b.flatMap(pid=>byId(pid).courses.map((c,i)=>[pid,i]));
+const rpProgIds=(tier,b)=>tier.kind==="courses"?[...new Set(b.map(x=>x[0]))]:b;
+function rpCounts(tier,b){const cs=rpCourses(tier,b),lessons=cs.reduce((n,[pid,i])=>n+byId(pid).courses[i].s.length,0);
+ return {programs:rpProgIds(tier,b).length,courses:cs.length,lessons,hours:lessons*RP_HOURS_PER_LESSON}}
+const rpWeeks=(tier,b)=>tier.kind==="courses"?tier.weeks:sumWeeks(b);
+const rpPace=(h,[a,b2])=>{const lo=Math.round(h/b2),hi=Math.round(h/a);return lo===hi?`≈${lo} h/week`:`≈${lo}–${hi} h/week`};
+const rpWeeksTxt=w=>w[0]===w[1]?`${w[0]} week${w[0]>1?"s":""}`:wk(w);
+function rpFrac(pid,ci){const p=byId(pid),off=p.courses.slice(0,ci).reduce((n,c)=>n+c.s.length,0),pr=progress[pid]||[],s=p.courses[ci].s;return s.filter((_,k)=>pr[off+k]).length/s.length}
+function rpStatus(tier,b){const cs=rpCourses(tier,b),fr=cs.map(([pid,i])=>rpFrac(pid,i)),done=fr.filter(f=>f===1).length,sum=fr.reduce((a,f)=>a+f,0);
+ const ps=tier.kind==="programs"?b:[],passed=ps.filter(pid=>exams[pid]&&exams[pid].passed).length,all=done===cs.length&&passed===ps.length;
+ const pct=all?100:Math.floor((sum+passed)/(cs.length+ps.length)*100);
+ const label=all?"✅ Courses and exams complete":sum+passed>0?`${done}/${cs.length} courses${ps.length?` · ${passed}/${ps.length} exams passed`:""}`:"Not started";
+ return {pct,label}}
+let rpCur=null;
+function renderRolePrograms(){
+ const roles=rolePrograms.map(rpRole);
+ if(!rpCur)rpCur=load("aivu-rp-role","aieng");
+ const r=roles.find(x=>x.id===rpCur)||roles[0];rpCur=r.id;
+ $("rp-roles").innerHTML=roles.map(x=>`<button type="button" class="${x.id===r.id?"on":""}" aria-pressed="${x.id===r.id}" onclick="rpPick('${x.id}')">${x.icon} ${esc(x.t)}</button>`).join("");
+ const card=$("rp-role");card.style.setProperty("--rc",r.color);
+ const rows=studyTiers.map((t,k)=>{const b=r.bundles[t.id],c=rpCounts(t,b),w=rpWeeks(t,b),s=rpStatus(t,b);return {t,k,b,c,w,s}});
+ const ladder=rows.map(({t,w,c})=>`<button type="button" class="path-step rp-step" onclick="document.getElementById('rp-tier-${t.id}').scrollIntoView({behavior:'smooth',block:'start'})"><span style="font-size:20px">${t.icon}</span><br>${esc(t.name)}<small>${rpWeeksTxt(w)} · ${c.courses} course${c.courses>1?"s":""}</small><small>${esc(t.credential.split(" (")[0])}</small></button>`).join(`<span class="rp-arrow" aria-hidden="true">→</span>`);
+ const chip=(pid,i)=>{const p=byId(pid);return i===undefined
+   ?`<button type="button" onclick="openCourse('${pid}')">${p.icon} ${esc(p.name)}<small>${esc(p.duration)} · ${p.courses.length} courses</small></button>`
+   :`<button type="button" onclick="openCourse('${pid}')">${esc(p.courses[i].n)}<small>${p.icon} ${esc(p.name)} · course ${i+1}</small></button>`};
+ const bundles=rows.map(({t,k,b,c,w,s})=>`<div class="card rp-tier" id="rp-tier-${t.id}">
+  <div class="tag">TIER ${k+1} · ${t.kind==="courses"?"COURSE BUNDLE":"PROGRAM BUNDLE"}</div>
+  <h3>${t.icon} ${esc(t.name)}</h3>
+  <p class="small">${k?`Builds on: <b>${esc(studyTiers[k-1].name)}</b> — everything in it is included here.`:"The starting point: one course in one to two weeks."} ${esc(t.who)}</p>
+  <p class="rp-facts"><b>${rpWeeksTxt(w)}</b>${t.kind==="programs"?` (${mo(w)})`:""} · ${c.programs} program${c.programs>1?"s":""} · ${c.courses} course${c.courses>1?"s":""} · ${c.lessons} lessons · ≈${c.hours} study hours · ${rpPace(c.hours,w)}</p>
+  <div class="path-flow">${t.kind==="courses"?b.map(([pid,i])=>chip(pid,i)).join(""):b.map(pid=>chip(pid)).join(`<span class="pf-arrow" aria-hidden="true">+</span>`)}</div>
+  <table class="assessment-table rp-mini"><tr><th scope="row">Entry</th><td>${esc(t.entry)}</td></tr><tr><th scope="row">Assessment</th><td>${esc(t.assess)}</td></tr><tr><th scope="row">Credential</th><td><b>${esc(t.credential)}</b><br><span class="small">${RP_NOTE}</span></td></tr></table>
+  <div class="small" style="margin-top:8px">Your progress: <b>${s.label}</b></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.pct}" aria-label="${esc(t.name)} progress"><i style="width:${s.pct}%"></i></div>
+ </div>`).join("");
+ card.innerHTML=`<div class="rp-head"><span style="font-size:34px">${r.icon}</span><div><h3 style="margin:0">${esc(r.t)}</h3><p class="small" style="margin:4px 0 0">${esc(r.one)}</p></div></div>
+  <h4 class="rp-sub">The ladder — each step includes the one before it</h4><div class="path rp-ladder">${ladder}</div>
+  <h4 class="rp-sub">Bundles for ${esc(r.t)}</h4><div class="rp-grid">${bundles}</div>`;
+ $("rp-compare").innerHTML=`<tr>${["Tier","Duration","Programs","Courses","Lessons","Study hours","Pace","Entry","Credential","Your status"].map(h=>`<th scope="col">${h}</th>`).join("")}</tr>`+
+  rows.map(({t,c,w,s})=>`<tr><td><b>${t.icon} ${esc(t.name)}</b></td><td>${rpWeeksTxt(w)}${t.kind==="programs"?`<br><span class="small">${mo(w)}</span>`:""}</td><td>${c.programs}</td><td>${c.courses}</td><td>${c.lessons}</td><td>≈${c.hours}</td><td>${rpPace(c.hours,w)}</td><td>${esc(t.entry)}</td><td>${esc(t.credential)}</td><td>${s.label}</td></tr>`).join("");
+ $("rp-compare-title").textContent=`Compare the tiers for ${r.t}`;
+ rpAdvise();
+}
+function rpPick(id){rpCur=id;store("aivu-rp-role",id);renderRolePrograms();const b=$("rp-roles").querySelector(".on");if(b)b.focus()}
+function rpAdvise(){const el=$("rp-advice");if(!el)return;
+ const goal=$("rp-goal").value,pace=+$("rp-pace").value,bg=$("rp-bg").value;
+ const tid={try:"week",skill:"month",job:"m3",combine:"m6",change:"y1",deep:"y2"}[goal];
+ const t=studyTiers.find(x=>x.id===tid),r=rpRole(rolePrograms.find(x=>x.id===rpCur)||rolePrograms[0]),b=r.bundles[tid],c=rpCounts(t,b),w=rpWeeks(t,b);
+ const weeks=Math.max(1,Math.round(c.hours/pace));
+ let tip="";if(bg==="new"&&tid==="m3")tip=" New to tech? Check the program's prerequisites first, or start with the One-Year Undergrad Track.";if(bg==="new"&&(tid==="m6"||tid==="y2"))tip=" New to tech? Start with the One-Year Undergrad Track, which begins from the foundations.";
+ if(bg==="pro"&&tid==="y1")tip=" Already working in tech? The Six-Month Diploma may be enough — skip courses you already know.";
+ el.innerHTML=`Recommended for <b>${esc(r.t)}</b>: <b>${t.icon} ${esc(t.name)}</b> — ${c.courses} course${c.courses>1?"s":""}, ≈${c.hours} study hours. Planned length ${rpWeeksTxt(w)}; at about ${pace} hours a week it takes ≈${weeks} week${weeks>1?"s":""}${weeks>=6?` (≈${Math.round(weeks/4.33)} months)`:""}.${tip} <a href="#rp-tier-${t.id}">See the bundle ↓</a>`}
+function rpValidate(){const keys=(t,b)=>new Set(rpCourses(t,b).map(x=>x.join(":")));
+ rolePrograms.forEach(r=>studyTiers.forEach((t,k)=>{const b=r.bundles[t.id];
+  if(!b||!b.length)return console.warn("Roles & Programs: missing bundle",r.id,t.id);
+  const ids=t.kind==="courses"?b.map(x=>x[0]):b;ids.forEach(pid=>{if(!rpHas(pid))console.warn("Roles & Programs: unknown program",r.id,t.id,pid)});
+  if(t.kind==="courses")b.forEach(([pid,i])=>{if(rpHas(pid)&&!byId(pid).courses[i])console.warn("Roles & Programs: bad course index",r.id,pid,i)});
+  if(k){const prev=keys(studyTiers[k-1],r.bundles[studyTiers[k-1].id]),cur=keys(t,b);prev.forEach(x=>{if(!cur.has(x))console.warn("Roles & Programs: tier does not contain previous",r.id,t.id,x)})}}))}
+rpValidate();
 
 </script>
 </body>
