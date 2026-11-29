@@ -6,10 +6,29 @@ A single-page learning portal for AI, LLMs, agents, robotics, quantum computing 
 
 > Independent virtual learning programs. **Not an accredited degree.** Certificates recognise completion of portal activities only.
 
+Enroll:
+
 <img width="1131" height="762" alt="Screenshot 2026-11-28 at 9 52 54 PM" src="https://github.com/user-attachments/assets/fc8d535e-4613-4658-b2d8-8393f3161701" />
 
-
+Navigate
 <img width="1211" height="761" alt="image" src="https://github.com/user-attachments/assets/e5044df7-e710-475e-8573-cbf360152dd9" />
+
+Learn
+<img width="1175" height="597" alt="image" src="https://github.com/user-attachments/assets/6f2d1fb5-fe3c-473d-a43a-12a563938ff7" />
+
+
+Library books
+<img width="1176" height="646" alt="image" src="https://github.com/user-attachments/assets/e9aafd46-e344-4a8a-b729-5cb9871c3779" />
+
+Go Chapter by Chapter
+<img width="1071" height="757" alt="image" src="https://github.com/user-attachments/assets/9754d6fd-84cd-4c12-8fc5-4c72ecadf009" />
+
+Quiz or Exam
+
+<img width="1050" height="381" alt="image" src="https://github.com/user-attachments/assets/7adb4b88-9d7f-46e2-b7b5-0189d0a5746d" />
+
+Certificate 
+<img width="1165" height="705" alt="image" src="https://github.com/user-attachments/assets/81183a73-abc0-48b0-bdcf-fd204d1a6173" />
 
 
 ---
