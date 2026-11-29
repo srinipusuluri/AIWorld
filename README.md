@@ -32,13 +32,14 @@ To change the code, edit `const ACCESS_CODE="2027";` in `index.html`.
 | Area | What it includes |
 |---|---|
 | **Home** | Progress stats, a "Continue learning" card, the learning journey, featured tracks, and a **125-term AI glossary** table. The glossary runs in learning order (AI → ML → neural networks → deep learning → LLMs → RAG → agents → protocols → MLOps → responsible AI → quantum) and has search and category filters |
-| **Programs** | 16 multi-course programs with search and level filters, plus a career role map |
-| **Classroom** | Each program's courses and lessons: summary, practice task, mark-complete checkbox and progress bar. Courses and matching lessons link to the **AI Field Guide 2027**, each program lists its faculty books, and capstones link to sample **agent playbooks** |
-| **Library** | The faculty book series, the field guides and the agent playbooks, followed by every external book, paper, course and doc. Filterable by program and type |
+| **Programs** | 18 multi-course programs with search and level filters, plus a career role map |
+| **Classroom** | Each program's courses and lessons: summary, practice task, mark-complete checkbox and progress bar. **Every one of the 312 lessons has two collapsed expanders:** **📖 More details** (what it is, why it matters, key terms, a worked example, common pitfalls, an optional code/config snippet and self-check questions) and **🔗 External references** (2–4 checked links to official docs, standards, papers and faculty resources). Courses and matching lessons link to the **AI Field Guide 2027**; Python and TypeScript lessons deep-link to practice lessons on [Python 2027](https://srinipusuluri.github.io/python2027/) and [TypeScript 2027](https://srinipusuluri.github.io/typescript2027/); AIOps lessons have **🛠️ Hands-on** links into the faculty AWS guides; Advanced AI lessons have **📖 Read** links to exact book chapter pages and field-guide sections. Each program lists its faculty books, and capstones link to sample **agent playbooks** |
+| **Library** | The faculty book series, the field guides, the agent playbooks and the interactive portals (AI For All, Claude portal, [AWS AI Agent Deployment Atlas](https://srinipusuluri.github.io/AWS-Agent-Deploy-Methods/), [Claude Chatbot on AWS deployment guide](https://srinipusuluri.github.io/aws-deploy-methods-code/deployment-guide.html)), followed by every external book, paper, course and doc. Filterable by program and type |
 | **Exams** | A 5-question exam per program with explanations. 4/5 is a pass, and the best score is kept |
 | **Certificates** | Enter **"Your exam answer code"** (any number) to download a landscape **PDF certificate** with name, program, code, certificate ID and date |
 | **Faculty** | Senior Faculty profiles with links to LinkedIn, a **📄 Resume** pop-up (rendered from [`Srinivasa_Pusuluri_Resume.md`](Srinivasa_Pusuluri_Resume.md), with Print and Download), a **Faculty posts & activity** section (top-performing posts plus a "More details" breakdown), and their publications |
 | **AI Jobs We Teach** | Five roles: AI Engineer, AI Data Architect, AI Product Owner, Forward Deployed Engineer and AI Architect. Includes a "who can become what" flow diagram (background → role), a fit matrix, a role comparison, and for each role its duties, skills, full and fast-track learning paths with weeks, and LinkedIn/Indeed links to live openings. Weeks are summed from the program durations |
+| **Roles & Programs** | Pick a role (AI Engineer, AI Data Architect, AI Product Owner, Forward Deployed Engineer, AI Architect, MLOps/AIOps Engineer) and see six study tiers that each include the one before: **Weekly Sprint → Monthly Skill Pack → Three-Month Certificate → Six-Month Diploma → One-Year Undergrad Track → Two-Year Advanced Program**. Each tier shows its course or program bundle, planned length, study hours and weekly pace (all computed from the program data), entry, assessment, credential and your progress, plus a comparison table and a "Which tier is right for me?" planner. Tier credentials are portal recognition only — not accredited qualifications |
 | **Admissions & FAQ** | The planned January 2027 cohort timeline, how admission works, and an FAQ |
 | **Themes** | Light, Dark, Ocean and Sunset, chosen from the dots in the top bar. Your choice is remembered |
 | **Footer** | Link columns, a **Join updates** button (opens the AI Course Registration form) and a privacy note |
@@ -56,6 +57,7 @@ To change the code, edit `const ACCESS_CODE="2027";` in `index.html`.
 | 2 | Machine Learning | Foundation |
 | 3 | Neural Networks & Deep Learning | Intermediate |
 | 4 | Generative AI & LLMs | Intermediate |
+| 4a | Advanced AI: LLMs, RAG & MCP (explanations follow the faculty's LLMs / RAG / MCP Simplified books and field guides) | Advanced |
 | 5 | AI Agents & Multi-Agent Systems | Advanced |
 | 5a | AI Agents with LangChain & LangGraph | Advanced |
 | 5b | Claude for Admins, Developers & Architects (Admin, Developer and Architect tracks) | Specialization |
@@ -64,10 +66,11 @@ To change the code, edit `const ACCESS_CODE="2027";` in `index.html`.
 | 8 | Quantum Computing & Quantum AI | Specialization |
 | 9 | AI Governance, Ethics & Safety | Specialization |
 | 10 | AI Cloud Platforms & MLOps | Intermediate |
+| 10a | AIOps: Git, CI/CD, MLOps, LLMOps & AWS (hands-on links into the faculty AWS deployment guide and Agent Deployment Atlas) | Intermediate |
 | 11 | AI Product Owner & Solution Design | Specialization |
 | 12 | AI Solution Architecture | Advanced |
 
-In total there are 88 courses and 264 lessons.
+In total there are 18 programs, 104 courses and 312 lessons.
 
 ## Faculty
 
@@ -83,6 +86,10 @@ In total there are 88 courses and 264 lessons.
 | AI Field Guide 2027 (Python, AI/ML, ML Algorithms, LLM, RAG, LangChain, MCP, LLM Gateway) | [ai-field-guide-2027](https://github.com/srinipusuluri/ai-field-guide-2027) | Course and lesson "field guide" links, Library |
 | AI Simplified book series (16 free PDF books) | [ai_books](https://github.com/srinipusuluri/ai_books) | Classroom faculty books for each program, Library |
 | Agents Simplified (10 agent playbooks) | [agents_simplified](https://github.com/srinipusuluri/agents_simplified) | Capstone sample agents, Library |
+| Python 2027 (interactive Python course) | [python2027](https://github.com/srinipusuluri/python2027) | "Practise now" deep links on Python Programming lessons |
+| TypeScript 2027 (interactive TypeScript course) | [typescript2027](https://github.com/srinipusuluri/typescript2027) | "Practise now" deep links on TypeScript Programming lessons |
+| Claude Chatbot on AWS: 7-level deployment guide | [aws-deploy-methods-code](https://srinipusuluri.github.io/aws-deploy-methods-code/deployment-guide.html) | AIOps hands-on links, reading list, Library |
+| AWS AI Agent Deployment Atlas | [AWS-Agent-Deploy-Methods](https://srinipusuluri.github.io/AWS-Agent-Deploy-Methods/) | AIOps hands-on links, reading list, Library |
 
 ## Forms
 
@@ -108,12 +115,15 @@ All content is held in JavaScript arrays inside `index.html`:
 - **`facultyPosts`** holds the LinkedIn activity snapshot shown under Faculty posts. Update `asOf` when you refresh it.
 - The resume is `Srinivasa_Pusuluri_Resume.md`, which is embedded into `index.html` at build time. If you edit the `.md` file, rebuild the page.
 - **`agentGuides`** holds the agent playbooks. Each entry's `p` lists the programs whose capstones show it.
+- **`LESSON_DETAILS`** holds the "More details" and "External references" notes for every lesson, keyed `programId → [course][lesson]`. Each entry has `w` (what it is), `y` (why it matters), `k` (key terms), `x` (worked example), `p` (pitfalls), optional `c` (code/config), `q` (self-check) and `r` (`[title, url, type]` references). Text is plain (rendered escaped; `` `backticks` `` become code). It is generated from per-program JSON files, validated, link-checked and then embedded at build time.
+- **`LESSON_LINKS`** holds per-lesson hands-on/reading links (AIOps and Advanced AI); **`PRIMERS`** maps Python and TypeScript lessons to Python 2027 / TypeScript 2027 deep links.
+- **`studyTiers`** and **`rolePrograms`** hold the Roles & Programs tiers and each role's course/program bundles; durations and hours are computed from `programs`.
 
 Theme colours are CSS variables in the `[data-theme="…"]` blocks at the top of the `<style>` section.
 
 ## Data & privacy
 
-- There is no server or backend. Registration details, progress, exam scores, certificates and the theme choice are all stored in the browser's `localStorage` under keys that start with `aivu-`. The only data that leaves the browser is what you type into the linked Google Forms.
+- There is no server or backend, and no AI model is called from the page: all lesson notes are pre-written and reviewed. Registration details, progress, exam scores, certificates, the theme and the chosen Roles & Programs role are all stored in the browser's `localStorage` under keys that start with `aivu-`. The only data that leaves the browser is what you type into the linked Google Forms.
 - Clearing site data resets everything. Progress does not move between devices.
 - On GitHub Pages, every `<username>.github.io` project shares one origin, so other pages on that origin can read this site's `localStorage`. Use a custom domain if that matters to you.
 
