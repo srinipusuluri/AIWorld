@@ -1,5 +1,7 @@
 # AI Virtual University: Learning Portal
 
+**Live link : https://srinipusuluri.github.io/AIWorld/
+**
 A single-page learning portal for AI, LLMs, agents, robotics, quantum computing and responsible AI. Everything is in one HTML file: the logo, styles, scripts and course data are all embedded, and nothing is loaded from external libraries or CDNs. It runs on GitHub Pages or from any static host as it is.
 
 > Independent virtual learning programs. **Not an accredited degree.** Certificates recognise completion of portal activities only.
