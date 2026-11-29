@@ -436,7 +436,7 @@ body.locked .app{display:none}
    <img data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="AI Virtual University logo">
    <div class="eyebrow">Admissions open • January 2027 cohort</div>
    <h1>Welcome to AI Virtual University</h1>
-   <p>Register to unlock 17 multi-course programs, 90+ courses, 280+ subject lessons, a curated library of real textbooks and papers, program exams and completion certificates.</p>
+   <p>Register to unlock 18 multi-course programs, 100+ courses, 300+ subject lessons, a curated library of real textbooks and papers, program exams and completion certificates.</p>
    <ul>
     <li>🐍 Python &amp; TypeScript → 🦜 LangChain/LangGraph → ✳️ Claude → ⚛️ Quantum AI</li>
     <li>📚 Real reading lists: free textbooks, papers & official docs</li>
@@ -1597,6 +1597,90 @@ const glossary=[
 
 /* ---------- Faculty resources: field guides, book series, agent playbooks ---------- */
 const GH="https://srinipusuluri.github.io/";
+
+/* ---------- Advanced AI: LLMs, RAG & MCP (explanations follow the AI Simplified books and AI Field Guide 2027) ---------- */
+const BK_LLM=GH+"ai_books/LLMs_Simplified_Pusuluri.pdf",BK_RAG=GH+"ai_books/RAG_Simplified_Pusuluri.pdf",BK_MCP=GH+"ai_books/MCP_Simplified_Pusuluri.pdf";
+const FG_LLM=GH+"llm2027/",FG_RAG=GH+"rag2027/",FG_MCP=GH+"mcp2027/";
+const NEW_ADVAI={id:"advai",icon:"🧠",name:"Advanced AI: LLMs, RAG & MCP",level:"Advanced",duration:"12–16 weeks",roles:"LLM Engineer · RAG Engineer · AI Integration (MCP) Engineer",
+desc:"Connect AI to tools and data with MCP — the portal's deepest MCP coverage — and master the two layers underneath it: how large language models are built and run, and how RAG grounds them in your own facts. Every lesson follows the faculty's AI Simplified books and AI Field Guide 2027. Builds on Generative AI & LLMs; go further in LLM Building, Fine-Tuning & Serving.",
+courses:[
+{n:"LLMs in Depth: How Models Work",s:[
+["Next-token prediction and tokens","A large language model is a program that has read a huge amount of text and learned to predict the next piece of text; repeating that prediction writes whole answers. It reads tokens, not letters or words: a tokenizer (often byte-pair encoding) cuts text into common chunks and turns each into a number. A token is roughly three-quarters of an English word, and prices and context limits are counted in tokens."],
+["Embeddings, the transformer and attention","Each token becomes an embedding, a long list of numbers where related meanings sit close together, plus information about its position. A transformer passes these through many repeated blocks of attention and feed-forward layers. Attention lets each token weigh the earlier tokens to find what matters (what does \"it\" refer to?), and the model ends with a score for every possible next token."],
+["Scale, designs and model types","Parameters are the adjustable numbers inside a model; at 16-bit precision each needs about 2 bytes, so a 7-billion-parameter model needs roughly 14 GB just for its weights. Decoder-only designs (GPT, Claude, Llama) power chat, encoder-only designs (BERT) suit search and classification, and encoder-decoder (T5) suits translation. Models also differ as base, instruction-tuned, reasoning, multimodal and code models, and as closed versus open-weight."]]},
+{n:"Training, Reasoning & Inference",s:[
+["Pretraining and post-training","Pretraining repeats one step trillions of times: guess the next token, compare with the real one, and nudge the parameters to lower the loss. No labels are needed (self-supervised learning). Post-training turns the text predictor into an assistant: SFT teaches the format of good answers from example conversations, RLHF rewards answers people prefer, and RLVR rewards answers that can be checked automatically, such as maths and code."],
+["Reasoning models, fine-tuning and making models smaller","Reasoning models write a chain of thought before answering, spending extra test-time compute to be more accurate on maths, code and planning. To customise or shrink a model: fine-tune it on your examples, train only small LoRA adapters, distil a large teacher into a small student, or quantize weights to fewer bits for less memory and faster answers."],
+["Inference, sampling, speed and cost","Inference uses fixed weights: nothing is learned from your chat. The model reads the whole prompt at once (prefill), then writes one token at a time (decode), reusing a KV cache so it doesn't recompute earlier tokens. Temperature and top-p control how adventurous sampling is; max tokens and the system prompt shape the output. Cost and latency grow with input and output tokens, so estimate them before you build."]]},
+{n:"RAG Foundations",s:[
+["Why RAG and the two phases","An LLM's knowledge stops at training: it doesn't know recent events or your private documents, and it may confidently invent answers. RAG fixes this by looking facts up at question time. Offline, documents are cleaned, chunked, embedded and stored in a vector index; online, each question is embedded, the closest chunks are retrieved and pasted into the prompt, and the LLM writes a grounded answer with sources."],
+["Preparing documents, chunking and embeddings","Garbage in, garbage out: collect the right sources, extract clean text, remove clutter and duplicates, and keep metadata such as title, date and access level. Cut documents into chunks of about one idea each, with a small overlap so sentences aren't cut in half. An embedding model turns each chunk into a vector, so texts with similar meaning land close together even when they share few words."],
+["Vector search, retrieval and grounding the prompt","A vector database finds the nearest chunks quickly using approximate-nearest-neighbour indexes. Semantic search understands meaning but can miss exact codes and names; keyword search such as BM25 catches them; hybrid search combines both and is usually best. Paste the retrieved chunks into the prompt with clear rules: answer only from these facts, cite them, and say \"I do not know\" when the facts don't contain the answer."]]},
+{n:"RAG in Production",s:[
+["Build a tiny RAG pipeline end to end","Put every step together in a small program: chunk the text, embed the chunks, store them, embed the question, retrieve the top matches, build the grounded prompt, and send it to an LLM through its API with the key kept in an environment variable. Seeing each step's output makes later frameworks such as LangChain or LlamaIndex easy to understand."],
+["Measuring quality and why RAG goes wrong","Don't trust a three-question demo. Build a test set of real questions with known answers and measure retrieval (hit rate or recall@k, and MRR for ranking) separately from the answer (faithfulness to the sources, and correctness). Map symptoms to causes: a missing detail means chunks are too small; a wrong answer from the right document means too many noisy chunks; missing names or codes call for hybrid search; old answers mean the index needs refreshing."],
+["Advanced RAG and choosing the right tool","Once the basics work, add multi-query, HyDE, reranking, parent-child or contextual chunks; let an agent decide when and what to retrieve (agentic RAG), or build a knowledge graph of entities and relationships (Graph RAG). Choose RAG for fresh or private facts with sources, fine-tuning for a style, format or skill, and long context for a few documents that fit in one prompt."]]},
+{n:"MCP Foundations",s:[
+["Why MCP: host, client and server","Before MCP, every AI app needed a custom connection to every tool. MCP (Model Context Protocol) is an open standard, like a USB-C port for AI: each tool builds one MCP server and each app builds one client. The host is the AI application the user talks to, it runs one MCP client per server, and each server offers tools and data."],
+["Tools, resources and prompts","A server can offer three things. Tools are functions the AI can run, such as create_ticket or run_query; the model chooses them and the host asks the user to approve. Resources are data to read, each with an address (URI), and the app or user picks what to attach. Prompts are ready-made templates the user picks, like slash commands."],
+["Messages, transports and spec versions","MCP messages use JSON-RPC 2.0: a client sends a request naming a method such as tools/list or tools/call, and the server returns a result; SDKs write these for you. Messages travel over stdio for local servers started by the host, or Streamable HTTP for remote, shared servers. The specification is versioned by date. The 2026-07-28 version made MCP stateless: no initialize handshake or session id, and each request carries its own version and capabilities. It is a breaking change, so older docs and servers may still describe sessions."]]},
+{n:"Building with MCP",s:[
+["Build your first MCP server","With the official Python SDK, a small server takes about 25 lines: decorate a function as a tool, a URI pattern as a resource, and a template as a prompt. The SDK builds each tool's description and input schema from your function's name, docstring and type hints, and the AI never sees your code — only that description."],
+["Connect a client, test and debug","A client connects to the server, lists what it offers and calls it; a short client script makes repeatable tests. The MCP Inspector (npx @modelcontextprotocol/inspector) lets you connect, list tools, call them and see every message. For stdio servers, print debug output to stderr, never stdout, because stdout carries the protocol messages."],
+["Designing good servers, and MCP vs APIs vs A2A","Prefer a few focused tools named verb + noun over one tool per API endpoint, be read-only by default, validate inputs, return small answers with paging, and write errors that say how to fix the problem. An API is how programs talk; function calling is the model asking your app to run something; MCP standardises discovering and using tools and data across apps; A2A is a standard for agents talking to other agents."]]},
+{n:"Safety, Security & Responsible Use",s:[
+["LLM limits and risks","LLMs hallucinate confident but made-up facts, reflect bias in their training data, don't know events after their cutoff, and can be steered by prompt injection hidden in content. Check important claims, ground answers with RAG and sources, test with varied inputs, keep people in charge of decisions, and treat outside text as data rather than instructions."],
+["RAG security, privacy and cost","A retriever can return a document the user should never see: store access levels as metadata and filter by the user's permissions before retrieval. Treat retrieved text as data because documents can hide instructions, remove or mask personal information before indexing, and control cost with sensible chunk counts, caching and smaller models where quality allows."],
+["MCP sign-in and threat model","Remote MCP servers must know who is calling: MCP's authorization is based on OAuth, giving the client a temporary token with limited scopes. The specification is direct that tools represent arbitrary code execution, so users must consent to what runs. Defend against prompt injection, tool poisoning (malicious tool descriptions) and over-broad permissions: use trusted servers, least privilege, and human approval for risky actions."]]},
+{n:"Advanced AI Capstone",s:[
+["Build an MCP-served RAG assistant: the retrieval core","Choose a real document set, then build and document the full RAG pipeline: preparation, chunking, embeddings, hybrid retrieval, a grounded prompt with citations, and an \"I do not know\" path."],
+["Expose it through an MCP server","Wrap the assistant as an MCP server with a search tool, document resources and a prompt template; connect it to an MCP host, test it with the MCP Inspector, and apply least privilege and sign-in for remote use."],
+["Evaluate, secure and present","Run a test set and report retrieval hit rate, MRR and answer faithfulness; red-team it for prompt injection and permission leaks; estimate token cost and latency; and present your architecture and trade-offs."]]}],
+res:[["book","LLMs Simplified","Srinivasa Pusuluri (Senior Faculty) · AI Simplified series",BK_LLM,1],
+["book","RAG Simplified","Srinivasa Pusuluri (Senior Faculty) · AI Simplified series",BK_RAG,1],
+["book","MCP Simplified","Srinivasa Pusuluri (Senior Faculty) · AI Simplified series",BK_MCP,1],
+["docs","AI Field Guide 2027: How LLMs Work","Srinivasa Pusuluri (Senior Faculty)",FG_LLM,1],
+["docs","AI Field Guide 2027: RAG Guide","Srinivasa Pusuluri (Senior Faculty)",FG_RAG,1],
+["docs","AI Field Guide 2027: MCP Field Guide","Srinivasa Pusuluri (Senior Faculty)",FG_MCP,1],
+["paper","Attention Is All You Need","Vaswani et al. (NeurIPS 2017)","https://arxiv.org/abs/1706.03762",1],
+["paper","Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks","Lewis et al. (NeurIPS 2020)","https://arxiv.org/abs/2005.11401",1],
+["docs","MCP specification (2026-07-28)","modelcontextprotocol.io","https://modelcontextprotocol.io/specification/2026-07-28",1],
+["docs","Contextual Retrieval","Anthropic (2024)","https://www.anthropic.com/research/contextual-retrieval",1]],
+project:"Build a grounded knowledge assistant over a real document set with hybrid retrieval and citations, expose it to AI apps through a secured MCP server, and present an evaluation report (hit rate, MRR, faithfulness), a red-team summary and a token cost estimate.",
+quiz:[["What does a large language model fundamentally learn to do?",["Look up answers in a database","Predict the next token","Store every sentence it reads","Translate between languages only"],1,"Everything else — chat, code, reasoning — comes from repeating next-token prediction."],
+["Why does RAG reduce made-up answers?",["It retrains the model every night","It makes the model larger","It retrieves relevant facts at question time and tells the model to answer only from them, with sources","It turns off sampling"],2,"Grounding the prompt in retrieved, cited facts is the core of RAG."],
+["Which retrieval method is usually best for questions that mix meaning with exact codes or names?",["Hybrid search (semantic + keyword such as BM25)","Keyword search only","Random sampling","Semantic search only"],0,"Semantic search understands meaning; keyword search catches exact terms; hybrid gets both."],
+["In MCP, which feature is a function the AI can run, usually with user approval?",["Resource","Prompt","Transport","Tool"],3,"Tools do things; resources inform; prompts guide."],
+["How should an MCP server limit what each user can reach in a remote, shared setup?",["Trust every client","Require sign-in (OAuth tokens with limited scopes) and apply least privilege","Use stdio only","Hide tool descriptions"],1,"Remote servers must know who is calling and grant only what is needed."]]};
+
+/* Per-lesson reading: exact book chapter pages (PDF #page) and field-guide sections */
+LESSON_LINKS.advai=[
+ [[["LLMs Simplified · Ch 1 What is an LLM?",BK_LLM+"#page=4"],["Ch 3 Tokens",BK_LLM+"#page=6"],["Field guide: What goes in",FG_LLM+"#p1"]],
+  [["LLMs Simplified · Ch 4 Embeddings",BK_LLM+"#page=7"],["Ch 6 Transformer",BK_LLM+"#page=9"],["Ch 7 Attention",BK_LLM+"#page=10"],["Field guide: decoder-only transformer",FG_LLM+"#p2"],["How tokens look at each other",FG_LLM+"#p3"]],
+  [["LLMs Simplified · Ch 8 Layers & scale",BK_LLM+"#page=11"],["Ch 9 Designs",BK_LLM+"#page=12"],["Ch 10 Types",BK_LLM+"#page=13"],["Ch 11 Open vs closed",BK_LLM+"#page=14"],["Field guide: a real configuration",FG_LLM+"#p4"],["Mixture of Experts",FG_LLM+"#p5"]]],
+ [[["LLMs Simplified · Ch 12 Training overview",BK_LLM+"#page=15"],["Ch 13 Pretraining",BK_LLM+"#page=16"],["Ch 14 Post-training",BK_LLM+"#page=17"],["Field guide: predicting the next token",FG_LLM+"#p6"],["From text completer to assistant",FG_LLM+"#p7"]],
+  [["LLMs Simplified · Ch 15 Reasoning models",BK_LLM+"#page=18"],["Ch 16 Fine-tuning, distillation, quantization",BK_LLM+"#page=19"],["Field guide: fast and cheap inference",FG_LLM+"#p9"]],
+  [["LLMs Simplified · Ch 17 Inference",BK_LLM+"#page=20"],["Ch 18 Controlling the output",BK_LLM+"#page=21"],["Ch 19 Speed, cost & context",BK_LLM+"#page=22"],["Field guide: one token at a time",FG_LLM+"#p8"],["Next-token demo",FG_LLM+"#p10"]]],
+ [[["RAG Simplified · Ch 1 Why RAG?",BK_RAG+"#page=4"],["Ch 2 RAG in one picture",BK_RAG+"#page=5"],["Field guide: What is RAG?",FG_RAG+"#p0"],["Core RAG architecture",FG_RAG+"#p1"]],
+  [["RAG Simplified · Ch 3 Preparing documents",BK_RAG+"#page=6"],["Ch 4 Chunking",BK_RAG+"#page=7"],["Ch 5 Embeddings",BK_RAG+"#page=8"],["Field guide: embeddings & vector DBs",FG_RAG+"#p2"]],
+  [["RAG Simplified · Ch 6 Vector databases",BK_RAG+"#page=9"],["Ch 7 Retrieval",BK_RAG+"#page=10"],["Ch 8 Building the prompt",BK_RAG+"#page=11"],["Field guide: naive RAG",FG_RAG+"#p3"],["Hybrid RAG",FG_RAG+"#p8"]]],
+ [[["RAG Simplified · Ch 9 A tiny RAG in Python",BK_RAG+"#page=13"],["Ch 10 Generating the answer",BK_RAG+"#page=14"]],
+  [["RAG Simplified · Ch 11 Measuring quality",BK_RAG+"#page=15"],["Ch 12 Why RAG goes wrong",BK_RAG+"#page=17"]],
+  [["RAG Simplified · Ch 13 Beyond basic RAG",BK_RAG+"#page=18"],["Ch 14 RAG vs fine-tuning vs long context",BK_RAG+"#page=19"],["Field guide: advanced RAG",FG_RAG+"#p4"],["Agentic RAG",FG_RAG+"#p6"],["Graph RAG",FG_RAG+"#p7"],["RAG vs fine-tuning",FG_RAG+"#p9"],["Which RAG type?",FG_RAG+"#p10"]]],
+ [[["MCP Simplified · Ch 1 Why MCP?",BK_MCP+"#page=4"],["Ch 2 Host, client, server",BK_MCP+"#page=5"],["Field guide: MCP in one sentence",FG_MCP+"#p0"],["Three roles",FG_MCP+"#p1"]],
+  [["MCP Simplified · Ch 3 Tools, resources & prompts",BK_MCP+"#page=6"],["Field guide: what a server can offer",FG_MCP+"#p2"],["Worked example",FG_MCP+"#p3"]],
+  [["MCP Simplified · Ch 4 Messages",BK_MCP+"#page=7"],["Ch 5 Transports",BK_MCP+"#page=8"],["Ch 6 The 2026 spec",BK_MCP+"#page=9"],["Field guide: how messages travel",FG_MCP+"#p4"]]],
+ [[["MCP Simplified · Ch 7 Build your first server",BK_MCP+"#page=10"],["Ch 8 Tools in depth",BK_MCP+"#page=11"],["Ch 9 Resources & prompts",BK_MCP+"#page=12"]],
+  [["MCP Simplified · Ch 10 Connect a client",BK_MCP+"#page=13"],["Ch 16 Testing & debugging",BK_MCP+"#page=19"],["Field guide: connecting a server in Claude",FG_MCP+"#p9"]],
+  [["MCP Simplified · Ch 15 Designing good servers",BK_MCP+"#page=18"],["Ch 14 MCP vs API vs A2A",BK_MCP+"#page=17"],["Field guide: where MCP fits",FG_MCP+"#p8"]]],
+ [[["LLMs Simplified · Ch 22 Limits & risks",BK_LLM+"#page=26"],["Field guide: what LLMs get wrong",FG_LLM+"#p12"]],
+  [["RAG Simplified · Ch 15 Security, privacy & cost",BK_RAG+"#page=20"]],
+  [["MCP Simplified · Ch 11 Remote servers & sign-in",BK_MCP+"#page=14"],["Ch 12 Security",BK_MCP+"#page=15"],["Field guide: signing in",FG_MCP+"#p5"],["Threat model",FG_MCP+"#p6"]]],
+ [[["RAG Simplified · Ch 16 Projects & build plan",BK_RAG+"#page=21"]],
+  [["MCP Simplified · Ch 17 Projects & learning path",BK_MCP+"#page=20"],["Field guide: connecting a server in Claude",FG_MCP+"#p9"]],
+  [["RAG Simplified · Ch 11 Measuring quality",BK_RAG+"#page=15"],["LLMs Simplified · Ch 19 Speed, cost & context",BK_LLM+"#page=22"]]]];
+
+programs.splice(programs.findIndex(p=>p.id==="genai")+1,0,NEW_ADVAI);
 const REPOS={guides:"https://github.com/srinipusuluri/ai-field-guide-2027",books:"https://github.com/srinipusuluri/ai_books",agents:"https://github.com/srinipusuluri/agents_simplified"};
 const guides={
  python:{t:"Python",d:"The language of AI: the programming foundation for everything",u:GH+"python2027/",i:"🐍"},
@@ -1625,7 +1709,8 @@ const courseGuides={
  typescript:[[],[],[],[],["mcp","llm"]],
  langchain:[["langchain"],["rag","langchain"],["langchain"],["langchain"],["langchain"],["gateway","langchain"]],
  claude:[["llm"],[],["llm","gateway"],["mcp","langchain"],["gateway","mcp"],["mcp"]],
- aiops:[[],[],[],["aiml"],["llm","gateway"],[],["gateway"],["gateway"]]};
+ aiops:[[],[],[],["aiml"],["llm","gateway"],[],["gateway"],["gateway"]],
+ advai:[["llm"],["llm"],["rag"],["rag"],["mcp"],["mcp"],["llm","rag","mcp"],["rag","mcp"]]};
 /* lesson-level guides: matched against lesson titles */
 const lessonGuideRules=[[/python|numpy|pandas|reproducible problem/i,"python"],[/tree|ensemble|svm|neighbou?r|cluster|dimensionality|linear and logistic/i,"algos"],
  [/token|transformer|attention|positional|decoder|pretrain|instruction tuning|lora|preference|fine-tun|quantiz|kv cache/i,"llm"],
@@ -1640,16 +1725,16 @@ const books=[
  {t:"AI Glossary Simplified",d:"Key AI terms and jargon decoded in plain language",f:"AIGlossary_Simplified_Pusuluri.pdf",i:"📘",p:["math","ml","product","governance","python"]},
  {t:"Python Simplified",d:"The programming language of AI, learned step by step",f:"Python_Simplified_Pusuluri.pdf",i:"🐍",p:["math","ml","nn","robotics","quantum","python"]},
  {t:"TypeScript Simplified",d:"Typed JavaScript for building reliable AI-powered apps",f:"TypeScript_Simplified_Pusuluri.pdf",i:"🟦",p:["genai","agents","typescript"]},
- {t:"LLMs Simplified",d:"How large language models work: tokens, training and prompting",f:"LLMs_Simplified_Pusuluri.pdf",i:"💬",p:["genai","llmbuild","nn"]},
- {t:"RAG Simplified",d:"How AI looks things up: retrieval-augmented generation",f:"RAG_Simplified_Pusuluri.pdf",i:"🔎",p:["genai","agents","architect","langchain"]},
- {t:"MCP Simplified",d:"Model Context Protocol: how AI connects to tools and data",f:"MCP_Simplified_Pusuluri.pdf",i:"🔌",p:["agents","architect","langchain","claude","typescript"]},
+ {t:"LLMs Simplified",d:"How large language models work: tokens, training and prompting",f:"LLMs_Simplified_Pusuluri.pdf",i:"💬",p:["genai","llmbuild","nn","advai"]},
+ {t:"RAG Simplified",d:"How AI looks things up: retrieval-augmented generation",f:"RAG_Simplified_Pusuluri.pdf",i:"🔎",p:["genai","agents","architect","langchain","advai"]},
+ {t:"MCP Simplified",d:"Model Context Protocol: how AI connects to tools and data",f:"MCP_Simplified_Pusuluri.pdf",i:"🔌",p:["agents","architect","langchain","claude","typescript","advai"]},
  {t:"AI Agents Simplified",d:"AI that plans, uses tools and gets tasks done on its own",f:"AIAgents_Simplified_Pusuluri.pdf",i:"🕹️",p:["agents","architect","product","langchain","claude"]},
  {t:"LangChain Simplified",d:"Building AI apps by chaining models, prompts and tools",f:"LangChain_Simplified_Pusuluri.pdf",i:"🦜",p:["agents","genai","langchain"]},
  {t:"Claude Simplified",d:"Working with Claude, Anthropic's AI assistant, step by step",f:"Claude_Simplified_Pusuluri.pdf",i:"🧠",p:["genai","agents","claude"]},
  {t:"AWS Simplified",d:"Cloud and AI services on Amazon Web Services",f:"AWS_Simplified_Pusuluri.pdf",i:"☁️",p:["cloud","architect","claude","aiops"]},
  {t:"Salesforce AI Simplified",d:"AI inside Salesforce and CRM, explained clearly",f:"SalesforceAI_Simplified_Pusuluri.pdf",i:"⚡",p:["product","architect","agents"]},
  {t:"AI/ML/LLM Ops Simplified",d:"From notebook to production: deploying, monitoring and operating ML and LLM systems",f:"AI_ML_LLM_Ops_Simplified_Pusuluripdf.pdf",i:"🔁",p:["cloud","llmbuild","architect","aiops"]},
- {t:"AI Engineer Interview Simplified",d:"Interview questions and answers that tie every topic together",f:"AIEngineer_Interview_Simplified_Pusuluri.pdf",i:"🎯",p:["ml","genai","agents","llmbuild","architect","python","typescript","langchain","claude","aiops"]},
+ {t:"AI Engineer Interview Simplified",d:"Interview questions and answers that tie every topic together",f:"AIEngineer_Interview_Simplified_Pusuluri.pdf",i:"🎯",p:["ml","genai","agents","llmbuild","architect","python","typescript","langchain","claude","aiops","advai"]},
  {t:"AI Landscape Simplified",d:"A big-picture map of the AI world: areas, tools and players",f:"AI_Landscape_Simplified_Pusuluri.pdf",i:"🗺️",p:["product","governance","architect","quantum","robotics"]},
  {t:"AI Explained: Learn Like a Super Student",d:"A friendly, visual introduction to AI for new learners",f:"AI_Explained_Learn_Like_a_Super_Student.pdf",i:"🌟",p:["math","ml"]}];
 const bookUrl=b=>GH+"ai_books/"+b.f;
@@ -1912,7 +1997,7 @@ function renderClassroom(){const p=byId($("course-select").value),subs=allSubjec
  const bk=books.filter(b=>b.p.includes(p.id)),gk=[...new Set((courseGuides[p.id]||[]).flat())];
  $("class-books").innerHTML=(bk.length?bk.map(bookCard).join(""):`<p class="small">Browse the full series below.</p>`)+(gk.length?`<h4 style="margin:14px 0 6px">📗 AI Field Guide 2027</h4><div>${gk.map(gChip).join("")}</div>`:"")}
 const primerLink=(P,id,label)=>`<a class="pchip" href="${P.base}#${id}" target="_blank" rel="noopener noreferrer" title="Open this lesson in ${esc(P.name)} to read, copy the code and ${esc(P.run)}">🧪 ${esc(label)} ↗</a>`;
-const handsOn=(pid,ci,si)=>{const ls=((LESSON_LINKS[pid]||[])[ci]||[])[si];return ls&&ls.length?`<div class="primer-box"><b>🛠️ Hands-on</b><div>${ls.map(([l,u])=>`<a class="pchip" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l)} ↗</a>`).join("")}</div></div>`:""};
+const handsOn=(pid,ci,si)=>{const ls=((LESSON_LINKS[pid]||[])[ci]||[])[si];return ls&&ls.length?`<div class="primer-box"><b>${pid==="advai"?"📖 Read":"🛠️ Hands-on"}</b><div>${ls.map(([l,u])=>`<a class="pchip" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l)} ↗</a>`).join("")}</div></div>`:""};
 const primerOf=pid=>PRIMERS.find(P=>P.map[pid]||P.capstone[pid])||null;
 const primerFor=(pid,ci)=>{const P=primerOf(pid);const e=P&&(P.map[pid]||[])[ci];return e?{...e,P}:null};
 const gChip=k=>{const g=guides[k];return `<a class="gchip" href="${g.u}" target="_blank" rel="noopener noreferrer" title="${esc(g.d)}">📗 ${g.t} field guide ↗</a>`};
