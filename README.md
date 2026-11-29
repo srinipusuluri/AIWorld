@@ -7,6 +7,9 @@ A single-page learning portal for AI, LLMs, agents, robotics, quantum computing 
 <img width="1131" height="762" alt="Screenshot 2026-11-28 at 9 52 54 PM" src="https://github.com/user-attachments/assets/fc8d535e-4613-4658-b2d8-8393f3161701" />
 
 
+<img width="1211" height="761" alt="image" src="https://github.com/user-attachments/assets/e5044df7-e710-475e-8573-cbf360152dd9" />
+
+
 ---
 
 ## Quick start
