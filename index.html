@@ -35,6 +35,10 @@ h1,h2,h3,h4,h5{color:var(--ink)}
 input[type=text],input[type=email],input[type=search],select,.field{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--surface);width:100%}
 
 /* ---------- GATE ---------- */
+.guest-btn{width:100%;padding:14px;font-size:16px;border-radius:12px;cursor:pointer}
+.gate-main .guest-note{margin:8px 0 0;text-align:center}
+.guest-or{display:flex;align-items:center;gap:10px;margin:18px 0;font-size:13px;opacity:.7}
+.guest-or::before,.guest-or::after{content:"";flex:1;border-top:1px solid currentColor;opacity:.35}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:start center;padding:20px;background:radial-gradient(1200px 600px at 10% 0%,var(--hero3),transparent 60%),linear-gradient(130deg,var(--hero1),var(--hero2));overflow:auto}
 .gate-card{margin:auto;width:min(980px,100%);display:grid;grid-template-columns:1fr 1.05fr;background:var(--surface);border-radius:26px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .gate-side{background:linear-gradient(160deg,var(--hero1),var(--hero2) 70%,var(--hero3));color:#fff;padding:36px;display:flex;flex-direction:column;gap:16px}
@@ -436,7 +440,7 @@ body.locked .app{display:none}
 
 @media(max-width:1640px){.nav{order:5;flex-basis:100%;overflow-x:auto;scrollbar-width:none;padding:4px 0 2px;border-top:1px solid var(--line)}.nav::-webkit-scrollbar{display:none}.nav button{flex:none}.menu-toggle{display:none!important}}
 @media(max-width:1100px){.foot-grid{grid-template-columns:1fr 1fr 1fr}.grid4{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.split,.split.even{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.gate-card{grid-template-columns:1fr}.gate-side{padding:26px}.gloss{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.split,.split.even{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.gate-card{grid-template-columns:1fr}.gate-main{order:-1}.gate-side{padding:26px}.gloss{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.grid,.grid4,.gloss{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}.curriculum-grid,.lesson-detail .two-col{grid-template-columns:1fr}.hero{padding:30px 5% 60px}.container{padding:22px 4%}.user-chip .uname{display:none}.brand span{display:none}.theme-dots button{width:18px;height:18px}.otp input{width:52px;height:62px}.code-reveal b{width:54px;height:68px;font-size:34px}.gate-main{padding:24px}}
 @media print{body *{visibility:hidden}#certificate-preview,#certificate-preview *{visibility:visible}#certificate-preview{position:absolute;left:0;top:0;width:100%;border:6px double #a98320;padding:50px}.print-hide{display:none!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -467,6 +471,9 @@ function initPostHog(){posthog.init("phc_p7m5LZYBE8kvYVmiLotMq6iBaQ6uJA8f25KDUkJ
    <p class="small" style="color:#cfe0ff;margin-top:auto">Independent virtual learning programs • Not an accredited degree</p>
   </aside>
   <div class="gate-main">
+   <button class="btn-brand guest-btn" type="button" id="guest-login">Continue as guest → Browse courses</button>
+   <p class="small guest-note">No sign-up or access code. Anonymous usage analytics are collected with PostHog.</p>
+   <div class="guest-or">or register as a student</div>
    <div class="steps" aria-hidden="true"><span id="s1" class="on"></span><span id="s2"></span><span id="s3"></span></div>
 
    <!-- step 1 -->
@@ -1970,10 +1977,15 @@ $("step-verify").addEventListener("submit",e=>{e.preventDefault();const code=[..
  if(!user){showErr("verify-err","Please register first.");return gateStep(1)}
  if(code===ACCESS_CODE){store("aivu-session",{email:user.email,at:Date.now()});track("access_verified");unlock();toast(`Welcome to AI Virtual University, ${user.name.split(" ")[0]}! 🎓`)}
  else{showErr("verify-err",code.length<4?"Please enter all 4 digits.":"That code doesn't match. Please check the code shown at registration and try again.");const o=$("otp");o.classList.remove("shake");void o.offsetWidth;o.classList.add("shake");document.querySelectorAll("#otp input").forEach(i=>i.value="");document.querySelector("#otp input").focus()}});
-function unlock(){$("gate").classList.add("hidden");document.body.classList.remove("locked");$("uname").textContent=user.name;$("avatar").textContent=user.name.trim().charAt(0).toUpperCase();$("student-name").value=user.name;
+function unlock(view="overview"){$("gate").classList.add("hidden");document.body.classList.remove("locked");$("uname").textContent=user.name;$("avatar").textContent=user.name.trim().charAt(0).toUpperCase();$("student-name").value=user.guest?"":user.name;$("signout").textContent=user.guest?"Register":"Sign out";
  if(user.program){$("course-select").value=user.program;$("exam-select").value=user.program;$("cert-course").value=user.program}
- renderAll();showView("overview")}
-function lock(){try{localStorage.removeItem("aivu-session")}catch(e){}document.body.classList.add("locked");$("gate").classList.remove("hidden");gateStep(user?3:1)}
+ renderAll();showView(view)}
+/* Guests are never saved as "aivu-user", so an existing registration in this browser is kept */
+function enterAsGuest(){user={name:"Guest",email:"",program:"",guest:true};store("aivu-session",{guest:true,at:Date.now()});unlock("programs");showCourseList()}
+/* Skip past the hero so the course list is the first thing a guest sees */
+function showCourseList(){const bar=document.querySelector(".topbar"),stuck=/sticky|fixed/.test(getComputedStyle(bar).position)?bar.offsetHeight:0;window.scrollTo({top:$("programs").getBoundingClientRect().top+window.scrollY-stuck,behavior:"instant"})}
+$("guest-login").addEventListener("click",()=>{track("guest_login");enterAsGuest()});
+function lock(){try{localStorage.removeItem("aivu-session")}catch(e){}if(user&&user.guest)user=load("aivu-user",null);document.body.classList.add("locked");$("gate").classList.remove("hidden");gateStep(user?3:1)}
 $("signout").addEventListener("click",lock);
 
 /* ---------- NAV ---------- */
@@ -2259,7 +2271,7 @@ $("year").textContent=new Date().getFullYear();
 fillSelects();setTheme(document.documentElement.dataset.theme||"light");
 window.addEventListener("scroll",()=>$("to-top").style.display=window.scrollY>500?"block":"none");$("to-top").style.display="none";
 const session=load("aivu-session",null);
-if(user&&session&&session.email===user.email)unlock();else{renderAll();gateStep(user?3:1)}
+if(session&&session.guest)enterAsGuest();else if(user&&session&&session.email===user.email)unlock();else{renderAll();gateStep(user?3:1)}
 
 /* ---------- ROLES & PROGRAMS (new tab; reads shared data, changes nothing else) ---------- */
 const rpRole=r=>{const j=r.ref?jobRoles.find(x=>x.id===r.ref):null;return {id:r.id,t:j?j.t:r.t,icon:j?j.icon:r.icon,color:j?j.color:r.color,one:j?j.one:r.one,bundles:r.bundles}};
