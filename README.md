@@ -150,7 +150,7 @@ Theme colours are CSS variables in the `[data-theme="…"]` blocks at the top of
 
 ## Data & privacy
 
-- There is no server or backend, and no AI model is called from the page: all lesson notes are pre-written and reviewed. Registration details, progress, exam scores, certificates, the theme and the chosen Roles & Programs role are all stored in the browser's `localStorage` under keys that start with `aivu-`. The only data that leaves the browser is what you type into the linked Google Forms.
+- There is no server or backend, and no AI model is called from the page: all lesson notes are pre-written and reviewed. Registration details, progress, exam scores, certificates, the theme and the chosen Roles & Programs role are all stored in the browser's `localStorage` under keys that start with `aivu-`. Names and email addresses stay in the browser. Anonymous usage analytics (page views, clicks and learning events such as exam scores) are sent to PostHog (US cloud); session replay is turned off in the page. Otherwise, the only data that leaves the browser is what you type into the linked Google Forms.
 - Clearing site data resets everything. Progress does not move between devices.
 - On GitHub Pages, every `<username>.github.io` project shares one origin, so other pages on that origin can read this site's `localStorage`. Use a custom domain if that matters to you.
 

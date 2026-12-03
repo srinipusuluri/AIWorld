@@ -441,6 +441,12 @@ body.locked .app{display:none}
 @media print{body *{visibility:hidden}#certificate-preview,#certificate-preview *{visibility:visible}#certificate-preview{position:absolute;left:0;top:0;width:100%;border:6px double #a98320;padding:50px}.print-hide{display:none!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script>
+/* PostHog analytics. Never send names or email addresses. */
+function track(e,p){try{if(window.posthog&&posthog.capture)posthog.capture(e,p)}catch(x){}}
+function initPostHog(){posthog.init("phc_p7m5LZYBE8kvYVmiLotMq6iBaQ6uJA8f25KDUkJsxX6o",{api_host:"https://us.i.posthog.com",person_profiles:"identified_only",disable_session_recording:true})}
+</script>
+<script async src="https://us-assets.i.posthog.com/static/array.js" onload="initPostHog()"></script>
 </head>
 <body class="locked">
 
@@ -473,7 +479,7 @@ body.locked .app{display:none}
     <input type="email" id="reg-email" autocomplete="email" placeholder="you@example.com" required>
     <label for="reg-program">Program of interest</label>
     <select id="reg-program"></select>
-    <label class="check"><input type="checkbox" id="reg-agree"> <span>I understand this is an independent, non-accredited learning portal and my details are stored only in this browser.</span></label>
+    <label class="check"><input type="checkbox" id="reg-agree"> <span>I understand this is an independent, non-accredited learning portal and my name and email are stored only in this browser. Anonymous usage analytics are collected with PostHog.</span></label>
     <div class="err" id="reg-err"></div>
     <div class="row"><button class="btn-brand" type="submit">Register &amp; get access code →</button><button type="button" class="linkbtn" id="have-code">I already registered</button></div>
    </form>
@@ -527,7 +533,7 @@ body.locked .app{display:none}
    <button data-theme-set="ocean" title="Ocean theme" aria-label="Ocean theme" style="background:linear-gradient(135deg,#bff0f2,#0e8a9a)"></button>
    <button data-theme-set="sunset" title="Sunset theme" aria-label="Sunset theme" style="background:linear-gradient(135deg,#ffd166,#b02a6b)"></button>
   </div>
-  <div class="user-chip"><div class="avatar" id="avatar">S</div><span class="uname small" id="uname"></span><button id="signout" title="Sign out">Sign out</button></div>
+  <div class="user-chip ph-no-capture"><div class="avatar" id="avatar">S</div><span class="uname small" id="uname"></span><button id="signout" title="Sign out">Sign out</button></div>
   <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
  </div>
 </header>
@@ -654,7 +660,7 @@ body.locked .app{display:none}
    <h4 style="margin-top:22px">Milestones earned</h4><div id="milestones" class="small">None yet.</div>
    <p class="small">Certificates are generated in this browser and are not verified credentials.</p>
   </div>
-  <div class="cert" id="certificate-preview">
+  <div class="cert ph-no-capture" id="certificate-preview">
    <img class="cert-wm" data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" aria-hidden="true">
    <img data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
    <div class="tag" style="margin-top:8px">AI VIRTUAL UNIVERSITY • CERTIFICATE OF COMPLETION</div>
@@ -759,7 +765,7 @@ body.locked .app{display:none}
   <div><h4>University</h4><button class="flink" onclick="showView('faculty')">Faculty</button><button class="flink" onclick="showView('admissions')">Admissions 2027</button><button class="flink" onclick="showView('admissions')">Academic calendar</button><button class="flink" onclick="showView('admissions')">FAQ</button><button class="flink" onclick="showView('overview');setTimeout(()=>$('glossary-section').scrollIntoView({behavior:'smooth'}),450)">Glossary (125 terms)</button></div>
   <div><h4>Stay updated</h4><p>Get cohort announcements and new course releases — register via our AI Course Registration form.</p><a class="primary join-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfeFGtb4esJx3Nbv3U7JVzWtUf_lZ5Ud0WiJrCjT--W8aEQ0A/viewform" target="_blank" rel="noopener noreferrer">✉️ Join updates →</a><a class="bug-link" href="https://docs.google.com/forms/d/e/1FAIpQLSflSKEsGiU8q5PspEzbJUZDIEfTdPLJxF7JTALF4K-ns-QdTw/viewform" target="_blank" rel="noopener noreferrer">🐞 Report a portal bug</a><p class="small" style="color:var(--foot-ink);opacity:.8;margin-top:10px">Admissions planned for January 2027.</p></div>
  </div>
- <div class="foot-bottom"><span>© <span id="year"></span> AI Virtual University · Independent, virtual, non-accredited learning programs.</span><span>Privacy: registration data is stored only in this browser (localStorage) and is never sent to a server · Terms of use · Accessibility</span></div>
+ <div class="foot-bottom"><span>© <span id="year"></span> AI Virtual University · Independent, virtual, non-accredited learning programs.</span><span>Privacy: your name and email are stored only in this browser (localStorage) and are never sent to a server · Anonymous usage analytics by PostHog · Terms of use · Accessibility</span></div>
 </footer>
 <a id="bug-fab" href="https://docs.google.com/forms/d/e/1FAIpQLSflSKEsGiU8q5PspEzbJUZDIEfTdPLJxF7JTALF4K-ns-QdTw/viewform" target="_blank" rel="noopener noreferrer" title="Report a portal bug (opens Google Form)" aria-label="Report a portal bug">🐞 <span>Report a bug</span></a>
 <div id="chat" class="chat">
@@ -782,7 +788,7 @@ body.locked .app{display:none}
   <article class="resume" id="resume-body"></article>
  </div>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toast ph-no-capture" id="toast" role="status" aria-live="polite"></div>
 
 <script>document.querySelectorAll("img[data-logo]").forEach(i=>i.src=document.querySelector("link[rel=icon]").href)</script>
 <script>
@@ -1948,7 +1954,7 @@ $("step-register").addEventListener("submit",e=>{e.preventDefault();const name=$
  if(name.length<2)return showErr("reg-err","Please enter your full name.");
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return showErr("reg-err","Please enter a valid email address.");
  if(!$("reg-agree").checked)return showErr("reg-err","Please tick the acknowledgement to continue.");
- $("reg-err").classList.remove("show");user={name,email,program:$("reg-program").value,registeredAt:new Date().toISOString()};store("aivu-user",user);
+ $("reg-err").classList.remove("show");user={name,email,program:$("reg-program").value,registeredAt:new Date().toISOString()};store("aivu-user",user);track("registration_completed",{program:user.program});
  $("reveal-email").textContent=email;document.querySelectorAll(".code-reveal b").forEach((b,i)=>{b.textContent=ACCESS_CODE[i];b.style.animation="none";void b.offsetWidth;b.style.animation=""});gateStep(2)});
 $("copy-code").addEventListener("click",()=>{(navigator.clipboard?navigator.clipboard.writeText(ACCESS_CODE):Promise.reject()).then(()=>toast("Access code copied")).catch(()=>toast("Your code is "+ACCESS_CODE))});
 $("to-verify").addEventListener("click",()=>gateStep(3));
@@ -1962,7 +1968,7 @@ function submitVerify(){const f=$("step-verify");f.requestSubmit?f.requestSubmit
   inp.addEventListener("paste",e=>{e.preventDefault();const d=(e.clipboardData.getData("text")||"").replace(/\D/g,"").slice(0,4);d.split("").forEach((c,j)=>ins[j]&&(ins[j].value=c));(ins[Math.min(d.length,3)]).focus();if(d.length===4)submitVerify()})})})();
 $("step-verify").addEventListener("submit",e=>{e.preventDefault();const code=[...document.querySelectorAll("#otp input")].map(i=>i.value).join("");
  if(!user){showErr("verify-err","Please register first.");return gateStep(1)}
- if(code===ACCESS_CODE){store("aivu-session",{email:user.email,at:Date.now()});unlock();toast(`Welcome to AI Virtual University, ${user.name.split(" ")[0]}! 🎓`)}
+ if(code===ACCESS_CODE){store("aivu-session",{email:user.email,at:Date.now()});track("access_verified");unlock();toast(`Welcome to AI Virtual University, ${user.name.split(" ")[0]}! 🎓`)}
  else{showErr("verify-err",code.length<4?"Please enter all 4 digits.":"That code doesn't match. Please check the code shown at registration and try again.");const o=$("otp");o.classList.remove("shake");void o.offsetWidth;o.classList.add("shake");document.querySelectorAll("#otp input").forEach(i=>i.value="");document.querySelector("#otp input").focus()}});
 function unlock(){$("gate").classList.add("hidden");document.body.classList.remove("locked");$("uname").textContent=user.name;$("avatar").textContent=user.name.trim().charAt(0).toUpperCase();$("student-name").value=user.name;
  if(user.program){$("course-select").value=user.program;$("exam-select").value=user.program;$("cert-course").value=user.program}
@@ -1971,7 +1977,7 @@ function lock(){try{localStorage.removeItem("aivu-session")}catch(e){}document.b
 $("signout").addEventListener("click",lock);
 
 /* ---------- NAV ---------- */
-function showView(view){document.querySelectorAll("main .view").forEach(x=>x.classList.toggle("hidden",x.id!==view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));$("nav").classList.remove("open");
+function showView(view){track("section_viewed",{section:view});document.querySelectorAll("main .view").forEach(x=>x.classList.toggle("hidden",x.id!==view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));$("nav").classList.remove("open");
  if(view==="programs")renderPrograms();if(view==="classroom")renderClassroom();if(view==="library")renderLibrary();if(view==="exam")renderExam();if(view==="certificates")renderReqs();if(view==="overview")renderHome();if(view==="jobs")renderJobs();if(view==="roleprograms")renderRolePrograms();
  window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
@@ -2023,7 +2029,7 @@ const bookCard=b=>`<div class="resource"><span class="ico">${b.i}</span><div><a 
 const agentCard=a=>`<div class="resource"><span class="ico">🤖</span><div><a href="${agentUrl(a)}" target="_blank" rel="noopener noreferrer">Agent ${a.n}: ${esc(a.t)}</a><small>${esc(a.a)} · ${esc(a.d)}</small></div></div>`;
 const resIcon={book:"📘",paper:"📄",course:"🎥",docs:"🛠️"};
 function resItem([type,title,by,url,free]){return `<div class="resource"><span class="ico">${resIcon[type]}</span><div><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a><small>${esc(by)} · ${type}${free?" · free":""}</small></div></div>`}
-function toggleLesson(id,i,v){progress[id]=progress[id]||[];progress[id][i]=v;store("aivu-progress",progress);
+function toggleLesson(id,i,v){if(v)track("lesson_completed",{program:id,lesson:i});progress[id]=progress[id]||[];progress[id][i]=v;store("aivu-progress",progress);
  const scroll=window.scrollY,open=[...document.querySelectorAll("#modules details")].map(d=>d.open);renderClassroom();document.querySelectorAll("#modules details").forEach((d,k)=>d.open=open[k]);window.scrollTo(0,scroll);
  if(v&&doneCount(byId(id))===allSubjects(byId(id)).length)toast("🎉 All lessons complete — take the program exam!")}
 function expandAll(v){document.querySelectorAll("#modules details.module").forEach(d=>d.open=v)}
@@ -2075,7 +2081,7 @@ $("quiz-form").addEventListener("submit",e=>{e.preventDefault();const p=byId($("
  p.quiz.forEach(([q,opts,ans,why],qi)=>{const v=f.get("q"+qi);if(v===null)unanswered++;const ok=v!==null&&+v===ans;if(ok)score++;
   e.target.querySelectorAll(`input[name=q${qi}]`).forEach(inp=>{const l=inp.closest("label");l.classList.remove("right","wrong");if(+inp.value===ans)l.classList.add("right");else if(inp.checked)l.classList.add("wrong")});
   const w=$("why"+qi);w.innerHTML=(ok?"✅ ":"💡 ")+esc(why);w.classList.add("show")});
- const passed=score>=4;exams[p.id]={score:Math.max(score,(exams[p.id]||{}).score||0),last:score,passed:passed||!!(exams[p.id]&&exams[p.id].passed),date:new Date().toISOString()};store("aivu-exams",exams);
+ const passed=score>=4;exams[p.id]={score:Math.max(score,(exams[p.id]||{}).score||0),last:score,passed:passed||!!(exams[p.id]&&exams[p.id].passed),date:new Date().toISOString()};store("aivu-exams",exams);track("exam_submitted",{program:p.id,score,passed});
  const fb=$("quiz-feedback");fb.className="feedback "+(passed?"ok":"no");
  fb.innerHTML=`<b>Your score: ${score}/5</b>${unanswered?` (${unanswered} unanswered)`:""} — ${passed?`Passed! 🎉 Your certificate for ${esc(p.name)} is unlocked. <button class="btn-brand" type="button" style="margin-left:8px" onclick="$('cert-course').value='${p.id}';showView('certificates')">Get certificate →</button>`:"Review the explanations above and try again (pass mark 4/5)."}`;
  renderHome();fb.scrollIntoView({behavior:"smooth",block:"center"})});
@@ -2095,7 +2101,7 @@ function makeCertificate(){const {p,name,code}=certData();
  $("cert-name-preview").textContent=name;$("cert-course-preview").textContent=p.name;
  $("cert-detail").textContent=`${p.courses.length} courses · ${allSubjects(p).length} lessons · ${p.duration} • Exam answer code: ${code}`;
  $("cert-date").textContent=`Certificate ID ${id} • Issued ${date.toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"})}`;
- if(!certs.some(c=>c.id===id)){certs.push({id,program:p.name,pid:p.id,name,date:date.toISOString()});store("aivu-certs",certs)}
+ if(!certs.some(c=>c.id===id)){certs.push({id,program:p.name,pid:p.id,name,date:date.toISOString()});store("aivu-certs",certs);track("certificate_generated",{program:p.id})}
  renderReqs();renderHome();
  if(!pdfSafe(name).trim())return;
  downloadCertificatePDF({name,program:p.name,detail:`${p.courses.length} courses  |  ${allSubjects(p).length} lessons  |  ${p.duration}`,code,id,date}).then(()=>toast("📄 Certificate PDF downloaded")).catch(err=>{console.error(err);toast("PDF failed — use Print / Save as PDF instead")})}
