@@ -2268,7 +2268,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("resume-modal").
  fab.addEventListener("click",()=>set(panel.hidden));$("chat-close").addEventListener("click",()=>{set(false);fab.focus()});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden){set(false);fab.focus()}});})();
 /* ---------- INIT ---------- */
-function fillSelects(){const opts=programs.map(p=>`<option value="${p.id}">${p.icon} ${esc(p.name)}</option>`).join("");["course-select","exam-select","cert-course","reg-program"].forEach(id=>$(id).innerHTML=opts);$("lib-program").innerHTML=`<option value="">All programs</option>`+opts}
+function fillSelects(){const opts=programs.map(p=>`<option value="${p.id}">${p.icon} ${esc(p.name)}</option>`).join("");["course-select","exam-select","cert-course","reg-program"].forEach(id=>$(id).innerHTML=opts);$("course-select").value="python";$("lib-program").innerHTML=`<option value="">All programs</option>`+opts}
 function renderAll(){renderHome();renderPrograms();renderClassroom();renderExam();renderReqs();renderFaculty();renderPosts()}
 $("year").textContent=new Date().getFullYear();
 fillSelects();setTheme(document.documentElement.dataset.theme||"light");
