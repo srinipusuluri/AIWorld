@@ -166,3 +166,9 @@ The portal works in current Chrome, Edge, Firefox and Safari, on desktop and mob
 ## License
 
 Add your preferred license here, for example MIT for the code and CC BY 4.0 for the course content. Linked third-party resources remain the property of their authors.
+
+---
+
+## 📬 Connect with me
+
+Suggestions, questions or job opportunities? Reach me on LinkedIn: **[Srinivasa Pusuluri](https://www.linkedin.com/in/pusulurisrinivasa/)**
