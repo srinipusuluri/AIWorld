@@ -2338,15 +2338,18 @@ rpValidate();
 </script>
 <!-- Flashing 1-on-1 AI class link -->
 <style>
-.one2one{position:fixed;right:16px;bottom:84px;z-index:2147483000;display:flex;align-items:center;gap:8px;padding:14px 20px;border-radius:999px;background:linear-gradient(90deg,#ff2d75,#ff8a00,#ffd000,#ff2d75);background-size:300% 100%;color:#111;font:800 15px/1.25 system-ui,sans-serif;text-decoration:none;border:2px solid #fff;animation:o2o-shine 2.5s linear infinite,o2o-flash 1s ease-in-out infinite;max-width:calc(100vw - 32px);box-sizing:border-box}
+.one2one-wrap{position:fixed;right:16px;bottom:84px;z-index:2147483000;max-width:calc(100vw - 32px)}
+.one2one-x{position:absolute;top:-14px;right:-6px;z-index:1;width:28px;height:28px;padding:0;border-radius:50%;border:2px solid #fff;background:#111;color:#fff;font:700 13px/1 system-ui,sans-serif;cursor:pointer}
+.one2one{display:flex;align-items:center;gap:8px;padding:14px 20px;border-radius:999px;background:linear-gradient(90deg,#ff2d75,#ff8a00,#ffd000,#ff2d75);background-size:300% 100%;color:#111;font:800 15px/1.25 system-ui,sans-serif;text-decoration:none;border:2px solid #fff;animation:o2o-shine 2.5s linear infinite,o2o-flash 1s ease-in-out infinite;box-sizing:border-box}
 .one2one:hover,.one2one:focus-visible{animation-play-state:paused;outline:3px solid #1769d2;outline-offset:2px}
 @keyframes o2o-shine{to{background-position:300% 0}}
 @keyframes o2o-flash{0%,100%{box-shadow:0 0 6px 1px #ff8a00;transform:scale(1)}50%{box-shadow:0 0 26px 10px #ff2d75;transform:scale(1.06)}}
 body{padding-bottom:150px}
-body:has(#chat-panel:not([hidden])) .one2one{display:none}
+body:has(#chat-panel:not([hidden])) .one2one-wrap{display:none}
 #gate{padding-bottom:160px!important}
-@media print{.one2one{display:none}}
+@media print{.one2one-wrap{display:none}}
 </style>
-<a class="one2one" href="https://forms.gle/NhwdTMknsbWQeGYK8" target="_blank" rel="noopener noreferrer">⚡ Book a 1-on-1 AI Class — Reach me ↗</a>
+<div class="one2one-wrap" id="one2one"><a class="one2one" href="https://forms.gle/NhwdTMknsbWQeGYK8" target="_blank" rel="noopener noreferrer">⚡ Book a 1-on-1 AI Class — Reach me ↗</a><button type="button" class="one2one-x" aria-label="Close 1-on-1 class button" title="Close">✕</button></div>
+<script>(function(){var w=document.getElementById("one2one");try{if(sessionStorage.getItem("aivu-o2o-closed"))w.remove()}catch(e){}w.querySelector(".one2one-x").addEventListener("click",function(){w.remove();try{sessionStorage.setItem("aivu-o2o-closed","1")}catch(e){}})})();</script>
 </body>
 </html>
