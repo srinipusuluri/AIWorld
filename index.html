@@ -2338,12 +2338,13 @@ rpValidate();
 </script>
 <!-- Flashing 1-on-1 AI class link -->
 <style>
-.one2one{position:fixed;right:16px;bottom:16px;z-index:2147483000;display:flex;align-items:center;gap:8px;padding:14px 20px;border-radius:999px;background:linear-gradient(90deg,#ff2d75,#ff8a00,#ffd000,#ff2d75);background-size:300% 100%;color:#111;font:800 15px/1.25 system-ui,sans-serif;text-decoration:none;border:2px solid #fff;animation:o2o-shine 2.5s linear infinite,o2o-flash 1s ease-in-out infinite;max-width:calc(100vw - 32px);box-sizing:border-box}
+.one2one{position:fixed;right:16px;bottom:84px;z-index:2147483000;display:flex;align-items:center;gap:8px;padding:14px 20px;border-radius:999px;background:linear-gradient(90deg,#ff2d75,#ff8a00,#ffd000,#ff2d75);background-size:300% 100%;color:#111;font:800 15px/1.25 system-ui,sans-serif;text-decoration:none;border:2px solid #fff;animation:o2o-shine 2.5s linear infinite,o2o-flash 1s ease-in-out infinite;max-width:calc(100vw - 32px);box-sizing:border-box}
 .one2one:hover,.one2one:focus-visible{animation-play-state:paused;outline:3px solid #1769d2;outline-offset:2px}
 @keyframes o2o-shine{to{background-position:300% 0}}
 @keyframes o2o-flash{0%,100%{box-shadow:0 0 6px 1px #ff8a00;transform:scale(1)}50%{box-shadow:0 0 26px 10px #ff2d75;transform:scale(1.06)}}
-body{padding-bottom:84px}
-#gate{padding-bottom:90px!important}
+body{padding-bottom:150px}
+body:has(#chat-panel:not([hidden])) .one2one{display:none}
+#gate{padding-bottom:160px!important}
 @media print{.one2one{display:none}}
 </style>
 <a class="one2one" href="https://forms.gle/NhwdTMknsbWQeGYK8" target="_blank" rel="noopener noreferrer">⚡ Book a 1-on-1 AI Class — Reach me ↗</a>
