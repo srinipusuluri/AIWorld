@@ -448,6 +448,10 @@ button.btn-li.fac-todo{border:0}button.btn-posts.fac-todo{cursor:not-allowed}
 @media(max-width:1100px){.foot-grid{grid-template-columns:1fr 1fr 1fr}.grid4{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.split,.split.even{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.gate-card{grid-template-columns:1fr}.gate-main{order:-1}.gate-side{padding:26px}.gloss{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.grid,.grid4,.gloss{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}.curriculum-grid,.lesson-detail .two-col{grid-template-columns:1fr}.hero{padding:30px 5% 60px}.container{padding:22px 4%}.user-chip .uname{display:none}.brand span{display:none}.theme-dots button{width:18px;height:18px}.otp input{width:52px;height:62px}.code-reveal b{width:54px;height:68px;font-size:34px}.gate-main{padding:24px}}
+/* ---------- RESPONSIVE TABS: wrap, never cut off ---------- */
+.nav{order:5;flex-basis:100%;flex-wrap:wrap;overflow:visible;row-gap:8px;padding-top:8px;border-top:1px solid var(--line)}.subnav{flex-wrap:wrap;overflow:visible;row-gap:8px}
+@media(max-width:1640px),(max-height:600px){.topbar{position:relative}.rp-tier{scroll-margin-top:12px}}
+@media(max-width:600px){.topbar{padding:10px 4%}.tools{gap:6px}.menu-toggle{display:block!important;padding:8px 12px}.nav,.subnav{display:none}.topbar:has(.nav.open) .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.topbar:has(.nav.open) .subnav{display:flex}.nav button{margin:0;white-space:normal}.topbar .nav a{margin:0;white-space:normal;justify-content:center;text-align:center;min-width:0}.subnav-lbl{flex-basis:100%}.nav-ext{flex:1 1 auto;justify-content:center;white-space:normal;text-align:center}}
 @media print{body *{visibility:hidden}#certificate-preview,#certificate-preview *{visibility:visible}#certificate-preview{position:absolute;left:0;top:0;width:100%;border:6px double #a98320;padding:50px}.print-hide{display:none!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
