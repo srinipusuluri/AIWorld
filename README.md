@@ -111,7 +111,7 @@ In total there are 18 programs, 104 courses and 312 lessons.
 | Resource | Repository | Used in |
 |---|---|---|
 | AI Field Guide 2027 (Python, AI/ML, ML Algorithms, LLM, RAG, LangChain, MCP, LLM Gateway) | [ai-field-guide-2027](https://github.com/srinipusuluri/ai-field-guide-2027) | Course and lesson "field guide" links, Library |
-| AI Simplified book series (16 free PDF books) | [ai_books](https://github.com/srinipusuluri/ai_books) | Classroom faculty books for each program, Library |
+| AI Simplified book series (18 free PDF books) | [ai_books](https://github.com/srinipusuluri/ai_books) | Classroom faculty books for each program, Library |
 | Agents Simplified (10 agent playbooks) | [agents_simplified](https://github.com/srinipusuluri/agents_simplified) | Capstone sample agents, Library |
 | Python 2027 (interactive Python course) | [python2027](https://github.com/srinipusuluri/python2027) | "Practise now" deep links on Python Programming lessons |
 | TypeScript 2027 (interactive TypeScript course) | [typescript2027](https://github.com/srinipusuluri/typescript2027) | "Practise now" deep links on TypeScript Programming lessons |
